@@ -66,7 +66,7 @@ window.EP = {
         { k: 'PUAN',     v: '7 – 1', s: 'Beşiktaş – Hapoel' },
       ],
       route: { a: 'İSTANBUL', b: 'BATUM', km: '≈1.050 km', note: 'Sarp sınır kapısı ≈20 km' } },
-    { type: 'form', seg: [7, 10], chapter: { n: '02', t: 'TABLO VE FORM' },
+    { type: 'form', sub: 'UEFA Avrupa Ligi · lig aşaması · son 4 maç', seg: [7, 10], chapter: { n: '02', t: 'TABLO VE FORM' },
       teams: [
         { side: 'home', pts: 7, rank: '8.', res: [ ['G', 'Marsilya', '4-1'], ['G', 'Hoffenheim (d)', '3-2'], ['B', 'Crystal Palace', '2-2'], ['M', 'Celtic (d)', '2-3'] ], w: 'beşiktaş', s: 7 },
         { side: 'away', pts: 1, rank: '33.', res: [ ['B', 'Dinamo Zagreb', '0-0'], ['M', 'AZ', '1-2'], ['M', 'Union SG', 'yenilgi'], ['M', 'OFI', '0-2'] ], w: 'hapoel', s: 9 },
@@ -89,7 +89,7 @@ window.EP = {
         { nm: 'ZLATANOVIĆ', team: 'away', pos: 'FV', s: 22, w: 'zlatanovi', role: 'Forvet', ifc: 'Topu saklayıp takımı öne taşırsa', then: 'Maç uzun süre dengede kalır' },
       ] },
     { type: 'atmo', seg: [23, 25], chapter: { n: '06', t: 'TRİBÜN VE HAVA' },
-      wx: { temp: '7°C', sky: 'Açık', rain: '%0', wind: '7 km/sa', hum: '%80', src: 'Open-Meteo tahmini · Batum 21:45 yerel' } },
+      wx: { city: 'BATUM', temp: '7°C', sky: 'Açık', rain: '%0', wind: '7 km/sa', hum: '%80', src: 'Open-Meteo tahmini · Batum 21:45 yerel' } },
     { type: 'balance', seg: [26, 27], chapter: { n: '07', t: 'FAVORİ VE GERÇEK' },
       lean: 0.68, note: 'arka planda: Elo + form + bağlam modeli · oran değil, eğilim' },
     { type: 'scen', seg: [28, 32], chapter: { n: '08', t: 'KİM NASIL OYNARSA' }, title: 'KİM NASIL OYNARSA', sub: 'taktik yollar · tahmin değil',

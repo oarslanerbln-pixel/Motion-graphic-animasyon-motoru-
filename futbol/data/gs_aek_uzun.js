@@ -60,7 +60,7 @@ window.EP = {
         { k: 'SERİ',  v: '3 galibiyet', s: 'Lille · Stuttgart · Aston Villa' },
       ],
       route: { a: 'İSTANBUL', b: 'ATİNA', km: '≈560 km', note: 'kuş uçuşu · deplasman' } },
-    { type: 'form', seg: [6, 9], chapter: { n: '02', t: 'TABLO VE FORM' },
+    { type: 'form', sub: 'UEFA Şampiyonlar Ligi · lig aşaması · son 5 maç', seg: [6, 9], chapter: { n: '02', t: 'TABLO VE FORM' },
       teams: [
         { side: 'home', pts: 9, rank: '≈13.', res: [ ['M', 'Sporting (d)', '1-3'], ['M', 'Barcelona', '1-4'], ['G', 'Lille (d)', '4-2'], ['G', 'Stuttgart', '2-0'], ['G', 'Aston Villa', '1-0'] ], w: 'galatasaray', s: 6 },
         { side: 'away', pts: 3, rank: '31.', res: [ ['G', 'LASK', '1-0'], ['M', 'Shakhtar (d)', '1-3'], ['M', 'Man. City (d)', '1-5'], ['M', 'Real Madrid', '2-3'], ['M', 'Como (d)', '0-1'] ], w: 'aek', s: 8 },
@@ -83,7 +83,7 @@ window.EP = {
         { nm: 'DENİZ GÜL', team: 'home', pos: 'FV', s: 20, w: 'deniz', role: 'Forvet', ifc: 'Ceza sahasında doğru anı yakalarsa', then: 'Tek pozisyon maçı koparabilir' },
       ] },
     { type: 'atmo', seg: [21, 22], chapter: { n: '06', t: 'TRİBÜN VE HAVA' },
-      wx: { temp: '≈5°C', sky: 'Açık', rain: '%0', wind: '2 km/sa', hum: '%69', src: 'Open-Meteo 9 günlük tahmin · Atina 22:00 yerel' },
+      wx: { city: 'ATİNA', temp: '≈5°C', sky: 'Açık', rain: '%0', wind: '2 km/sa', hum: '%69', src: 'Open-Meteo 9 günlük tahmin · Atina 22:00 yerel' },
       crowd: { major: 'away', share: .9, rows: [['Ev sahibi', 'AEK'], ['Stat', 'AEK Arena · Atina'], ['Beklenti', 'ev sahibi ağırlıklı, ateşli']] } },
     { type: 'balance', seg: [23, 24], chapter: { n: '07', t: 'FAVORİ VE GERÇEK' },
       lean: 0.63, note: 'arka planda: Elo + form + bağlam modeli · oran değil, eğilim' },

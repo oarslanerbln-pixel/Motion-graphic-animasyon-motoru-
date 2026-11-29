@@ -66,6 +66,11 @@ function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 101390
 const F = (w, px, fam = 'Manrope') => (typeof TH !== 'undefined' && TH.serif && fam === 'Unbounded') ? (w >= 700 ? `900 ${Math.round(px * 1.06)}px 'Playfair Display'` : `600 ${Math.round(px)}px 'Manrope'`) : `${w} ${Math.round(px)}px '${fam}'`;
 const lowTR = s => s.toLocaleLowerCase('tr-TR');
 function rrect(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function ink(hex) {   // açık zeminde parlak renkleri okunur hale getir
+  if (typeof TH === 'undefined' || !TH.light || !/^#/.test(hex)) return hex;
+  const n = parseInt(hex.slice(1), 16), L = (.299 * (n >> 16) + .587 * ((n >> 8) & 255) + .114 * (n & 255)) / 255;
+  return L > .55 ? shade(hex, .5) : hex;
+}
 function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 
 // ---------- fontlar (yerel @fontsource, latin + latin-ext) ----------
@@ -804,7 +809,7 @@ SC.tactic = (c) => {
   if (EP.lineupNote) maskText(EP.lineupNote, V ? W / 2 : hx, V ? hy + 182 * U : hy + 112 * U, F(500, 19 * U, 'JetBrains Mono'), TH.mut2, win(lt, .9, 1.7) * (1 - dim * 1.5), al, 2 * U);
   const cur = B.filter(b => T >= b.t - .1).length - 1;
   if (cur >= 0) {
-    const b = B[cur], col = b.k === 'rakip' ? EP.away.ring : TH.acc, sp = win(T, b.t - .1, b.t + .45);
+    const b = B[cur], col = b.k === 'rakip' ? ink(EP.away.ring) : TH.acc, sp = win(T, b.t - .1, b.t + .45);
     g.font = F(700, 24 * U, 'JetBrains Mono'); g.letterSpacing = 3 * U + 'px';
     const tw = g.measureText(b.label).width + 44 * U, bx = V ? W / 2 - tw / 2 : hx, by = V ? hy + 96 * U : hy + 32 * U;
     g.save(); g.globalAlpha = a * eOut(sp); g.translate(0, (1 - eExpo(sp)) * 14 * U);
@@ -846,7 +851,7 @@ SC.scen = (c) => {
     g.fillStyle = TH.hi; g.font = F(800, fitPx(it.t, 800, 'Manrope', (V ? 46 : 40) * U, tmw)); g.fillText(it.t, tx0, y + (V ? 70 : 140) * U);
     g.fillStyle = TH.mut; g.font = F(500, (V ? 26 : 24) * U); wrapText(it.d, tx0, y + (V ? 112 : 186) * U, tmw, (V ? 32 : 32) * U);
     if (it.adv) {   // nitel avantaj göstergesi (yüzde yok)
-      const lab = it.adv === 'even' ? 'DENGE' : 'AVANTAJ · ' + (it.adv === 'away' ? EP.away.name : EP.home.name), col = it.adv === 'away' ? EP.away.ring : it.adv === 'even' ? TH.mut : TH.acc;
+      const lab = it.adv === 'even' ? 'DENGE' : 'AVANTAJ · ' + (it.adv === 'away' ? EP.away.name : EP.home.name), col = it.adv === 'away' ? ink(EP.away.ring) : it.adv === 'even' ? TH.mut : TH.acc;
       const q = eOut(win(lt, .9 + i * .2, 1.6 + i * .2)), by = y + ch - (V ? 70 : 92) * U;
       g.save(); g.globalAlpha *= q; g.font = F(700, 20 * U, 'JetBrains Mono'); g.letterSpacing = 3 * U + 'px'; const lw = g.measureText(lab).width + 40 * U;
       rrect(x + pad, by, lw, 44 * U, 22 * U); g.fillStyle = hexA(col, .14); g.fill(); g.strokeStyle = hexA(col, .8); g.lineWidth = 1.4 * U; g.stroke();
@@ -911,9 +916,9 @@ function badge(x, y, r, team, txt) {
 }
 SC.form = (c) => {
   const { lt, a, sc, T } = c, si = sc.seg[0];
-  g.save(); g.globalAlpha = a; header(c, 'TABLO VE FORM', 'UEFA Avrupa Ligi · lig aşaması · son 4 maç');
-  const n = sc.teams.length, cw = V ? 900 * U : 760 * U, ch = V ? 560 * U : 600 * U, gp = 40 * U;
-  const x0 = V ? (W - cw) / 2 : (W - (n * cw + gp)) / 2, y0 = V ? H * .22 : H * .28;
+  g.save(); g.globalAlpha = a; header(c, 'TABLO VE FORM', sc.sub || (EP.kicker.split('·')[0].trim().replace(/^UEFA /, 'UEFA ') + ' · lig aşaması · son ' + sc.teams[0].res.length + ' maç'));
+  const nr = Math.max(...sc.teams.map(t => t.res.length)), n = sc.teams.length, cw = V ? 900 * U : 760 * U, ch = (V ? 290 : 280) * U + nr * (V ? 64 : 58) * U, gp = 40 * U;
+  const x0 = V ? (W - cw) / 2 : (W - (n * cw + gp)) / 2, y0 = V ? H * .22 : H * .245;
   const hot = hotIdx(sc.teams, T, si);
   sc.teams.forEach((t, i) => {
     const p = eOut(win(lt, .3 + i * .25, 1.2 + i * .25)); if (p <= 0) return;
@@ -922,12 +927,12 @@ SC.form = (c) => {
     glass(x, y, cw, ch, 26 * U, 1, hot === i ? team.ring : TH.hi);
     const pad = 40 * U; g.textAlign = 'left';
     g.fillStyle = TH.hi; g.font = F(800, 34 * U, 'Unbounded'); g.fillText(nameOf(t.side), x + pad, y + 70 * U);
-    g.fillStyle = team.ring; g.font = F(900, 120 * U, 'Playfair Display'); g.fillText(String(t.pts), x + pad, y + 210 * U);
+    g.fillStyle = ink(team.ring); g.font = F(900, 104 * U, 'Playfair Display'); g.fillText(String(t.pts), x + pad, y + 186 * U);
     const pw = g.measureText(String(t.pts)).width;
-    g.fillStyle = TH.mut; g.font = F(700, 24 * U); g.fillText('puan · ' + t.rank + ' sıra', x + pad + pw + 20 * U, y + 200 * U);
+    g.fillStyle = TH.mut; g.font = F(700, 24 * U); g.fillText('puan · ' + t.rank + ' sıra', x + pad + pw + 20 * U, y + 178 * U);
     t.res.forEach(([r, opp, sc2], j) => {
       const q = eOut(win(lt, 1.0 + i * .25 + j * .12, 1.6 + i * .25 + j * .12)); if (q <= 0) return;
-      const ry = y + (V ? 270 : 290) * U + j * (V ? 66 : 70) * U;
+      const ry = y + (V ? 260 : 238) * U + j * (V ? 64 : 58) * U;
       g.save(); g.globalAlpha *= q;
       rrect(x + pad, ry, 52 * U, 52 * U, 12 * U); g.fillStyle = hexA(RES_COL[r], .2); g.fill(); g.strokeStyle = RES_COL[r]; g.lineWidth = 1.5 * U; g.stroke();
       g.fillStyle = RES_COL[r]; g.font = F(800, 24 * U); g.textAlign = 'center'; g.fillText(RES_TXT[r], x + pad + 26 * U, ry + 35 * U);
@@ -979,11 +984,12 @@ SC.atmo = (c) => {
   if (p > 0) {
     const x = x0, y = y0 + (1 - p) * 40 * U, pad = 44 * U;
     g.save(); g.globalAlpha = a * p; glass(x, y, cw, ch, 26 * U, 1);
-    g.fillStyle = TH.mut2; g.font = F(700, 19 * U, 'JetBrains Mono'); g.letterSpacing = 3 * U + 'px'; g.textAlign = 'left'; g.fillText('MAÇ SAATİNDE BATUM', x + pad, y + 64 * U); g.letterSpacing = '0px';
+    g.fillStyle = TH.mut2; g.font = F(700, 19 * U, 'JetBrains Mono'); g.letterSpacing = 3 * U + 'px'; g.textAlign = 'left'; g.fillText('MAÇ SAATİNDE ' + (wx.city || 'BATUM'), x + pad, y + 64 * U); g.letterSpacing = '0px';
     // ay ikonu (gece, açık)
     const mx = x + cw - pad - 60 * U, my = y + 150 * U;
-    g.fillStyle = '#F2ECD8'; g.beginPath(); g.arc(mx, my, 50 * U, 0, 6.283); g.fill();
-    g.fillStyle = 'rgba(14,8,28,1)'; g.beginPath(); g.arc(mx + 22 * U, my - 14 * U, 44 * U, 0, 6.283); g.fill();
+    g.save(); g.beginPath(); g.arc(mx, my, 50 * U, 0, 6.283); g.clip();   // hilal: daire − kaydırılmış daire
+    g.beginPath(); g.arc(mx, my, 50 * U, 0, 6.283); g.arc(mx + 22 * U, my - 14 * U, 44 * U, 0, 6.283);
+    g.fillStyle = TH.light ? '#C9A24E' : '#F2ECD8'; g.fill('evenodd'); g.restore();
     g.fillStyle = TH.hi; g.font = F(300, 150 * U, 'Unbounded'); g.fillText(wx.temp, x + pad, y + 250 * U);
     g.fillStyle = TH.acc; g.font = F(800, 34 * U); g.fillText(wx.sky, x + pad, y + 310 * U);
     [['YAĞIŞ', wx.rain], ['RÜZGÂR', wx.wind], ['NEM', wx.hum]].forEach(([k, v], j) => {
@@ -1004,7 +1010,7 @@ SC.atmo = (c) => {
     for (let row = 0; row < 5; row++) for (let k = 0; k < 34; k++) {
       const t = k / 33, ang = Math.PI * (1 + t), R = R0 + row * 18 * U, on = t <= fill;
       const cr = sc.crowd || {}, maj = cr.major === 'away' ? EP.away : EP.home, mino = cr.major === 'away' ? EP.home : EP.away, sh = cr.share ?? .8;
-      g.fillStyle = on ? (t < sh ? (maj.c1 === '#F4F4F2' ? (TH.light ? '#9AA3B5' : '#EDEDEA') : hexA(maj.c1, .95)) : hexA(mino.ring, .9)) : `rgba(${TH.glassRGB},.08)`;
+      g.fillStyle = on ? (t < sh ? (maj.c1 === '#F4F4F2' ? (TH.light ? '#9AA3B5' : '#EDEDEA') : hexA(maj.c1, .95)) : hexA(mino.c1 === '#F4F4F2' ? mino.ring : mino.c1, .9)) : `rgba(${TH.glassRGB},.08)`;
       g.beginPath(); g.arc(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R * .62, 4.2 * U, 0, 6.283); g.fill();
     }
     const lines = (sc.crowd && sc.crowd.rows) || [['Kâğıt üstünde ev sahibi', EP.home.name], ['Saha', 'tarafsız · Batum'], ['Beklenti', 'Türk taraftar ağırlıklı']];
