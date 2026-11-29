@@ -22,7 +22,8 @@ window.EP = {
   ],
 
   scenes: [
-    { type: 'intro', seg: [0, 1] },
+    { type: 'cold', seg: [0, 0] },
+    { type: 'intro', seg: [1, 1] },
     { type: 'tactic', seg: [2, 2], formation: '4-2-3-1', title: 'PLAN NE?',
       beats: [ { k: 'bitir', s: 2, w: 'aek', camSeg: true, cutter: 'YUNUS', finisher: 'DENİZ GÜL', cross: 'yüksek', arrive: 'hızlı', label: 'PRES Mİ, HIZ MI?' } ] },
     { type: 'players', seg: [3, 3],
@@ -53,4 +54,12 @@ window.EP = {
   passes: [ [5, 6], [6, 7], [7, 8] ],   // TORREIRA → LEMINA → BATRAKOV → BARIŞ ALPER
   // AEK: kadro tahmini maç haftası; şimdilik isimsiz 4-3-3 yerleşimi
   opp: [ [.95,.5],[.82,.82],[.84,.62],[.84,.38],[.82,.18],[.72,.64],[.72,.36],[.66,.5],[.58,.72],[.58,.28],[.47,.42] ],
+  // açılış (cold open): ağır çekim kontra, soru büyük yazıyla — sahne 'cold'
+  cold: { q: "ASLAN ATİNA'DA|KÜKREYECEK Mİ?",
+    play: { ball0: 'h:LEMINA', steps: [
+      { d: 1.0, ball: 'h:BATRAKOV', runs: [['h:YUNUS', [.74, .14]], ['a:9', [.50, .40]]] },
+      { d: 1.2, ball: 'h:YUNUS', hl: ['h:YUNUS'] },
+      { d: 1.1, runs: [['h:YUNUS', [.84, .30]], ['a:4', [.86, .24]], ['h:DENİZ GÜL', [.84, .50]]], hl: ['h:YUNUS'] },
+      { d: 1.0, ball: 'h:DENİZ GÜL', lob: true, runs: [['h:DENİZ GÜL', [.88, .50]], ['a:3', [.89, .44]]], hl: ['h:DENİZ GÜL'] },
+    ] } },
 };

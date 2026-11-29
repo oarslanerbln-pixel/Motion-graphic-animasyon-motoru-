@@ -896,6 +896,195 @@ SC.outro = (c) => {
   g.restore();
 };
 
+// ---------- oyun sistemi: veriden kısa taktik animasyonlar (senaryolar, açılış) ----------
+// play: { ball0: 'h:İSİM' | 'a:N' | [x,y], steps: [{ d, runs: [[ref,[x,y]],..], ball: ref|[x,y], lob, shot: 'away'|'home', q, press: [x,y], hl: [ref..] }] }
+// ref: 'h:TORREIRA' (muhtemel 11'de ad ya da mevki) · 'a:7' (rakip dizilişinde sıra). Koordinat 0–1, ev takımı sağa hücum eder.
+function refKey(r) {
+  if (Array.isArray(r)) return null;
+  const [s, v] = r.split(':');
+  if (s === 'a') return 'a' + (+v);
+  const i = EP.lineup.findIndex(p => p.nm === v || p.pos === v); return i >= 0 ? 'h' + i : null;
+}
+function playBase() {
+  const pos = {};
+  EP.lineup.forEach((p, i) => pos['h' + i] = P(p.x, p.y));
+  EP.opp.forEach(([x, y], i) => pos['a' + i] = P(x, y));
+  return pos;
+}
+function playLen(pl) { return pl.steps.reduce((s, st) => s + st.d, 0); }
+function playEval(pl, t0, T, k = 1) {
+  const pos = playBase(), trails = [], hl = new Set();
+  let holder = Array.isArray(pl.ball0) ? null : refKey(pl.ball0);
+  let bp = holder ? [...pos[holder]] : P(...pl.ball0), bz = 0, t = t0, flash = null, press = null;
+  for (const st of pl.steps) {
+    const d = st.d * k; if (T < t) break;
+    const u = cl((T - t) / d), e = eIO(u), age = T - (t + d);
+    const tgt = {};
+    for (const [r, to] of (st.runs || [])) { const kk = refKey(r); if (!kk) continue; const A = pos[kk], B = P(...to); tgt[kk] = B; pos[kk] = [lerp(A[0], B[0], e), lerp(A[1], B[1], e)]; trails.push({ A, B, p: e, age, run: true, side: kk[0] }); }
+    (st.hl || []).forEach(r => { const kk = refKey(r); if (kk) hl.add(kk); });
+    if (st.press) press = { X: P(...st.press), a: Math.sin(Math.PI * u) * .9 };
+    let goal = null;
+    if (st.shot) goal = st.shot === 'home' ? [-52.5, 1.5] : [52.5, -1.5];
+    if (st.ball !== undefined || goal) {
+      const kk = goal ? null : refKey(st.ball), A = [...bp];
+      const B = goal || (kk ? (tgt[kk] || pos[kk]) : P(...st.ball));
+      const ub = st.lob ? slowmo(u, .5) : eIO(u);
+      bp = [lerp(A[0], B[0], ub), lerp(A[1], B[1], ub)];
+      bz = st.lob ? Math.sin(Math.PI * u) * 9 : goal ? Math.sin(Math.PI * u * .8) * 1.6 : 0;
+      if (!goal) trails.push({ A, B, p: ub, age, pass: true, lob: st.lob });
+      holder = u >= 1 ? kk : null;
+      if (goal && u >= 1) flash = { X: B, a: age, side: st.shot };
+    } else if (holder) { bp = [...pos[holder]]; bz = 0; }
+    if (st.q && T >= t) flash = { X: bp, a: T - t, q: true };
+    t += d;
+  }
+  if (holder && pos[holder]) bp = [pos[holder][0] + .9, pos[holder][1] + .6];
+  return { pos, ball: [bp[0], bp[1], bz], trails, hl, flash, press };
+}
+function ball3d(X, Y, z, a = 1, sz = 1) {
+  const [gx, gy, gs] = proj(X, Y), r = 7.5 * U * gs * CAM.zm * sz;
+  g.save(); g.globalAlpha = a;
+  g.fillStyle = `rgba(0,0,0,${.35 * (1 - cl(z / 12))})`; g.beginPath(); g.ellipse(gx, gy, r * 1.25, r * .5 * (.4 + Math.cos(CAM.tilt) * .6), 0, 0, 6.283); g.fill();
+  const [bx, by] = projH(X, Y, z + 1.1);
+  const rg = g.createRadialGradient(bx - r * .35, by - r * .4, r * .1, bx, by, r);
+  rg.addColorStop(0, '#FFFFFF'); rg.addColorStop(.7, '#ECE8DE'); rg.addColorStop(1, '#A9A397');
+  g.fillStyle = rg; g.beginPath(); g.arc(bx, by, r, 0, 6.283); g.fill();
+  g.fillStyle = 'rgba(20,33,61,.75)'; g.beginPath(); g.arc(bx + r * .1, by + r * .05, r * .3, 0, 6.283); g.fill();
+  g.restore();
+}
+function setCam(cs) {
+  const kBase = V ? W * .64 / 68 : W * .60 / 105;
+  CAM.fx = cs.fx; CAM.fy = cs.fy; CAM.yaw = cs.yaw; CAM.tilt = cs.tilt; CAM.zm = cs.zm;
+  CAM.k = kBase * cs.zm; CAM.d = 1500 * U * Math.max(1, cs.zm * .85); CAM.cx = W / 2; CAM.cy = H * cs.cy;
+}
+// oyun durumunu çiz: izler, pres ısısı, figürler (derinliğe göre), top, gol / soru işareti
+function drawPlay(st, T, a, opt = {}) {
+  if (st.press && st.press.a > 0) heat(...st.press.X, 18, TH.pa, st.press.a);
+  for (const tr of st.trails) {
+    const fade = 1 - cl((tr.age - 1.6) / 1.2); if (fade <= 0) continue;
+    const col = tr.pass ? TH.paHi || TH.pa : tr.side === 'a' ? EP.away.ring : TH.pa2;
+    arrowW(tr.A, tr.B, tr.pass ? (tr.lob ? .18 : .06) : .12, tr.side === 'a' && tr.run ? ink(col) : col, tr.p * fade * a, tr.run, tr.pass ? 3.4 : 2.8);
+  }
+  const TOK = [];
+  EP.lineup.forEach((p, i) => { const kk = 'h' + i, h = st.hl.has(kk);
+    TOK.push([...st.pos[kk], EP.home, p.pos, h || opt.names ? p.nm : null, (V ? 22 : 20), a, h ? .8 + .2 * Math.sin(T * 6) : 0, 1]); });
+  EP.opp.forEach(([, , nm], i) => { const kk = 'a' + i, h = st.hl.has(kk);
+    TOK.push([...st.pos[kk], EP.away, null, h ? (nm || null) : null, V ? 20 : 18, a * (opt.oppA ?? .92), h ? .7 : 0, .9]); });
+  TOK.sort((p, q) => proj(p[0], p[1])[1] - proj(q[0], q[1])[1]).forEach(t => token(...t));
+  ball3d(st.ball[0], st.ball[1], st.ball[2], a);
+  const f = st.flash;
+  if (f && f.a >= 0 && f.a < 2.2) {
+    const [x, y, s] = proj(...f.X), q = cl(f.a / 1.4), al = a * (1 - cl((f.a - 1.4) / .8));
+    const col = f.q ? TH.acc : f.side === 'home' ? ink(EP.away.ring) : TH.acc;
+    g.save(); g.lineCap = 'round';
+    for (let k = 0; k < 3; k++) { const qq = cl(q * 1.4 - k * .22); if (qq <= 0) continue;
+      g.strokeStyle = hexA(col, (1 - qq) * al); g.lineWidth = 4 * U * (1 - qq); g.beginPath();
+      g.ellipse(x, y, (30 + 160 * eOut(qq)) * U * s * CAM.zm, (30 + 160 * eOut(qq)) * U * s * CAM.zm * Math.cos(CAM.tilt), 0, 0, 6.283); g.stroke(); }
+    const lab = f.q ? '?' : 'GOL', ty = y - 120 * U * s * CAM.zm;
+    g.globalAlpha = al * eOut(cl(f.a / .35)); g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = F(800, (f.q ? 110 : 76) * U, 'Unbounded'); g.letterSpacing = (f.q ? 0 : 8 * U) + 'px';
+    g.fillStyle = TH.light ? TH.hi : '#FFFFFF'; g.fillText(lab, x, ty - (1 - eOut(cl(f.a / .5))) * 30 * U);
+    g.restore();
+  }
+}
+function headerMasks() {   // üst başlık alanı ve altyazı bandı için zemin rengi geçişleri (taktik sahnesiyle aynı)
+  { const y0 = SUB.cy - SUB.fs * (V ? 3.4 : 2.9), y1 = SUB.cy + SUB.fs * .6, mg = g.createLinearGradient(0, y0, 0, y1);
+    mg.addColorStop(0, hexA(TH.bg[2], 0)); mg.addColorStop(.55, hexA(TH.bg[2], .78)); mg.addColorStop(1, hexA(TH.bg[2], .94));
+    g.fillStyle = mg; g.fillRect(0, y0, W, y1 - y0); g.fillStyle = hexA(TH.bg[2], .94); g.fillRect(0, y1, W, H - y1); }
+  { const y1 = V ? H * .30 : H * .36, tg = g.createLinearGradient(0, 0, 0, y1);
+    tg.addColorStop(0, hexA(TH.bg[2], .94)); tg.addColorStop(.6, hexA(TH.bg[2], .6)); tg.addColorStop(1, hexA(TH.bg[2], 0));
+    g.fillStyle = tg; g.fillRect(0, 0, W, y1); }
+}
+// Senaryolar sahada: her yol kendi kısa oyunuyla, kendi kelimesinde başlar. Üstte 3 sekme + etkin senaryonun kartı.
+SC.scenplay = (c) => {
+  const { lt, a, sc, T } = c, si = sc.seg[0], n = sc.items.length;
+  const st0 = sc.items.map(it => wT(it.s ?? si, it.w) - .15);
+  const win_ = i => [st0[i], i + 1 < n ? st0[i + 1] : sc.t1 + .3];
+  let cur = -1; st0.forEach((t, i) => { if (T >= t) cur = i; });
+  const t00 = sc.t0 + (sc.chapter ? 1.3 : 0);
+  // oyun durumu
+  let st = { pos: playBase(), ball: [...P(.5, .5), 0], trails: [], hl: new Set(), flash: null, press: null };
+  let k = 1;
+  if (cur >= 0 && sc.items[cur].play) {
+    const [w0, w1] = win_(cur), pl = sc.items[cur].play; k = cl((w1 - w0 - .5) / playLen(pl), .6, 1.15);
+    st = playEval(pl, w0 + .25, T, k);
+  }
+  // kamera: yayın açısı, topu yumuşakça izler; golde itiş
+  const fl = st.flash && !st.flash.q ? eIO(cl(st.flash.a / .9)) * (1 - eIO(cl((st.flash.a - 1.6) / 1))) : 0;
+  const bx = st.ball[0] * .38;
+  const prevX = cur > 0 && sc.items[cur - 1].play ? playEval(sc.items[cur - 1].play, win_(cur - 1)[0] + .25, st0[cur], 1).ball[0] * .38 : 0;
+  const sw = cur >= 0 ? eIO(win(T, st0[cur], st0[cur] + .9)) : 1;
+  const intro = eRamp(win(T, t00, t00 + 2));
+  setCam({ fx: lerp(prevX, bx, sw) * intro + (st.flash && !st.flash.q ? st.flash.X[0] * .12 * fl : 0), fy: 0,
+    yaw: lerp(V ? .4 : -.35, (V ? .05 : -.08) + Math.sin(T * .18) * .05, intro), tilt: lerp(.3, V ? .92 : .96, intro) + .06 * fl,
+    zm: lerp(.85, V ? 1.12 : 1.2, intro) + .22 * fl, cy: V ? .54 : .63 });
+  g.save(); g.globalAlpha = a;
+  drawPitch(1, win(lt, .1, 1.6));
+  drawPlay(st, T, a * win(lt, .6, 1.4));
+  if (!CLEAN) headerMasks();
+  if (!CLEAN) {
+    const hx = V ? W / 2 : 120 * U, al = V ? 'center' : 'left', hy = V ? H * .115 : H * .14;
+    maskText(sc.title || 'KİM NASIL OYNARSA', hx, hy, F(800, (V ? 50 : 42) * U, 'Unbounded'), TH.hi, win(lt, 0, .8), al, 2 * U);
+    // sekmeler
+    const tabW = V ? (W - 160 * U) / n - 14 * U : 300 * U, tabH = 52 * U, ty = hy + (V ? 48 : 36) * U;
+    const tx0 = V ? 80 * U : hx;
+    sc.items.forEach((it, i) => {
+      const p = eOut(win(lt, .3 + i * .12, 1 + i * .12)); if (p <= 0) return;
+      const x = tx0 + i * (tabW + 14 * U), on = i === cur, op = on ? eOut(win(T, st0[i], st0[i] + .4)) : 0;
+      const col = it.adv === 'away' ? ink(EP.away.ring) : it.adv === 'even' ? TH.mut : TH.acc;
+      g.save(); g.globalAlpha = a * p * (cur >= 0 && !on ? .55 : 1);
+      rrect(x, ty, tabW, tabH, tabH / 2); g.fillStyle = on ? hexA(col, .16 * op + .04) : `rgba(${TH.glassRGB},.05)`; g.fill();
+      g.strokeStyle = on ? hexA(col, .85) : hexA(TH.mut2, .35); g.lineWidth = 1.4 * U; g.stroke();
+      g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = F(700, 20 * U, 'JetBrains Mono'); g.fillStyle = on ? col : TH.mut2;
+      g.fillText('0' + (i + 1), x + 20 * U, ty + tabH / 2 + 1);
+      g.font = F(700, 20 * U); g.fillStyle = on ? TH.hi : TH.mut;
+      const lab = it.tab || it.t; g.fillText(lab.length > 26 ? lab.slice(0, 25) + '…' : lab, x + 64 * U, ty + tabH / 2 + 1);
+      g.restore();
+    });
+    // etkin senaryonun kartı (yatayda sağ üst, dikeyde sekmelerin altı)
+    if (cur >= 0) {
+      const it = sc.items[cur], p = eOut(win(T, st0[cur], st0[cur] + .6));
+      const cw = V ? W - 160 * U : 620 * U, chh = V ? 150 * U : 168 * U, cx = V ? 80 * U : W - cw - 110 * U, cy = V ? ty + tabH + 26 * U : H * .09;
+      g.save(); g.globalAlpha = a * p; g.translate(0, (1 - p) * 24 * U);
+      glass(cx, cy, cw, chh, 22 * U, 1);
+      const col = it.adv === 'away' ? ink(EP.away.ring) : it.adv === 'even' ? TH.mut : TH.acc;
+      g.fillStyle = col; g.fillRect(cx, cy + 22 * U, 4 * U, chh - 44 * U);
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = TH.hi; g.font = F(800, fitPx(it.t, 800, 'Manrope', (V ? 38 : 34) * U, cw - 70 * U)); g.fillText(it.t, cx + 34 * U, cy + 56 * U);
+      g.fillStyle = TH.mut; g.font = F(500, (V ? 25 : 23) * U); g.fillText(it.d, cx + 34 * U, cy + 92 * U);
+      if (it.adv) {
+        const lab = it.adv === 'even' ? 'DENGE' : 'AVANTAJ · ' + (it.adv === 'away' ? EP.away.name : EP.home.name);
+        g.font = F(700, 18 * U, 'JetBrains Mono'); g.letterSpacing = 3 * U + 'px'; const lw = g.measureText(lab).width + 36 * U;
+        rrect(cx + 34 * U, cy + chh - 54 * U, lw, 36 * U, 18 * U); g.fillStyle = hexA(col, .14); g.fill(); g.strokeStyle = hexA(col, .8); g.lineWidth = 1.3 * U; g.stroke();
+        g.fillStyle = col; g.textBaseline = 'middle'; g.fillText(lab, cx + 52 * U, cy + chh - 35 * U);
+      }
+      g.restore();
+    }
+  }
+  g.restore();
+};
+// Açılış: düşük açıdan, ağır çekimde tek bir an; sonra soru büyük serif yazıyla. EP.cold = { q: 'METİN', play }
+SC.cold = (c) => {
+  const { lt, a, sc, T } = c, cd = EP.cold || {}, d = sc.t1 - sc.t0;
+  const pl = cd.play, k = pl ? cl((d * .62) / playLen(pl), .5, 1.6) : 1;
+  const st = pl ? playEval(pl, sc.t0 + .2, T, k) : { pos: playBase(), ball: [0, 0, 0], trails: [], hl: new Set() };
+  const u = cl(lt / d);
+  setCam({ fx: st.ball[0] * .5, fy: st.ball[1] * .3, yaw: (V ? .55 : -.6) + u * (V ? -.45 : .5), tilt: .62 + .25 * eIO(u), zm: (V ? 1.45 : 1.4) - .25 * eIO(u), cy: (V ? .5 : .56) + .08 * eIO(win(T, sc.t0 + d * .45, sc.t0 + d * .7)) });
+  g.save(); g.globalAlpha = a;
+  drawPitch(1, 1);
+  drawPlay(st, T, a, { oppA: .85 });
+  // soru: sahnenin ikinci yarısında, kâğıt rengi şerit üstünde
+  const qt = sc.t0 + d * .55, qp = win(T, qt, qt + .9);
+  if (qp > 0 && cd.q && !CLEAN) {
+    const lines = cd.q.split('|'), fs = (V ? 92 : 84) * U, lh = fs * 1.08, yc = V ? H * .22 : H * .24;
+    const band = eExpo(qp);
+    g.fillStyle = hexA(TH.bg[2], .9 * band); g.fillRect(0, yc - lines.length * lh / 2 - 70 * U, W, lines.length * lh + 120 * U);
+    g.fillStyle = TH.acc; g.fillRect(W / 2 - 220 * U * band, yc + lines.length * lh / 2 + 18 * U, 440 * U * band, 3 * U);
+    lines.forEach((l, i) => maskText(l, W / 2, yc - (lines.length - 1) * lh / 2 + i * lh + fs * .35, F(800, fitPx(l, 800, 'Unbounded', fs, W * .86), 'Unbounded'), TH.hi, win(T, qt + i * .15, qt + .8 + i * .15), 'center', 1 * U));
+  }
+  g.restore();
+};
+
 // ---------- uzun bölüm sahneleri ----------
 const RES_COL = { G: '#7FE0A8', B: '#C5B8E2', M: '#E58AA8' }, RES_TXT = { G: 'G', B: 'B', M: 'M' };
 const teamOf = s => s === 'away' ? EP.away : EP.home;
@@ -1144,7 +1333,7 @@ function render(T) {
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   bg(T);
   chalkDust();
-  const inTac = EP.scenes.filter(s => s.type === 'tactic').reduce((m, tac) => Math.max(m, win(T, tac.t0, tac.t0 + .6) * (1 - win(T, tac.t1, tac.t1 + .6))), 0);
+  const inTac = EP.scenes.filter(s => ['tactic', 'scenplay', 'cold'].includes(s.type)).reduce((m, tac) => Math.max(m, win(T, tac.t0, tac.t0 + .6) * (1 - win(T, tac.t1, tac.t1 + .6))), 0);
   beams(T, 1 - .35 * inTac);
   bokeh(T, false, 1 - .4 * inTac);
   for (const sc of EP.scenes) {

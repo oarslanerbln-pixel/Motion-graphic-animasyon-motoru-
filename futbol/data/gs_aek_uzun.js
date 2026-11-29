@@ -50,7 +50,8 @@ window.EP = {
   ],
 
   scenes: [
-    { type: 'intro', seg: [0, 2] },
+    { type: 'cold', seg: [0, 0] },
+    { type: 'intro', seg: [1, 2] },
     { type: 'card', seg: [3, 5], chapter: { n: '01', t: 'MAÇ KARTI' },
       tiles: [
         { k: 'TARİH', v: '8 Aralık', s: 'Salı' },
@@ -88,14 +89,45 @@ window.EP = {
       crowd: { major: 'away', share: .9, rows: [['Ev sahibi', 'AEK'], ['Stat', 'AEK Arena · Atina'], ['Beklenti', 'ev sahibi ağırlıklı, ateşli']] } },
     { type: 'balance', seg: [23, 24], chapter: { n: '07', t: 'FAVORİ VE GERÇEK' },
       lean: 0.63, note: 'arka planda: Elo + form + bağlam modeli · oran değil, eğilim' },
-    { type: 'scen', seg: [25, 29], chapter: { n: '08', t: 'KİM NASIL OYNARSA' }, title: 'KİM NASIL OYNARSA', sub: 'taktik yollar · tahmin değil',
+    { type: 'scenplay', seg: [25, 29], chapter: { n: '08', t: 'KİM NASIL OYNARSA' }, title: 'KİM NASIL OYNARSA',
       items: [
-        { t: 'Sakin ilk 20 dk + erken gol', d: 'AEK açılır, kontra alanları doğar', adv: 'home', w: 'galatasaray', s: 25 },
-        { t: 'AEK presi + erken gol', d: 'Tribün on ikinci oyuncu olur', adv: 'away', w: 'ama', s: 27 },
-        { t: 'Uzun süre eşitlik', d: 'Duran top ya da tek bireysel hareket', adv: 'even', w: 'skor', s: 28 },
+        { t: 'Sakin ilk 20 dk + erken gol', tab: 'Sakin başlangıç', d: 'AEK açılır, kontra alanları doğar', adv: 'home', w: 'galatasaray', s: 25,
+          play: { ball0: 'h:ABDÜLKERİM', steps: [
+            { d: 1.0, ball: 'h:TORREIRA', runs: [['a:10', [.30, .40]], ['a:9', [.36, .26]]], press: [.30, .40] },
+            { d: 0.9, ball: 'h:LEMINA', runs: [['a:7', [.44, .48]]], hl: ['h:TORREIRA'] },
+            { d: 0.9, ball: 'h:BATRAKOV', runs: [['h:BARIŞ ALPER', [.76, .86]], ['a:8', [.62, .74]]] },
+            { d: 1.1, ball: 'h:BARIŞ ALPER', runs: [['h:DENİZ GÜL', [.86, .54]], ['a:2', [.88, .60]]], hl: ['h:BARIŞ ALPER'] },
+            { d: 1.0, ball: 'h:DENİZ GÜL', lob: true, runs: [['h:BARIŞ ALPER', [.86, .86]]], hl: ['h:DENİZ GÜL'] },
+            { d: 0.6, shot: 'away', hl: ['h:DENİZ GÜL'] },
+          ] } },
+        { t: 'AEK presi + erken gol', tab: 'AEK presi', d: 'Tribün on ikinci oyuncu olur', adv: 'away', w: 'ama', s: 27,
+          play: { ball0: 'h:UĞURCAN', steps: [
+            { d: 1.0, ball: 'h:SÁNCHEZ', runs: [['a:10', [.27, .56]], ['a:8', [.33, .82]], ['a:9', [.33, .30]], ['a:7', [.40, .55]]], press: [.24, .62] },
+            { d: 0.8, runs: [['a:10', [.23, .62]]], press: [.22, .63], hl: ['a:10'] },
+            { d: 0.6, ball: 'a:10', hl: ['a:10'] },
+            { d: 0.8, ball: 'a:9', runs: [['a:9', [.16, .42]], ['h:ABDÜLKERİM', [.14, .48]]] },
+            { d: 0.6, shot: 'home', hl: ['a:9'] },
+          ] } },
+        { t: 'Uzun süre eşitlik', tab: 'Uzun eşitlik', d: 'Duran top ya da tek bireysel hareket', adv: 'even', w: 'skor', s: 28,
+          play: { ball0: [.77, .30], steps: [
+            { d: 1.3, runs: [['h:BATRAKOV', [.75, .28]], ['h:DENİZ GÜL', [.88, .46]], ['h:SÁNCHEZ', [.87, .57]], ['h:ABDÜLKERİM', [.86, .40]],
+                             ['a:2', [.90, .56]], ['a:3', [.90, .45]], ['a:7', [.88, .51]], ['a:6', [.86, .36]], ['a:5', [.87, .62]]] },
+            { d: 0.7 },
+            { d: 1.2, ball: [.91, .50], lob: true },
+            { d: 0.8, q: true },
+          ] } },
       ] },
     { type: 'outro', seg: [30, 32] },
   ],
+
+  // açılış (cold open): ağır çekim kontra, soru büyük yazıyla — sahne 'cold'
+  cold: { q: "ATİNA'DA|SICAK BİR GECE",
+    play: { ball0: 'h:LEMINA', steps: [
+      { d: 1.0, ball: 'h:BATRAKOV', runs: [['h:YUNUS', [.74, .14]], ['a:9', [.50, .40]]] },
+      { d: 1.2, ball: 'h:YUNUS', hl: ['h:YUNUS'] },
+      { d: 1.1, runs: [['h:YUNUS', [.84, .30]], ['a:4', [.86, .24]], ['h:DENİZ GÜL', [.84, .50]]], hl: ['h:YUNUS'] },
+      { d: 1.0, ball: 'h:DENİZ GÜL', lob: true, runs: [['h:DENİZ GÜL', [.88, .50]], ['a:3', [.89, .44]]], hl: ['h:DENİZ GÜL'] },
+    ] } },
 
   // Muhtemel 11 — [DOĞRULA] Aston Villa maçı kadro haberleri çelişkili (Osimhen dizinden ameliyatlı, sağ bek ve forvet belirsiz).
   // Yayından 2 gün önce (6 Aralık) basın tahminleriyle güncellenecek. Forma numarası yazılmaz.

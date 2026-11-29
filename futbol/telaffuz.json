@@ -1,0 +1,15 @@
+{
+  "_not": "Yalnızca TTS'e giden metne uygulanır; altyazı ve ekran yazısı değişmez. Bir isim yanlış okunursa buraya ekle, o repliği --only N ile yeniden üret.",
+  "gemini": {
+    "Leverkusen": "Leverkuzen",
+    "Saint-Gilloise": "Sen Jilvaz",
+    "Union SG": "Yunyon Sen Jilvaz",
+    "Feyenoord": "Feyenord",
+    "Jablonec": "Yablonets",
+    "Omonia": "Omonya",
+    "Crvena Zvezda": "Tsırvena Zvezda",
+    "LASK": "Lask",
+    "Vlahović": "Vlahoviç",
+    "Torreira": "Toreyra"
+  }
+}
