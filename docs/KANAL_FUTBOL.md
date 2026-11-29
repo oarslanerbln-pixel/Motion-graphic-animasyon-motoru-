@@ -109,6 +109,8 @@ UEFA kulüp maçları Salı/Çarşamba (ŞL) ve Perşembe (AL/KL) oynanır. Yay�
 
 ### Ses: Gemini TTS
 - Model: `gemini-2.5-pro-preview-tts` (kalite) ya da `gemini-2.5-flash-preview-tts` (hız ve maliyet). Türkçe (tr-TR) destekleniyor; üslup doğal dil talimatıyla yönetiliyor.
+- **Otomatik kalite kontrolü:** her replik üretilir üretilmez Whisper-small ile dinlenir; metne uymazsa (talimat okunmuş, kelime yutulmuş) yeniden üretilir, ikinci denemede üslup talimatı kaldırılır. Önbelleği yeniden dinlemek için `--qa-only` (API isteği yok). Sonuç: `out/<ep>/tts_qa.json`.
+- **Telaffuz sözlüğü:** `futbol/telaffuz.json` → yalnızca TTS'e giden metne uygulanır, altyazı değişmez. Yanlış okunan isim buraya eklenir, o replik `--only N` ile yeniden üretilir.
 - **Her replik ayrı sentezlenir** → segment zamanları kesin bilinir → `data/<ep>_tl.js`. Kelime zamanları hece oranıyla dağıtılır (kit §3).
 - Alternatif: ElevenLabs v3 (Türkçe, duygu etiketleri). İki motorun aynı senaryoyla A/B testi önerilir.
 - Kit kuralları geçerli: SFX yok, müzik konuşmada ≈0.13, aralarda ≈0.34, `loudnorm=I=-14:TP=-1.2`.
@@ -117,7 +119,9 @@ UEFA kulüp maçları Salı/Çarşamba (ŞL) ve Perşembe (AL/KL) oynanır. Yay�
 ```
 futbol/
 ├─ engine.html        motor kabuğu (?ep=&w=&h=&s=&T=)
-├─ taktik.js          09 Taktik Tahta: sahneler (intro, card, tactic, scen, outro), karaoke, kamera
+├─ taktik.js          09 Taktik Tahta: sahneler (cold, intro, card, form, tactic, players, atmo, balance, scenplay, outro, cta), karaoke, kamera
+├─ telaffuz.json      TTS telaffuz sözlüğü
+├─ brand/thumb.mjs    küçük resim (--style fildisi: kâğıt paneli + serif başlık + saha karesi)
 ├─ data/<ep>.js       bölüm verisi: replikler, sahneler, diziliş, pas zinciri, rakip
 ├─ data/<ep>_tl.js    TTS sonrası gerçek zamanlar (otomatik)
 ├─ tts_gemini.py      Gemini TTS → out/<ep>/voice.wav + _tl.js
@@ -125,6 +129,18 @@ futbol/
 ├─ render.mjs         1,5× süpersampling, 2 worker, libx264
 └─ lib.mjs            yerel sunucu + motor açma
 ```
+
+### Oyun sistemi (sahada kısa animasyonlar)
+`cold` (açılış) ve `scenplay` (kim nasıl oynarsa) sahneleri veri dosyasındaki `play` tanımından oynar:
+```js
+play: { ball0: 'h:TORREIRA', steps: [
+  { d: 1.0, ball: 'h:LEMINA', runs: [['a:10', [.30, .40]]], press: [.30, .40] },   // pas + rakip koşusu + pres ısısı
+  { d: 1.0, ball: 'h:DENİZ GÜL', lob: true, hl: ['h:DENİZ GÜL'] },               // havadan orta, oyuncu vurgusu
+  { d: 0.6, shot: 'away' },                                                     // şut → "GOL" (shot: 'home' rakip golü)
+  { d: 0.8, q: true },                                                          // sonuç belirsiz: "?" halkası
+] }
+```
+`h:İSİM` muhtemel 11'deki ad ya da mevki, `a:N` rakip dizilişindeki sıra; koordinatlar 0–1 (ev takımı sağa hücum eder). Süreler senaryonun konuşma süresine göre otomatik ölçeklenir. Açılış: `EP.cold = { q: 'SATIR 1|SATIR 2', play }`, sahne `{ type: 'cold', seg: [0, 0] }`.
 
 ### Komutlar
 ```bash
