@@ -31,10 +31,11 @@ THEMES.lacivert = { name: 'Lacivert Gece (marka)', min: true, bg: ['#16284F', '#
   dust: '240,232,212', crowd: '240,212,150', acc: '#D4AF5A', acc2: '#9CC3E6', txt: '#F4EFE6', mut: '#BAC3D4', mut2: '#8C97AD',
   grass: ['rgba(15,38,54,.96)', 'rgba(12,32,46,.96)'], line: '244,239,230', pool: '212,192,140', slab: ['#10263A', '#040A12'],
   rim: '#F2D9A0', grid: .03, gloss: .8, refl: .22, bloom: .3, vig: .66, grade: ['rgba(30,60,120,.06)', 'soft-light'] };
-THEMES.fildisi = { name: 'Fildişi Editoryal', min: true, light: true, bg: ['#FBF8F2', '#F3EDE2', '#E9E1D2'], beam: ['20,33,61', '20,33,61'], beamI: 0, flare: '20,33,61',
+THEMES.fildisi = { name: 'Fildişi Editoryal', min: true, light: true, serif: true, bg: ['#FBF8F2', '#F3EDE2', '#E9E1D2'], beam: ['20,33,61', '20,33,61'], beamI: 0, flare: '20,33,61',
   dust: '20,33,61', crowd: '20,33,61', acc: '#8C6416', acc2: '#2F5D8A', txt: '#14213D', mut: '#4A5568', mut2: '#6B7280',
-  grass: ['rgba(236,229,215,1)', 'rgba(229,221,206,1)'], line: '20,33,61', pool: '20,33,61', slab: ['#D9CFBC', '#C3B8A3'],
-  rim: '#14213D', grid: 0, gloss: 0, refl: .06, bloom: 0, vig: .10, grade: ['rgba(0,0,0,0)', 'source-over'],
+  grass: ['rgba(24,68,47,1)', 'rgba(20,60,41,1)'], line: '246,241,231', pool: '255,250,235', slab: ['#123826', '#081a11'],
+  pa: '#E9C46A', pa2: '#CFE6F7', paHi: '#FFFFFF', grassTex: true, paperTex: true, pitchShadow: true,
+  rim: '#14213D', grid: 0, gloss: .35, refl: .06, bloom: 0, vig: .10, grade: ['rgba(0,0,0,0)', 'source-over'],
   hi: '#14213D', glassRGB: '20,33,61', subRGB: '20,33,61', shadeRGB: '244,239,230' };
 THEMES.stadyum = { name: 'Stadyum Yayını', min: true, bg: ['#12201A', '#08100C', '#020403'], beam: ['236,242,255', '236,242,255'], beamI: 1, flare: '230,238,255',
   dust: '235,240,250', crowd: '255,230,190', acc: '#F0C44E', acc2: '#7FD3FF', txt: '#F5F7F2', mut: '#C3CCC4', mut2: '#90A096',
@@ -44,7 +45,7 @@ THEMES.tebesir = { name: 'Tebeşir Tahtası', min: true, chalk: true, bg: ['#2C3
   dust: '240,240,230', crowd: '240,240,230', acc: '#F2D16B', acc2: '#9FD8E8', txt: '#EEF0EA', mut: '#C6CCC4', mut2: '#9AA39B',
   grass: ['rgba(48,62,55,.92)', 'rgba(45,58,52,.92)'], line: '238,240,232', pool: '255,250,230', slab: ['#26312B', '#151B18'],
   rim: '#EEF0EA', grid: 0, gloss: 0, refl: 0, bloom: .12, vig: .55, grade: ['rgba(0,0,0,0)', 'source-over'] };
-for (const t of Object.values(THEMES)) { t.hi = t.hi || '#FFFFFF'; t.glassRGB = t.glassRGB || '255,255,255'; t.subRGB = t.subRGB || '242,244,247'; t.shadeRGB = t.shadeRGB || '2,4,8'; }
+for (const t of Object.values(THEMES)) { t.pa = t.pa || t.acc; t.pa2 = t.pa2 || t.acc2; t.paHi = t.paHi || '#FFFFFF'; t.hi = t.hi || '#FFFFFF'; t.glassRGB = t.glassRGB || '255,255,255'; t.subRGB = t.subRGB || '242,244,247'; t.shadeRGB = t.shadeRGB || '2,4,8'; }
 const TH = THEMES[Q.get('theme')] || THEMES.gece;
 EP.spk.A.col = TH.acc2; EP.spk.T.col = TH.acc;
 let NOW = 0;
@@ -62,7 +63,7 @@ const eIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const eExpo = t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
 const eBack = t => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
-const F = (w, px, fam = 'Manrope') => `${w} ${Math.round(px)}px '${fam}'`;
+const F = (w, px, fam = 'Manrope') => (typeof TH !== 'undefined' && TH.serif && fam === 'Unbounded') ? (w >= 700 ? `900 ${Math.round(px * 1.06)}px 'Playfair Display'` : `600 ${Math.round(px)}px 'Manrope'`) : `${w} ${Math.round(px)}px '${fam}'`;
 const lowTR = s => s.toLocaleLowerCase('tr-TR');
 function rrect(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
@@ -160,6 +161,7 @@ function beams(T, inten) {
   }
   g.restore();
 }
+let GRASS = null, PAPER = null;
 function bg(T) {
   const gr = g.createRadialGradient(W * .5, H * .42, 0, W * .5, H * .5, Math.hypot(W, H) * .65);
   gr.addColorStop(0, TH.bg[0]); gr.addColorStop(.55, TH.bg[1]); gr.addColorStop(1, TH.bg[2]);
@@ -175,6 +177,12 @@ function bg(T) {
     g.beginPath(); g.arc(x, y, sz, 0, 6.283); g.fill();
   }
   g.restore();
+  if (TH.paperTex) {   // kağıt lifi: düşük frekanslı lekeler + ince lif
+    if (!PAPER) { PAPER = document.createElement('canvas'); PAPER.width = 1024; PAPER.height = 576; const c2 = PAPER.getContext('2d'), r = rng(12);
+      for (let k = 0; k < 2600; k++) { const x = r() * 1024, y = r() * 576, l = 4 + r() * 18, a = r() * 3.14;
+        c2.strokeStyle = `rgba(120,100,70,${.03 + r() * .05})`; c2.lineWidth = .6; c2.beginPath(); c2.moveTo(x, y); c2.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c2.stroke(); } }
+    g.save(); g.globalCompositeOperation = 'multiply'; g.drawImage(PAPER, 0, 0, W, H); g.restore();
+  }
 }
 let CHALK = null;
 function chalkDust() {
@@ -323,6 +331,9 @@ function drawPitch(a, draw) {
   let rg = g.createRadialGradient(cx0, cy0 + 60 * U, 0, cx0, cy0 + 60 * U, Math.max(W, H) * .5);
   rg.addColorStop(0, `rgba(${TH.pool},.10)`); rg.addColorStop(1, `rgba(${TH.pool},0)`);
   g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rg; g.fillRect(0, 0, W, H); g.restore();
+  // kağıt üstünde basılı tahta: yumuşak düşen gölge
+  if (TH.pitchShadow) { g.save(); g.shadowColor = 'rgba(20,33,61,.28)'; g.shadowBlur = 40 * U; g.shadowOffsetX = 14 * U; g.shadowOffsetY = 26 * U;
+    g.fillStyle = TH.slab[1]; g.beginPath(); pc.forEach(([x, y, s2], i) => i ? g.lineTo(x, y + 16 * U * s2) : g.moveTo(x, y + 16 * U * s2)); g.closePath(); g.fill(); g.restore(); }
   // 3D kalınlık: kenar yüzeyleri (arka kenarlar üst yüzeyin altında kalır)
   const th = 16 * U;
   for (let i = 0; i < 4; i++) {
@@ -338,6 +349,11 @@ function drawPitch(a, draw) {
     g.fillStyle = i % 2 ? TH.grass[0] : TH.grass[1]; g.fill();
   }
   g.save(); polyW(CORN, true); g.clip();
+  if (TH.grassTex) {   // ince çim dokusu (deterministik gürültü)
+    if (!GRASS) { GRASS = document.createElement('canvas'); GRASS.width = GRASS.height = 256; const gx = GRASS.getContext('2d'), id = gx.createImageData(256, 256), r = rng(5);
+      for (let i = 0; i < id.data.length; i += 4) { const v = r() < .5 ? 255 : 0; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 10 + r() * 22 | 0; } gx.putImageData(id, 0, 0); }
+    g.save(); g.globalCompositeOperation = 'overlay'; g.fillStyle = g.createPattern(GRASS, 'repeat'); g.fillRect(0, 0, W, H); g.restore();
+  }
   // ince ızgara (holo temalarda belirgin)
   if (TH.grid > 0) {
     g.strokeStyle = `rgba(${TH.line},${TH.grid})`; g.lineWidth = 1 * U;
@@ -369,8 +385,9 @@ function drawPitch(a, draw) {
   // çizgiler: çizim animasyonu + iki katmanlı glow
   g.lineCap = 'round'; g.lineJoin = 'round';
   for (const [lw, al] of TH.min ? [[4 * U, .10], [2 * U, 1]] : [[8 * U, .09], [3.4 * U, .22], [1.8 * U, .95]]) {
-    g.strokeStyle = `rgba(${TH.line},${al})`; g.lineWidth = lw;
+    g.strokeStyle = `rgba(${TH.line},${al})`;
     PL.forEach((l, i) => {
+      const mid = l[l.length >> 1]; g.lineWidth = lw * Math.min(1.6, proj(mid[0], mid[1])[2]) * Math.sqrt(CAM.zm);   // perspektife göre incelen çizgi
       const p = cl(draw * 1.6 - i * .045); if (p <= 0) return;
       const n = Math.max(2, Math.ceil(l.length * p));
       polyW(l.slice(0, n)); g.stroke();
@@ -398,8 +415,74 @@ function rgbOf(hex) { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n 
 function shade(hex, f, a = 1) { const [r, gg, b] = rgbOf(hex); return `rgba(${r * f | 0},${gg * f | 0},${b * f | 0},${a})`; }
 function tint(hex, f, a = 1) { const [r, gg, b] = rgbOf(hex); return `rgba(${r + (255 - r) * f | 0},${gg + (255 - gg) * f | 0},${b + (255 - b) * f | 0},${a})`; }
 // 3D disk jeton: silindir gövde + parlak üst yüz + kenar ışığı + zemin yansıması
+// Oyuncu figürü: minimal heykelcik (taban + şort + forma gövdesi + baş), kameraya bakan "billboard", zemine oturur
+function figure(X, Y, team, num, label, sz, a, hl = 0, ls = 1) {
+  if (a <= 0) return;
+  const [x, y, sc0] = proj(X, Y), sc = sc0 * CAM.zm;
+  const s = sz * U * sc / 20;                       // ölçek birimi (sz=20 → 1)
+  const up = .38 + .62 * Math.sin(CAM.tilt);        // eğime göre dikey boy
+  const ky = .12 + .88 * Math.cos(CAM.tilt);
+  const W0 = 30 * s, Hb = 70 * s * up;              // gövde genişliği, toplam boy
+  const dark = shade(team.c1, team.c1 === '#F4F4F2' ? .62 : .5);
+  g.save(); g.globalAlpha = a;
+  // seçim halesi (zeminde)
+  if (hl > 0) { g.save(); g.globalCompositeOperation = TH.light ? 'source-over' : 'lighter'; g.translate(x, y); g.scale(1, ky);
+    const rg = g.createRadialGradient(0, 0, W0 * .4, 0, 0, W0 * 2.6); rg.addColorStop(0, hexA(team.ring, .5 * hl)); rg.addColorStop(1, hexA(team.ring, 0));
+    g.fillStyle = rg; g.beginPath(); g.arc(0, 0, W0 * 2.6, 0, 6.283); g.fill(); g.restore(); }
+  // gölge: ışık sol üstten → sağa uzayan yumuşak gölge + temas gölgesi (AO)
+  g.save(); g.translate(x + W0 * .55, y + 2 * s); g.scale(1, ky * .55);
+  let rg = g.createRadialGradient(0, 0, 0, 0, 0, W0 * 1.5); rg.addColorStop(0, 'rgba(0,0,0,.42)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = rg; g.beginPath(); g.arc(0, 0, W0 * 1.5, 0, 6.283); g.fill(); g.restore();
+  g.save(); g.translate(x, y); g.scale(1, ky);
+  rg = g.createRadialGradient(0, 0, 0, 0, 0, W0 * .75); rg.addColorStop(0, 'rgba(0,0,0,.55)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = rg; g.beginPath(); g.arc(0, 0, W0 * .75, 0, 6.283); g.fill(); g.restore();
+  // taban plakası (subbuteo hissi)
+  g.save(); g.translate(x, y); g.scale(1, ky);
+  g.fillStyle = shade(team.c1, .35); g.beginPath(); g.ellipse(0, 2 * s, W0 * .62, W0 * .62, 0, 0, 6.283); g.fill();
+  const pg = g.createLinearGradient(-W0 * .6, 0, W0 * .6, 0); pg.addColorStop(0, tint(team.c1, .25)); pg.addColorStop(1, dark);
+  g.fillStyle = pg; g.beginPath(); g.ellipse(0, 0, W0 * .6, W0 * .6, 0, 0, 6.283); g.fill(); g.restore();
+  const yb = y - 1 * s;                              // ayak hizası
+  // bacaklar / şort
+  const legH = Hb * .26, shortH = Hb * .16, torsoH = Hb * .34, headR = W0 * .27;
+  const ySh = yb - legH, yTo = ySh - shortH, yHe = yTo - torsoH - headR * .85;
+  g.fillStyle = shade(team.c2 === '#0B0B0C' ? '#1A1A1C' : team.c2, .85);
+  rrect(x - W0 * .28, ySh, W0 * .2, legH, W0 * .08); g.fill(); rrect(x + W0 * .08, ySh, W0 * .2, legH, W0 * .08); g.fill();
+  const shc = team.c2 === '#0B0B0C' ? '#16161A' : team.c2;
+  let lg = g.createLinearGradient(x - W0 * .4, 0, x + W0 * .4, 0); lg.addColorStop(0, tint(shc, .15)); lg.addColorStop(1, shade(shc, .7));
+  g.fillStyle = lg; rrect(x - W0 * .36, yTo, W0 * .72, shortH + 2 * s, W0 * .1); g.fill();
+  // gövde: omuzlar geniş, bele doğru daralan forma
+  lg = g.createLinearGradient(x - W0 * .55, 0, x + W0 * .55, 0);
+  lg.addColorStop(0, tint(team.c1, .35)); lg.addColorStop(.45, team.c1); lg.addColorStop(1, dark);
+  g.fillStyle = lg; g.beginPath();
+  const sw = W0 * .52, ww = W0 * .38, top = yTo - torsoH;
+  g.moveTo(x - ww, yTo + 2 * s); g.lineTo(x - sw, top + torsoH * .18); g.quadraticCurveTo(x - sw, top, x - sw * .55, top);
+  g.lineTo(x + sw * .55, top); g.quadraticCurveTo(x + sw, top, x + sw, top + torsoH * .18); g.lineTo(x + ww, yTo + 2 * s); g.closePath(); g.fill();
+  // forma şeridi / ince kontur
+  g.lineWidth = Math.max(1, 1.2 * s); g.strokeStyle = 'rgba(0,0,0,.25)'; g.stroke();
+  // kenar ışığı (sol)
+  g.save(); g.globalCompositeOperation = 'source-over'; g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = Math.max(1, 1.4 * s);
+  g.beginPath(); g.moveTo(x - ww + 1 * s, yTo); g.lineTo(x - sw + 1 * s, top + torsoH * .2); g.stroke(); g.restore();
+  // göğüs yazısı (mevki)
+  if (num != null) { const ns = String(num).length; g.fillStyle = team.c2 === '#0B0B0C' ? '#111' : team.c2;
+    g.font = F(800, torsoH * (ns <= 2 ? .5 : .36)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(num), x, top + torsoH * .5); g.textBaseline = 'alphabetic'; }
+  // baş: nötr fildişi heykelcik başı, speküler
+  rg = g.createRadialGradient(x - headR * .35, yHe - headR * .4, headR * .1, x, yHe, headR * 1.1);
+  rg.addColorStop(0, '#FFFFFF'); rg.addColorStop(.5, '#EFE7D8'); rg.addColorStop(1, '#B9AE9A');
+  g.fillStyle = rg; g.beginPath(); g.arc(x, yHe, headR, 0, 6.283); g.fill();
+  // isim etiketi
+  if (label) {
+    const q = sc * ls; g.font = F(700, 16 * U * q, 'JetBrains Mono'); g.textBaseline = 'middle'; g.textAlign = 'center';
+    const tw = g.measureText(label).width + 16 * U * q, ly = y + W0 * .62 * ky + 18 * U * q;
+    g.fillStyle = TH.light ? 'rgba(255,255,255,.94)' : 'rgba(6,3,16,.82)'; rrect(x - tw / 2, ly - 12 * U * q, tw, 24 * U * q, 12 * U * q); g.fill();
+    g.strokeStyle = hexA(team.ring, .5); g.lineWidth = 1 * U; g.stroke();
+    g.fillStyle = TH.light ? '#14213D' : TH.txt; g.fillText(label, x, ly + 1);
+  }
+  g.restore();
+}
+
 function token(X, Y, team, num, label, sz, a, hl = 0, ls = 1) {
   if (a <= 0) return;
+  if (TH.fig !== false) return figure(X, Y, team, num, label, sz, a, hl, ls);
   const [x, y, sc0] = proj(X, Y), sc = sc0 * CAM.zm; const r = sz * U * sc;
   const ky = .12 + .88 * Math.cos(CAM.tilt);           // üst yüz basıklığı
   const hgt = r * (.18 + .5 * Math.sin(CAM.tilt));      // gövde yüksekliği
@@ -510,7 +593,7 @@ SC.intro = (c) => {
   const kp = win(lt, .15, 1.0);
   if (V) {
     maskText(EP.kicker, W / 2, H * .30, F(500, 26 * U, 'JetBrains Mono'), TH.mut2, kp, 'center', 4 * U);
-    maskText(H2.name, W / 2, H * .42, F(800, fitPx(H2.name, 800, 'Unbounded', 118 * U, W * .86), 'Unbounded'), H2.c1 === '#A90432' ? TH.hi : H2.c1, win(lt, .35, 1.3));
+    maskText(H2.name, W / 2, H * .42, F(800, fitPx(H2.name, 800, 'Unbounded', 118 * U, W * .86), 'Unbounded'), (TH.light || H2.c1 === '#A90432') ? TH.hi : H2.c1, win(lt, .35, 1.3));
     const dp = eOut(win(lt, .8, 1.6));
     g.fillStyle = TH.acc; g.globalAlpha = a * dp; g.font = F(300, 70 * U, 'Unbounded'); g.textAlign = 'center'; g.fillText('×', W / 2, H * .49);
     g.globalAlpha = a;
@@ -522,7 +605,7 @@ SC.intro = (c) => {
   } else {
     maskText(EP.kicker, W / 2, H * .24, F(500, 24 * U, 'JetBrains Mono'), TH.mut2, kp, 'center', 5 * U);
     const gap = 70 * U;
-    maskText(H2.name, W / 2 - gap, H * .53, F(800, fitPx(H2.name, 800, 'Unbounded', 104 * U, W / 2 - gap - 80 * U), 'Unbounded'), H2.c1 === '#A90432' ? TH.hi : H2.c1, win(lt, .35, 1.3), 'right');
+    maskText(H2.name, W / 2 - gap, H * .53, F(800, fitPx(H2.name, 800, 'Unbounded', 104 * U, W / 2 - gap - 80 * U), 'Unbounded'), (TH.light || H2.c1 === '#A90432') ? TH.hi : H2.c1, win(lt, .35, 1.3), 'right');
     A2.lines.forEach((l, i) => maskText(l, W / 2 + gap, H * (.47 + i * .115), F(800, 72 * U, 'Unbounded'), TH.hi, win(lt, .7 + i * .18, 1.6 + i * .18), 'left'));
     const lp = eExpo(win(lt, .5, 1.5)), lh = 260 * U * lp;
     const lg = g.createLinearGradient(0, H * .5 - lh / 2, 0, H * .5 + lh / 2);
@@ -641,7 +724,7 @@ SC.tactic = (c) => {
   const bk = k => B.find(b => b.k === k);
   const bR = bk('rakip'), bK = bk('kanat'), bC = bk('kur'), bP = bk('pres'), bF = bk('bitir');
   const press = bP ? eIO(win(T, bP.t, bP.t + 1.0)) * (1 - eIO(win(T, bP.end - .3, bP.end + .7))) : 0;
-  if (press > 0) { heat(...P(.84, .5), 26, TH.acc, press * .9); heat(...P(.78, .2), 14, TH.acc, press * .5); heat(...P(.78, .8), 14, TH.acc, press * .5); }
+  if (press > 0) { heat(...P(.84, .5), 26, TH.pa, press * .9); heat(...P(.78, .2), 14, TH.pa, press * .5); heat(...P(.78, .8), 14, TH.pa, press * .5); }
   const oppFocus = bR ? win(T, bR.t - .2, bR.t + .6) * (1 - win(T, bR.end - .6, bR.end)) : 0;
   const oa = win(lt, 1.2, 2.0) * (1 - .45 * press) * (.62 + .38 * oppFocus);
   const TOK = [];
@@ -652,9 +735,9 @@ SC.tactic = (c) => {
   }
   const home = EP.lineup.map(p => P(lerp(p.x, p.px ?? p.x, press), lerp(p.y, p.py ?? p.y, press)));
   const kK = bK ? win(T, bK.t, bK.t + 1.1) : 0, lK = life(bK);
-  EP.lineup.forEach((p, i) => { if (p.run) arrowW(home[i], P(...p.run), V ? -.18 * (p.y > .5 ? -1 : 1) : .18 * (p.y > .5 ? -1 : 1), TH.acc2, eOut(kK) * lK, true, 3.2); });
+  EP.lineup.forEach((p, i) => { if (p.run) arrowW(home[i], P(...p.run), V ? -.18 * (p.y > .5 ? -1 : 1) : .18 * (p.y > .5 ? -1 : 1), TH.pa2, eOut(kK) * lK, true, 3.2); });
   const kC = bC ? win(T, bC.t, bC.t + 2.6) : 0, lC = life(bC);
-  EP.passes.forEach(([i0, i1], j) => arrowW(home[i0], home[i1], .12, TH.acc, eOut(cl(kC * EP.passes.length - j)) * lC, false, 3.6));
+  EP.passes.forEach(([i0, i1], j) => arrowW(home[i0], home[i1], .12, TH.pa, eOut(cl(kC * EP.passes.length - j)) * lC, false, 3.6));
   if (kC > 0 && lC > 0) {
     const n = EP.passes.length, f = cl(kC * n, 0, n - 1e-6);
     for (let k = 8; k >= 0; k--) {
@@ -669,7 +752,7 @@ SC.tactic = (c) => {
     const cutTo = P(...(bF.cutTo || [.76, .28]));
     const kc = eOut(win(T, bF.t, bF.t + 1.0));
     cutPos = [lerp(home[iT][0], cutTo[0], kc), lerp(home[iT][1], cutTo[1], kc)];
-    arrowW(home[iT], cutTo, -.15, TH.hi, kc * fin, true, 3);
+    arrowW(home[iT], cutTo, -.15, TH.paHi, kc * fin, true, 3);
     const tC = wT(bF.s, bF.cross || bF.w), tA = wT(bF.s, bF.arrive || bF.w);
     const q = win(T, tC + .2, Math.max(tC + 1.2, tA + .1));
     if (q > 0 && q < 1) {
