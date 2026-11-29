@@ -4,7 +4,7 @@
 // KIRK SEKİZ kimliği — "İ Noktası": serif 48 + altın top; yazı logosunda İ'nin noktası top.
 // ?kind=icon|banner|watermark|wordmark
 const Q = new URLSearchParams(location.search), kind = Q.get('kind') || 'icon';
-const SZ = { icon: [800, 800], watermark: [300, 300], banner: [2560, 1440], wordmark: [1600, 400] }[kind];
+const SZ = { icon: [800, 800], watermark: [300, 300], banner: [2560, 1440], banner_foto: [2560, 1440], wordmark: [1600, 400] }[kind];
 const [W, H] = SZ, cv = document.getElementById('c'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
 const BG = '#F4EFE6', INK = '#14213D', GOLD = '#B08A3E', MUT = '#5A6275';
 const LAT = 'U+0000-00FF,U+0131,U+2000-206F', LEX = 'U+0100-02BA,U+1E00-1E9F';
@@ -33,16 +33,51 @@ Promise.all(["900 40px 'Playfair Display'", '800 40px Manrope', '700 40px Manrop
   if (kind === 'icon') { g.fillStyle = BG; g.fillRect(0, 0, W, H); mono(W / 2, H / 2, 380, INK, GOLD); }
   if (kind === 'watermark') { g.clearRect(0, 0, W, H); g.fillStyle = 'rgba(244,239,230,.92)'; g.beginPath(); g.arc(W / 2, H / 2, W * .48, 0, 6.283); g.fill(); mono(W / 2, H / 2, 140, INK, GOLD); }
   if (kind === 'wordmark') { g.clearRect(0, 0, W, H); word(W / 2, H / 2 + 50, 140, INK, GOLD, 'center'); }
+  if (kind === 'banner_foto') { fotoBanner(); return; }
   if (kind === 'banner') {
     g.fillStyle = BG; g.fillRect(0, 0, W, H);
-    // ince saha çizgileri: çok soluk, tüm genişlikte (TV ve masaüstünde görünür)
-    g.strokeStyle = 'rgba(20,33,61,.10)'; g.lineWidth = 3; g.strokeRect(160, 260, W - 320, H - 520);
+    // çim biçme şeritleri: çok soluk dikey bantlar; her kırpmada (TV, masaüstü, mobil) düzgün görünür
+    for (let i = 0; i < 16; i++) if (i % 2) { g.fillStyle = 'rgba(20,33,61,.028)'; g.fillRect(i * W / 16, 0, W / 16, H); }
+    g.fillStyle = 'rgba(176,138,62,.55)'; g.fillRect(W / 2 - 600 - 60, H / 2 + 150, 120, 3);   // altın imza çizgisi
     // güvenli alan 1546×423: monogram + yazı + slogan
-    mono(W / 2 - 560, H / 2, 210, INK, GOLD);
-    g.fillStyle = INK; g.fillRect(W / 2 - 400, H / 2 - 110, 3, 220);
-    word(W / 2 - 340, H / 2 + 20, 104, INK, GOLD);
-    g.font = '700 30px Manrope'; g.letterSpacing = '9px'; g.fillStyle = MUT; g.fillText('MAÇTAN 48 SAAT ÖNCE · TARAFSIZ TAKTİK ANALİZ', W / 2 - 336, H / 2 + 98);
+    mono(W / 2 - 600, H / 2, 210, INK, GOLD);
+    g.fillStyle = INK; g.fillRect(W / 2 - 440, H / 2 - 110, 3, 220);
+    word(W / 2 - 380, H / 2 + 20, 104, INK, GOLD);
+    g.font = '700 30px Manrope'; g.letterSpacing = '7px'; g.fillStyle = MUT; g.fillText('MAÇTAN 48 SAAT ÖNCE · TARAFSIZ TAKTİK ANALİZ', W / 2 - 376, H / 2 + 98);
   }
   window.DONE = cv.toDataURL('image/png');
 });
+
+// Fotoğraflı banner: ?img=&v=dark|split. Fotoğraf yalnızca arka plan; logo vektör olarak birebir çizilir.
+function fotoBanner() {
+  const img = new Image(); img.src = Q.get('img'); const v = Q.get('v') || 'dark';
+  img.onload = () => {
+    const LIGHT = '#F4EFE6', GOLD2 = '#D4AF5A';
+    if (v === 'dark') {
+      const sc = Math.max(W / img.width, H / img.height); g.drawImage(img, (W - img.width * sc) / 2, (H - img.height * sc) * .62, img.width * sc, img.height * sc);
+      // orta bantta okunurluk: yumuşak lacivert perde
+      const gr = g.createLinearGradient(0, H / 2 - 330, 0, H / 2 + 330);
+      gr.addColorStop(0, 'rgba(14,22,42,0)'); gr.addColorStop(.3, 'rgba(14,22,42,.62)'); gr.addColorStop(.7, 'rgba(14,22,42,.62)'); gr.addColorStop(1, 'rgba(14,22,42,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      mono(W / 2 - 600, H / 2, 210, LIGHT, GOLD2);
+      g.fillStyle = 'rgba(244,239,230,.7)'; g.fillRect(W / 2 - 440, H / 2 - 110, 3, 220);
+      word(W / 2 - 380, H / 2 + 20, 104, LIGHT, GOLD2);
+      g.font = '700 30px Manrope'; g.letterSpacing = '7px'; g.fillStyle = 'rgba(244,239,230,.78)'; g.fillText('MAÇTAN 48 SAAT ÖNCE · TARAFSIZ TAKTİK ANALİZ', W / 2 - 376, H / 2 + 98);
+      g.fillStyle = GOLD2; g.fillRect(W / 2 - 660, H / 2 + 150, 120, 3);
+    } else {
+      // sağ yarı fotoğraf, sol fildişi; geçiş yumuşak
+      const sc = Math.max((W * .62) / img.width, H / img.height); const iw = img.width * sc, ih = img.height * sc;
+      g.fillStyle = BG; g.fillRect(0, 0, W, H);
+      g.drawImage(img, W - iw, (H - ih) * .6, iw, ih);
+      const gr = g.createLinearGradient(W - iw, 0, W - iw + 520, 0);
+      gr.addColorStop(0, 'rgba(244,239,230,1)'); gr.addColorStop(1, 'rgba(244,239,230,0)');
+      g.fillStyle = gr; g.fillRect(W - iw, 0, 520, H);
+      mono(W / 2 - 600, H / 2, 210, INK, GOLD);
+      g.fillStyle = INK; g.fillRect(W / 2 - 440, H / 2 - 110, 3, 220);
+      word(W / 2 - 380, H / 2 + 20, 104, INK, GOLD);
+      g.font = '700 30px Manrope'; g.letterSpacing = '7px'; g.fillStyle = MUT; g.fillText('MAÇTAN 48 SAAT ÖNCE', W / 2 - 376, H / 2 + 98);
+    }
+    window.DONE = cv.toDataURL('image/png');
+  };
+}
 </script></body></html>
