@@ -1,27 +1,26 @@
 #!/usr/bin/env python3
-"""Gemini TTS → voice.wav + gerçek segment zamanları (data/<ep>_tl.js).
+"""Gemini TTS → voice.wav + gerçek segment zamanları (data/<ep>_tl.js). KIRK SEKİZ ana ses motoru.
 
-Her replik ayrı sentezlenir; böylece segment başı/sonu kesin bilinir (ASR hizalamaya gerek kalmaz).
-Ses kişiliği için iki persona: ANALİST (sakin, veri) ve TRİBÜN (enerjik, taraftar).
+Her replik ayrı sentezlenir (kesin zamanlama, önbellek, tek replik yeniden üretilebilir).
+Personalar: ANALİST = Charon (sakin, net), TRİBÜN = Puck (enerjik). Üslup, metnin önüne doğal dil talimatı
+olarak eklenir; 2.5 Pro bunu okumaz, talimat olarak uygular (3.8 Flash talimatı okuduğu için --no-style ile kullanılır).
 
-    export GEMINI_API_KEY=...   # ya da ortam ayarlarında network secret: x-goog-api-key
-    python3 futbol/tts_gemini.py --ep pilot_bjk_hbs [--model gemini-2.5-pro-preview-tts]
-
-Gereken ağ erişimi: generativelanguage.googleapis.com
-Çıktı PCM 24 kHz mono 16-bit; segmentler arasına --gap sn sessizlik eklenir.
+Anahtar: ortamın network secret'ı (x-goog-api-key, host generativelanguage.googleapis.com) proxy'de eklenir;
+ya da GEMINI_API_KEY ortam değişkeni.
+    python3 futbol/tts_gemini.py --ep gs_aek_uzun                # tüm bölüm
+    python3 futbol/tts_gemini.py --ep gs_aek_uzun --only 3,7     # tek replikleri yeniden üret (önbelleği sil)
 """
-import argparse, base64, json, os, re, struct, sys, time, urllib.error, urllib.request, wave
+import argparse, base64, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from pathlib import Path
+import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-SR = 24000
-
-# Persona → ses + üslup yönergesi (doğal dilde stil kontrolü)
+SR_IN, SR = 24000, 48000
 PERSONA = {
-    'A': ('Charon', 'Türkçe konuşan, sakin, net ve güven veren bir futbol analisti gibi oku. '
-                    'Tempo orta, vurgular sayılarda ve taktik terimlerde. İstanbul Türkçesi.'),
-    'T': ('Puck',   'Türkçe konuşan, enerjik, esprili ve heyecanlı bir genç taraftar sunucu gibi oku. '
-                    'Tempo canlı, gülümseyerek, ama bağırmadan. İstanbul Türkçesi.'),
+    'A': ('Charon', 'Sakin, net ve güven veren deneyimli bir futbol analisti gibi oku. Doğal tonlama, orta tempo, '
+                    'isimlerde ve sayılarda hafif vurgu. İstanbul Türkçesi.'),
+    'T': ('Puck',   'Enerjik ve heyecanlı genç bir taraftar sunucu gibi oku. Canlı tempo, gülümseyerek, coşkulu ama '
+                    'bağırmadan. İstanbul Türkçesi.'),
 }
 
 def load_segs(ep):
@@ -30,67 +29,69 @@ def load_segs(ep):
     return [(m.group(1), m.group(2).replace("\\'", "'"))
             for m in re.finditer(r"spk:\s*'(\w)',\s*text:\s*'((?:[^'\\]|\\.)*)'", block)]
 
-def synth(text, spk, model, key, retries=4):
-    voice, style = PERSONA[spk]
-    body = {
-        'contents': [{'parts': [{'text': f'{style}\n\nMetin: {text}'}]}],
-        'generationConfig': {'responseModalities': ['AUDIO'],
-                             'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voice}}}},
-    }
-    url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+def synth(text, spk, model, style=True, voice=None, retries=4):
+    v, st = PERSONA[spk]; v = voice or v
+    prompt = f'{st}\n\n{text}' if style else text
+    body = {'contents': [{'parts': [{'text': prompt}]}],
+            'generationConfig': {'responseModalities': ['AUDIO'],
+                                 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': v}}}}}
     hdr = {'Content-Type': 'application/json'}
-    if key: hdr['x-goog-api-key'] = key   # yoksa ortamın ağ sırrı (network secret) proxy'de eklenir
-    req = urllib.request.Request(url, json.dumps(body).encode(), hdr)
+    if os.environ.get('GEMINI_API_KEY'): hdr['x-goog-api-key'] = os.environ['GEMINI_API_KEY']
+    url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
     for i in range(retries):
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), hdr), timeout=180) as r:
                 d = json.load(r)
-            return base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
+            return np.frombuffer(base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data']), '<i2').astype(np.float32) / 32768
         except urllib.error.HTTPError as e:
-            msg = e.read().decode('utf-8', 'replace')[:400]
-            print(f'  deneme {i + 1}: HTTP {e.code} {msg}', file=sys.stderr)
+            msg = e.read().decode('utf-8', 'replace')[:300]; print(f'  deneme {i + 1}: HTTP {e.code} {msg}', file=sys.stderr)
             if e.code in (400, 401, 403, 404): break
-            time.sleep(2 ** i)
+            time.sleep(5 * 2 ** i)   # 429/5xx: bekle
         except Exception as e:
-            print(f'  deneme {i + 1}: {e}', file=sys.stderr); time.sleep(2 ** i)
+            print(f'  deneme {i + 1}: {e}', file=sys.stderr); time.sleep(3 * 2 ** i)
     raise SystemExit('TTS başarısız')
 
-def trim(pcm, thr=350):
-    """Baş/sondaki sessizliği kırp (16-bit LE)."""
-    n = len(pcm) // 2; s = struct.unpack(f'<{n}h', pcm)
-    a = next((i for i in range(n) if abs(s[i]) > thr), 0)
-    b = next((i for i in range(n - 1, -1, -1) if abs(s[i]) > thr), n - 1)
-    a = max(0, a - int(.03 * SR)); b = min(n, b + int(.06 * SR))
-    return pcm[a * 2:b * 2]
+CHAIN = ('highpass=f=60,equalizer=f=3000:t=q:w=1.2:g=1,deesser=i=0.25,'
+         'acompressor=threshold=-20dB:ratio=2:attack=10:release=150:makeup=1.5')
+
+def to48(x, sr, af):
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'aresample=48000:resampler=soxr,{af},alimiter=limit=0.89:level=disabled',
+                        '-f', 'f32le', '-ac', '1', '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, np.float32).copy()
+
+def trim(x, thr=.006):
+    idx = np.where(np.abs(x) > thr)[0]
+    return x if not len(idx) else x[max(0, idx[0] - int(.03 * SR)):min(len(x), idx[-1] + int(.15 * SR))]
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--ep', default='pilot_bjk_hbs')
-    ap.add_argument('--model', default='gemini-2.5-pro-preview-tts')
-    ap.add_argument('--lead', type=float, default=.7)
-    ap.add_argument('--gap', type=float, default=.32)
-    ap.add_argument('--tail', type=float, default=2.2)
+    ap.add_argument('--ep', default='gs_aek_uzun'); ap.add_argument('--model', default='gemini-2.5-pro-preview-tts')
+    ap.add_argument('--no-style', action='store_true'); ap.add_argument('--only', default='')
+    ap.add_argument('--tempo', type=float, default=1.0); ap.add_argument('--out-dir', default='')
+    ap.add_argument('--lead', type=float, default=.6); ap.add_argument('--gap', type=float, default=.28); ap.add_argument('--tail', type=float, default=2.0)
     a = ap.parse_args()
-    key = os.environ.get('GEMINI_API_KEY', '')   # boşsa: ortamdaki network secret kullanılır
-    out = ROOT / 'out' / a.ep; out.mkdir(parents=True, exist_ok=True)
-    segs = load_segs(a.ep)
-    pcm, tl, t = bytearray(b'\0\0' * int(a.lead * SR)), [], a.lead
+    out = Path(a.out_dir) if a.out_dir else ROOT / 'out' / a.ep; cache = out / 'gemini_cache'; cache.mkdir(parents=True, exist_ok=True)
+    segs = load_segs(a.ep); only = {int(i) for i in a.only.split(',')} if a.only else None
+    if only:
+        for i in only:
+            for f in cache.glob(f'seg{i:02d}_*.npy'): f.unlink()
+    pcm = [np.zeros(int(a.lead * SR), np.float32)]; tl = []; t = a.lead; prev = None
     for i, (spk, text) in enumerate(segs):
-        cache = out / f'seg{i:02d}_{spk}.pcm'
-        if not cache.exists():
-            print(f'[{i}] {spk}: {text}')
-            cache.write_bytes(trim(synth(text, spk, a.model, key)))
-        seg = cache.read_bytes(); d = len(seg) / 2 / SR
-        tl.append({'t0': round(t, 3), 't1': round(t + d, 3)})
-        pcm += seg; t += d
-        pcm += b'\0\0' * int(a.gap * SR); t += a.gap
-    pcm += b'\0\0' * int(a.tail * SR)
-    dur = len(pcm) / 2 / SR
-    with wave.open(str(out / 'voice.wav'), 'wb') as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(bytes(pcm))
+        cf = cache / f'seg{i:02d}_{spk}.npy'
+        if cf.exists(): y = np.load(cf)
+        else:
+            ts = time.time(); y = trim(to48(synth(text, spk, a.model, not a.no_style), SR_IN, CHAIN)); np.save(cf, y)
+            print(f'[{i}] {spk} {len(y) / SR:5.2f} sn ({time.time() - ts:.0f} sn)  {text}', flush=True)
+        if a.tempo != 1.0: y = to48(y, SR, f'atempo={a.tempo}')
+        if prev is not None and prev != spk: pcm.append(np.zeros(int(.12 * SR), np.float32)); t += .12
+        d = len(y) / SR; tl.append({'t0': round(t, 3), 't1': round(t + d, 3)})
+        pcm += [y, np.zeros(int(a.gap * SR), np.float32)]; t += d + a.gap; prev = spk
+    pcm.append(np.zeros(int(a.tail * SR), np.float32))
+    v = np.concatenate(pcm); dur = len(v) / SR
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s24le', str(out / 'voice.wav')], input=v.tobytes(), check=True)
     (ROOT / 'futbol' / 'data' / f'{a.ep}_tl.js').write_text(
-        f'// tts_gemini.py tarafından üretildi — elle düzenleme\nwindow.TL = {json.dumps(tl)};\nwindow.TL.dur = {dur:.3f};\n', encoding='utf-8')
-    print(f'voice.wav {dur:.2f} sn · {len(tl)} segment → data/{a.ep}_tl.js')
+        f'// tts_gemini.py ({a.model}) tarafından üretildi — elle düzenleme\nwindow.TL = {json.dumps(tl)};\nwindow.TL.dur = {dur:.3f};\n', encoding='utf-8')
+    print(f'voice.wav {dur:.2f} sn · {len(tl)} segment · tepe {np.abs(v).max():.2f}')
 
 if __name__ == '__main__':
     main()
