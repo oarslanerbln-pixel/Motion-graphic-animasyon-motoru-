@@ -16,6 +16,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 SR_IN, SR = 24000, 48000
+NATURAL = ('Doğal ve gerçekçi bir tonla oku: deneyimli bir Türk spor yorumcusu, izleyiciyle sohbet eder gibi. Abartma, rol yapma; '
+           'cümlenin anlamına göre kendiliğinden vurgu yap, heyecanlı cümlelerde enerjiyi hafifçe yükselt. İstanbul Türkçesi.')
 PERSONA = {
     'A': ('Charon', 'Sakin, net ve güven veren deneyimli bir futbol analisti gibi oku. Doğal tonlama, orta tempo, '
                     'isimlerde ve sayılarda hafif vurgu. İstanbul Türkçesi.'),
@@ -30,7 +32,8 @@ def load_segs(ep):
             for m in re.finditer(r"spk:\s*'(\w)',\s*text:\s*'((?:[^'\\]|\\.)*)'", block)]
 
 def synth(text, spk, model, style=True, voice=None, retries=4):
-    v, st = PERSONA[spk]; v = voice or v
+    v, st = PERSONA[spk]
+    if voice: v, st = voice, NATURAL   # tek anlatıcı: aynı ses, doğal yorumcu tonu
     prompt = f'{st}\n\n{text}' if style else text
     body = {'contents': [{'parts': [{'text': prompt}]}],
             'generationConfig': {'responseModalities': ['AUDIO'],
@@ -67,10 +70,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ep', default='gs_aek_uzun'); ap.add_argument('--model', default='gemini-2.5-pro-preview-tts')
     ap.add_argument('--no-style', action='store_true'); ap.add_argument('--only', default='')
+    ap.add_argument('--voice', default='', help='tek anlatıcı sesi (ör. Charon); boşsa ANALİST/TRİBÜN iki ses')
     ap.add_argument('--tempo', type=float, default=1.0); ap.add_argument('--out-dir', default='')
     ap.add_argument('--lead', type=float, default=.6); ap.add_argument('--gap', type=float, default=.28); ap.add_argument('--tail', type=float, default=2.0)
     a = ap.parse_args()
-    out = Path(a.out_dir) if a.out_dir else ROOT / 'out' / a.ep; cache = out / 'gemini_cache'; cache.mkdir(parents=True, exist_ok=True)
+    out = Path(a.out_dir) if a.out_dir else ROOT / 'out' / a.ep; cache = out / ('gemini_cache_' + (a.voice or 'ikili')); cache.mkdir(parents=True, exist_ok=True)
     segs = load_segs(a.ep); only = {int(i) for i in a.only.split(',')} if a.only else None
     if only:
         for i in only:
@@ -80,7 +84,7 @@ def main():
         cf = cache / f'seg{i:02d}_{spk}.npy'
         if cf.exists(): y = np.load(cf)
         else:
-            ts = time.time(); y = trim(to48(synth(text, spk, a.model, not a.no_style), SR_IN, CHAIN)); np.save(cf, y)
+            ts = time.time(); y = trim(to48(synth(text, spk, a.model, not a.no_style, a.voice or None), SR_IN, CHAIN)); np.save(cf, y)
             print(f'[{i}] {spk} {len(y) / SR:5.2f} sn ({time.time() - ts:.0f} sn)  {text}', flush=True)
         if a.tempo != 1.0: y = to48(y, SR, f'atempo={a.tempo}')
         if prev is not None and prev != spk: pcm.append(np.zeros(int(.12 * SR), np.float32)); t += .12

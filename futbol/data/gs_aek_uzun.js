@@ -3,6 +3,7 @@
 // Kaynaklar: Fotomaç, Milliyet, A Spor (fikstür); Habertürk, Yeni Şafak (Aston Villa 1-0, Deniz Gül 77', 9 puan).
 window.EP = {
   id: 'gs_aek_uzun',
+  single: true,   // tek anlatıcı (Gemini 2.5 Pro, doğal yorumcu tonu)
   brand: 'KIRK SEKİZ',   // kanal adı: KIRK SEKİZ (48) — maçtan 48 saat önce
   kicker: 'UEFA ŞAMPİYONLAR LİGİ · 6. HAFTA',
   infoLine: '8 ARALIK · 23:00 TSİ · ATİNA',

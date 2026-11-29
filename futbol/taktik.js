@@ -1094,7 +1094,7 @@ function subtitles(T) {
   const a = win(T, s.t0 - .2, s.t0) * (1 - win(T, s.t1 + .15, s.t1 + .4));
   let wi = s.wt.findIndex(([a0, a1]) => T < a1); if (wi < 0) wi = s.words.length - 1;
   const page = s.pages.find(p => p.flat().includes(wi)) || s.pages[s.pages.length - 1];
-  const spk = EP.spk[s.spk];
+  const spk = EP.single ? { col: TH.acc, name: '' } : EP.spk[s.spk];   // tek anlatıcı: tek vurgu rengi
   g.save(); g.font = F(800, SUB.fs); g.textBaseline = 'middle'; g.textAlign = 'left';
   const sp = g.measureText(' ').width, lh = SUB.fs * 1.22;
   const y0 = SUB.cy - (page.length - 1) * lh / 2;
@@ -1104,7 +1104,7 @@ function subtitles(T) {
   g.fillStyle = bg2; g.fillRect(0, SUB.cy - lh * 2.2, W, lh * 4.2);
   // konuşan etiketi
   g.globalAlpha = a; g.font = F(700, 20 * U, 'JetBrains Mono'); g.letterSpacing = 4 * U + 'px'; g.textAlign = 'center';
-  g.fillStyle = spk.col; g.fillText('● ' + spk.name, W / 2, y0 - lh * .95);
+  if (!EP.single) { g.fillStyle = spk.col; g.fillText('● ' + spk.name, W / 2, y0 - lh * .95); }
   g.letterSpacing = '0px'; g.font = F(800, SUB.fs); g.textAlign = 'left';
   page.forEach((line, li) => {
     const ws = line.map(i => g.measureText(s.words[i]).width), tw = ws.reduce((x, y) => x + y, 0) + sp * (line.length - 1);
