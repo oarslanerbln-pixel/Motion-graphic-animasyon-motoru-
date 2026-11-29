@@ -74,7 +74,9 @@ def main():
     for s in load_tl(a.ep): speech[int(s['t0'] * SR):int(s['t1'] * SR)] = True
     m *= rms(v[speech]) / rms(m)                       # müzik RMS'i konuşmaya eşitlenir (stereo: iki kanal ortalaması)
     g = np.where(speech, a.speech, a.gaps).astype(np.float32)
-    k = int(.35 * SR); g = np.convolve(g, np.hanning(k) / np.hanning(k).sum(), 'same')   # yumuşak ducking geçişi
+    k = int(.35 * SR) // 2
+    for _ in range(2):   # yumuşak ducking geçişi: iki kez kayan ortalama (≈ üçgen pencere), hızlı
+        c = np.concatenate([[0], np.cumsum(np.pad(g, (k, k), mode='edge'), dtype=np.float64)]); g = ((c[2 * k:] - c[:-2 * k]) / (2 * k))[:len(g)].astype(np.float32)
     fade = np.minimum(1, np.minimum(np.arange(len(m)) / (1.5 * SR), (len(m) - np.arange(len(m))) / (2.0 * SR)))
     if m.ndim == 2:   # stereo: ses ortada, müzik geniş
         mix = v[:, None] + m * (g * fade)[:, None]
