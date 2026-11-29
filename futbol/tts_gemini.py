@@ -69,6 +69,66 @@ def say(text, lex):
     for k, v in lex.items(): text = re.sub(rf'(?<![\wÇĞİÖŞÜçğıöşü]){re.escape(k)}', v, text)
     return text
 
+PARA = ' Metin bir paragraf; cümleler birbirine bağlı, akış içinde oku.'
+
+def load_chunks(ep, n, mode):
+    """Paragraf grupları: 'scene' → veri dosyasındaki sahneler (en çok 5 replik), 'all' → art arda 6'şar replik."""
+    if mode == 'all': return [list(range(i, min(n, i + 6))) for i in range(0, n, 6)]
+    js = (ROOT / 'futbol' / 'data' / f'{ep}.js').read_text(encoding='utf-8')
+    sc = [(int(a), int(b)) for a, b in re.findall(r"type:\s*'\w+',[^\n]*?seg:\s*\[(\d+),\s*(\d+)\]", js)]
+    out, seen = [], set()
+    for a, b in sc:
+        idx = [i for i in range(a, b + 1) if i not in seen]; seen |= set(idx)
+        for k in range(0, len(idx), 5): out.append(idx[k:k + 5])
+    rest = [i for i in range(n) if i not in seen]
+    out += [[i] for i in rest]
+    out = sorted([c for c in out if c], key=lambda c: c[0]); m = []
+    for c in out:   # tek cümlelik grubu sonrakine kat (akış kesilmesin), en çok 5
+        if m and len(m[-1]) == 1 and len(m[-1]) + len(c) <= 5: m[-1] = m[-1] + c
+        else: m.append(c)
+    return m
+
+def split_para(y, texts):
+    """Paragraf sesini cümle aralarındaki duraklamalardan böl. Dönüş: (parçalar, duraklama süreleri) ya da None."""
+    n = len(texts)
+    if n == 1: return [trim(y)], []
+    fr = SR // 100; m = len(y) // fr
+    e = np.sqrt(np.mean(y[:m * fr].reshape(m, fr) ** 2, axis=1)) + 1e-9
+    db = 20 * np.log10(e / e.max()); sil = db < -38
+    on = np.where(~sil)[0]; f0, f1 = on[0], on[-1]
+    runs, k = [], f0
+    while k <= f1:
+        if sil[k]:
+            j = k
+            while j <= f1 and sil[j]: j += 1
+            if j - k >= 9: runs.append((k, j))
+            k = j
+        else: k += 1
+    if len(runs) < n - 1: return None
+    w = np.array([syl_w(t) for t in texts], float); cum = np.cumsum(w)[:-1] / w.sum()
+    exp_ = f0 + cum * (f1 - f0); D = f1 - f0
+    # sıralı seçim (DP): beklenen sınıra yakın + uzun duraklama tercih
+    R = len(runs); INF = 1e9; cost = np.full((n - 1, R), INF); back = np.zeros((n - 1, R), int)
+    c = lambda b, r: abs((runs[r][0] + runs[r][1]) / 2 - exp_[b]) / D - .12 * min(runs[r][1] - runs[r][0], 60) / 60
+    for r in range(R): cost[0, r] = c(0, r)
+    for b in range(1, n - 1):
+        best, arg = INF, -1
+        for r in range(R):
+            if r > 0 and cost[b - 1, r - 1] < best: best, arg = cost[b - 1, r - 1], r - 1
+            if arg >= 0: cost[b, r] = best + c(b, r); back[b, r] = arg
+    r = int(np.argmin(cost[n - 2])); pick = [r]
+    for b in range(n - 2, 0, -1): r = back[b, r]; pick.append(r)
+    pick = pick[::-1]
+    cuts = [runs[r] for r in pick]; pieces, gaps, st = [], [], 0
+    for a, b in cuts:
+        pieces.append(trim(y[st * fr:a * fr + 3 * fr])); gaps.append(round((b - a) / 100, 3)); st = max(b - 3, a)
+    pieces.append(trim(y[st * fr:]))
+    return pieces, gaps
+
+def syl_w(t):
+    w = len(re.findall(r'[aeıioöuüâîûAEIİOÖUÜÂÎÛ]', t))
+    return w + .6 * len(re.findall(r'[,;:]', t)) + .8 * len(re.findall(r'[.?!]', t[:-1]))
+
 def load_segs(ep):
     js = (ROOT / 'futbol' / 'data' / f'{ep}.js').read_text(encoding='utf-8')
     block = js[js.index('segs:'):js.index('],', js.index('segs:'))]
@@ -116,14 +176,20 @@ def main():
     ap.add_argument('--no-style', action='store_true'); ap.add_argument('--only', default='')
     ap.add_argument('--voice', default='', help='tek anlatıcı sesi (ör. Charon); boşsa ANALİST/TRİBÜN iki ses')
     ap.add_argument('--no-qa', action='store_true', help='Whisper kontrolünü kapat'); ap.add_argument('--qa-only', action='store_true', help='yalnızca önbelleği dinle')
+    ap.add_argument('--para', default='scene', choices=['scene', 'all', 'off'], help='paragraf halinde okut (doğal tonlama): sahne sahne, 6\'şar ya da kapalı')
     ap.add_argument('--tempo', type=float, default=1.0); ap.add_argument('--out-dir', default='')
     ap.add_argument('--lead', type=float, default=.6); ap.add_argument('--gap', type=float, default=.28); ap.add_argument('--tail', type=float, default=2.0)
     a = ap.parse_args()
-    out = Path(a.out_dir) if a.out_dir else ROOT / 'out' / a.ep; cache = out / ('gemini_cache_' + (a.voice or 'ikili')); cache.mkdir(parents=True, exist_ok=True)
+    out = Path(a.out_dir) if a.out_dir else ROOT / 'out' / a.ep
+    cache = out / ('gemini_cache_' + (a.voice or 'ikili') + ('' if a.para == 'off' else '_p')); cache.mkdir(parents=True, exist_ok=True)
     segs = load_segs(a.ep); only = {int(i) for i in a.only.split(',')} if a.only else None
-    if only:
-        for i in only:
-            for f in cache.glob(f'seg{i:02d}_*.npy'): f.unlink()
+    chunks = load_chunks(a.ep, len(segs), a.para) if a.para != 'off' else [[i] for i in range(len(segs))]
+    gf = cache / 'gaps.json'; gaps = {int(k): v for k, v in json.loads(gf.read_text()).items()} if gf.exists() else {}
+    if only:   # paragraf kipinde, istenen replikin bütün paragrafı yeniden üretilir
+        for ch in chunks:
+            if only & set(ch):
+                for i in ch:
+                    for f in cache.glob(f'seg{i:02d}_*.npy'): f.unlink()
     lex = load_lex(); bad = []; qf = out / 'tts_qa.json'; qa = json.loads(qf.read_text()) if qf.exists() else {}
     qa = {int(k): v for k, v in qa.items()}
     if a.qa_only:   # önbellekteki tüm replikleri yeniden dinle (API isteği yok)
@@ -133,6 +199,34 @@ def main():
             heard = asr(np.load(cf)); sim, lr = score(say(text, lex), heard)
             print(f'{"OK " if qa_ok(sim, lr) else "!! "}[{i:2d}] {sim:.2f} {lr:.2f}  {heard}')
         return
+    lex_ = lex
+    if a.para != 'off':   # paragrafları üret, böl, cümle cümle önbelleğe yaz
+        for ch in chunks:
+            if len(ch) == 1 or all((cache / f'seg{i:02d}_{segs[i][0]}.npy').exists() for i in ch): continue
+            texts = [say(segs[i][1], lex_) for i in ch]; para = ' '.join(texts); ts = time.time(); ok = False
+            plan = [True, True, False] if not a.no_style else [False, False]
+            for k, sty in enumerate(plan):
+                global NATURAL
+                old = NATURAL; NATURAL = old + PARA
+                try: y = trim(to48(synth(para, segs[ch[0]][0], a.model, sty, a.voice or None), SR_IN, CHAIN))
+                finally: NATURAL = old
+                if not a.no_qa:
+                    sim, lr = score(para, asr(y) or '')
+                    if not qa_ok(sim, lr): print(f'  paragraf {ch} QA uymadı ({sim:.2f}, {lr:.2f})', flush=True); continue
+                sp = split_para(y, texts)
+                if sp is None: print(f'  paragraf {ch} bölünemedi (duraklama az)', flush=True); continue
+                pieces, gp = sp
+                if not a.no_qa:
+                    sc_ = [score(tx, asr(pc) or '') for tx, pc in zip(texts, pieces)]
+                    if not all(s_ >= .75 and .8 <= l_ <= 1.25 for s_, l_ in sc_):
+                        print(f'  paragraf {ch} bölme kontrolü uymadı: ' + ' '.join(f'{s_:.2f}/{l_:.2f}' for s_, l_ in sc_), flush=True); continue
+                for i, pc in zip(ch, pieces): np.save(cache / f'seg{i:02d}_{segs[i][0]}.npy', pc)
+                for i, gg in zip(ch[:-1], gp): gaps[i] = gg
+                for i in ch: qa[i] = {'para': ch}
+                print(f'[{ch[0]}–{ch[-1]}] paragraf {sum(len(p_) for p_ in pieces) / SR:5.1f} sn ({time.time() - ts:.0f} sn), duraklamalar {gp}', flush=True)
+                ok = True; break
+            if not ok: print(f'  paragraf {ch}: cümle cümle üretime dönülüyor', flush=True)
+        gf.write_text(json.dumps(gaps))
     pcm = [np.zeros(int(a.lead * SR), np.float32)]; tl = []; t = a.lead; prev = None
     for i, (spk, text) in enumerate(segs):
         cf = cache / f'seg{i:02d}_{spk}.npy'
@@ -154,9 +248,10 @@ def main():
             qa[i] = {'sim': round(sim, 3), 'len': round(lr, 3), 'heard': heard}
             print(f'[{i}] {spk} {len(y) / SR:5.2f} sn ({time.time() - ts:.0f} sn, QA {sim:.2f})  {text}', flush=True)
         if a.tempo != 1.0: y = to48(y, SR, f'atempo={a.tempo}')
-        if prev is not None and prev != spk: pcm.append(np.zeros(int(.12 * SR), np.float32)); t += .12
+        if prev is not None and prev != spk and i - 1 not in gaps: pcm.append(np.zeros(int(.12 * SR), np.float32)); t += .12
         d = len(y) / SR; tl.append({'t0': round(t, 3), 't1': round(t + d, 3)})
-        pcm += [y, np.zeros(int(a.gap * SR), np.float32)]; t += d + a.gap; prev = spk
+        gp = min(max(gaps[i], .18), .7) if i in gaps else a.gap + (.12 if a.para != 'off' else 0)   # paragraf içi: anlatıcının kendi duraklaması
+        pcm += [y, np.zeros(int(gp * SR), np.float32)]; t += d + gp; prev = spk
     pcm.append(np.zeros(int(a.tail * SR), np.float32))
     v = np.concatenate(pcm); dur = len(v) / SR
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s24le', str(out / 'voice.wav')], input=v.tobytes(), check=True)
