@@ -181,3 +181,10 @@ node futbol/render.mjs --ep pilot_bjk_hbs --fmt v --audio out/pilot_bjk_hbs/mix.
   - **Fenerbahçe:** "Haydi Kanarya, Avrupa'da da sesini duyur!" · "Sarı Kanarya bu gece uçuşa geçiyor!"
   - **Trabzonspor:** "Haydi Bordo Mavi, Karadeniz fırtınası Avrupa'da esiyor!"
   - **Milli Takım:** "Haydi Bizim Çocuklar, ay yıldız bu gece parlasın!"
+
+## Müzik (29.11.2026)
+Lyria (`lyria-3-pro-preview`, Gemini anahtarı) ile üretilir; seçilen parça `out/muzik/yatak3.mp3`. Aynı tarzda yeni parça için istem:
+> Instrumental background music for a premium football preview show, under a spoken voice-over. Restrained cinematic style: a repeating staccato string ostinato, a soft piano melody, a light tight percussion groove with rim clicks and a gentle kick, warm bass, small builds every eight bars that stay quiet. Confident, elegant and quietly energetic. Around 104 BPM. Consistent level, instrumental only.
+
+Miks: `python3 futbol/mix.py --ep <ep> --music out/muzik/yatak3.mp3` (fragman: `--music-start 48`). Konuşmada ≈0.13, aralarda ≈0.34; ses ortada, müzik stereo.
+Not: `out/` git'e girmez; parça kaybolursa aynı istemle yeniden üretilir (her üretim farklı olur).

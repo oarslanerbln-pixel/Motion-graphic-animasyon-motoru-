@@ -64,11 +64,12 @@ def load_tl(ep):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--ep', default='pilot_bjk_hbs')
     ap.add_argument('--music', default='', help='harici müzik dosyası; boşsa sentez pad')
+    ap.add_argument('--music-start', type=float, default=0, help='parçaya bu saniyeden başla (kısa fragmanda sessiz girişi atla)')
     ap.add_argument('--speech', type=float, default=.13); ap.add_argument('--gaps', type=float, default=.34)
     a = ap.parse_args()
     out = ROOT / 'out' / a.ep
     v = read_wav(out / 'voice.wav'); dur = len(v) / SR
-    m = loop_to(read_stereo(ROOT / a.music), len(v)) if a.music else pad(dur)
+    m = loop_to(read_stereo(ROOT / a.music)[int(a.music_start * SR):], len(v)) if a.music else pad(dur)
     rms = lambda x: np.sqrt(np.mean(x ** 2) + 1e-12)
     speech = np.zeros(len(v), bool)
     for s in load_tl(a.ep): speech[int(s['t0'] * SR):int(s['t1'] * SR)] = True
