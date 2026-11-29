@@ -41,5 +41,5 @@ Kesinleşen eşleşmeleri bu tabloya işle.
 - **Format:** yatay uzun bölüm + dikey fragman (uzuna yönlendirir). **Analiz:** model arka planda (`futbol/model/`), ekranda/seste yüzde ve oran yok; anlatım "kim nasıl oynarsa avantajı alır".
 - **Müzik yok (kullanıcı kararı, 26.11.2026):** KIRK SEKİZ videolarında müzik yatağı kullanılmaz; yalnızca seslendirme. Yüklenecek ana dosya `_muziksiz.mp4`.
 - **Ses: Gemini TTS, tek anlatıcı Charon** (`futbol/tts_gemini.py --voice Charon`, model `gemini-2.5-pro-preview-tts`, doğal yorumcu tonu; kullanıcı kararı 29.11). Veri dosyasında `single: true`. Anahtar ortamın network secret'ı (`x-goog-api-key`). Yedek: Chatterbox (`tts_chatterbox.py`).
-Strateji, bölüm şablonu ve üretim hattı: `docs/KANAL_FUTBOL.md` · Motor: `futbol/` (09 Taktik Tahta, video teması `neon`/lila). Taktik sahnesi veri dosyasındaki `beats` listesinden kurulur; kapanış yazısı `EP.wish` (sabit metin yok).
+Strateji, bölüm şablonu ve üretim hattı: `docs/KANAL_FUTBOL.md` · Motor: `futbol/` (09 Taktik Tahta, video teması `fildisi`: fildişi editoryal zemin, koyu yeşil saha, Subbuteo figürler). Taktik sahnesi veri dosyasındaki `beats` listesinden kurulur; kapanış yazısı `EP.wish` (sabit metin yok).
 Python Playwright yok; önizleme/render Node ile: `node futbol/prev.mjs`, `node futbol/render.mjs`.

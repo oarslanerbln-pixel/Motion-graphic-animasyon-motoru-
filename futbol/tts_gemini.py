@@ -34,7 +34,7 @@ def load_segs(ep):
 def synth(text, spk, model, style=True, voice=None, retries=4):
     v, st = PERSONA[spk]
     if voice: v, st = voice, NATURAL   # tek anlatıcı: aynı ses, doğal yorumcu tonu
-    prompt = f'{st}\n\n{text}' if style else text
+    prompt = f'{st}\n\n{text}' if style else text   # model talimatı okursa: o replik için --only N --no-style
     body = {'contents': [{'parts': [{'text': prompt}]}],
             'generationConfig': {'responseModalities': ['AUDIO'],
                                  'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': v}}}}}
