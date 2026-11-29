@@ -53,7 +53,7 @@ window.EP = {
     { type: 'cold', seg: [0, 0] },
     { type: 'intro', seg: [1, 2] },
     { type: 'photo', seg: [3, 3], chapter: { n: '01', t: 'MAÇ KARTI' },
-      imgs: [ { src: '/out/broll/gs_aek/sehir.jpg', kick: '8 ARALIK · 23:00 TSİ', cap: 'ATİNA', move: 'in', fy: .45 } ] },
+      imgs: [ { src: '/futbol/assets/broll/gs_aek/sehir.jpg', kick: '8 ARALIK · 23:00 TSİ', cap: 'ATİNA', move: 'in', fy: .45 } ] },
     { type: 'card', seg: [4, 5],
       tiles: [
         { k: 'TARİH', v: '8 Aralık', s: 'Salı' },
@@ -81,7 +81,7 @@ window.EP = {
         { k: 'bitir', s: 16, w: 'yunus', camSeg: true, cutter: 'YUNUS', finisher: 'DENİZ GÜL', cross: 'kat', arrive: 'fırsat', label: '3 · BİTİRİCİLİK' },
       ] },
     { type: 'photo', seg: [17, 17], chapter: { n: '05', t: 'ŞÖYLE OYNARSA' },
-      imgs: [ { src: '/out/broll/gs_aek/ikili.jpg', kick: 'ŞÖYLE OYNARSA', cap: 'ÜÇ KİLİT İSİM', move: 'out', fy: .3 } ] },
+      imgs: [ { src: '/futbol/assets/broll/gs_aek/ikili.jpg', kick: 'ŞÖYLE OYNARSA', cap: 'ÜÇ KİLİT İSİM', move: 'out', fy: .3 } ] },
     { type: 'players', seg: [18, 20],
       items: [
         { nm: 'TORREIRA', team: 'home', pos: 'ÖL', s: 18, w: 'torreira', role: 'Ön libero', ifc: 'Ritmi düşürüp baskıyı kırarsa', then: 'AEK tribününün enerjisi söner' },
@@ -89,8 +89,8 @@ window.EP = {
         { nm: 'DENİZ GÜL', team: 'home', pos: 'FV', s: 20, w: 'deniz', role: 'Forvet', ifc: 'Ceza sahasında doğru anı yakalarsa', then: 'Tek pozisyon maçı koparabilir' },
       ] },
     { type: 'photo', seg: [21, 21], chapter: { n: '06', t: 'TRİBÜN VE HAVA' },
-      imgs: [ { src: '/out/broll/gs_aek/stadyum.jpg', kick: 'AEK ARENA · ATİNA', cap: 'EV SAHİBİNİN GECESİ', move: 'up' },
-              { src: '/out/broll/gs_aek/taraftar.jpg', kick: 'TRİBÜN', cap: 'ATEŞLİ BİR GECE', move: 'in', fx: .55 } ] },
+      imgs: [ { src: '/futbol/assets/broll/gs_aek/stadyum.jpg', kick: 'AEK ARENA · ATİNA', cap: 'EV SAHİBİNİN GECESİ', move: 'up' },
+              { src: '/futbol/assets/broll/gs_aek/taraftar.jpg', kick: 'TRİBÜN', cap: 'ATEŞLİ BİR GECE', move: 'in', fx: .55 } ] },
     { type: 'atmo', seg: [22, 22],
       wx: { city: 'ATİNA', temp: '≈5°C', sky: 'Açık', rain: '%0', wind: '2 km/sa', hum: '%69', src: 'Open-Meteo 9 günlük tahmin · Atina 22:00 yerel' },
       crowd: { major: 'away', share: .9, rows: [['Ev sahibi', 'AEK'], ['Stat', 'AEK Arena · Atina'], ['Beklenti', 'ev sahibi ağırlıklı, ateşli']] } },
