@@ -1,0 +1,17 @@
+{
+  "mac": "AEK Atina – Galatasaray · UEFA Şampiyonlar Ligi 6. hafta · 08.12.2026 · AEK Arena, Atina",
+  "ev": "AEK", "dep": "Galatasaray",
+  "elo_ev": {"ort": 1620, "ss": 45, "kaynak": "VARSAYIM: doğrulanmış ClubElo değeri bulunamadı; Yunan üst sıra takımı aralığı, geniş belirsizlik"},
+  "elo_dep": {"ort": 1760, "ss": 35, "kaynak": "VARSAYIM: doğrulanmış ClubElo değeri bulunamadı; Türk şampiyon adayı aralığı"},
+  "ev_avantaji_elo": {"min": 55, "max": 85, "not": "AEK Arena: güçlü ev avantajı, ateşli tribün"},
+  "lig_ort_gol_takim": 1.45, "toplam_gol_onsel": 2.8,
+  "form": {
+    "ev":  {"mac": 5, "atilan": 5, "yenilen": 12, "kaynak": "1-0 LASK, 1-3 Shakhtar (d), 1-5 Man City (d), 2-3 Real Madrid, 0-1 Como (d)"},
+    "dep": {"mac": 5, "atilan": 9, "yenilen": 9, "kaynak": "1-3 Sporting (d), 1-4 Barcelona, 4-2 Lille (d), 2-0 Stuttgart, 1-0 Aston Villa"}
+  },
+  "form_agirligi": 0.25,
+  "eksik_etkisi": {"dep_gol_carpani": 1.0, "not": "Galatasaray'da Osimhen yok (basın): forvet etkisi forma yansımış kabul edildi"},
+  "hava": {"not": "≈5,5°C, açık, rüzgârsız (Open-Meteo 9 günlük tahmin): nötr"},
+  "oyun_durumu": {"geride_atak": 1.15, "onde_atak": 1.05, "ikinci_yari_payi": 0.55},
+  "sim": 100000, "tohum": 48
+}

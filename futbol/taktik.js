@@ -1003,10 +1003,11 @@ SC.atmo = (c) => {
     const cx = x + cw / 2, cy = y + (V ? 250 : 300) * U, R0 = (V ? 150 : 170) * U, fill = eIO(win(lt, 1.0, 3.0));
     for (let row = 0; row < 5; row++) for (let k = 0; k < 34; k++) {
       const t = k / 33, ang = Math.PI * (1 + t), R = R0 + row * 18 * U, on = t <= fill;
-      g.fillStyle = on ? (t < .8 ? '#EDEDEA' : hexA(EP.away.ring, .9)) : `rgba(${TH.glassRGB},.08)`;
+      const cr = sc.crowd || {}, maj = cr.major === 'away' ? EP.away : EP.home, mino = cr.major === 'away' ? EP.home : EP.away, sh = cr.share ?? .8;
+      g.fillStyle = on ? (t < sh ? (maj.c1 === '#F4F4F2' ? (TH.light ? '#9AA3B5' : '#EDEDEA') : hexA(maj.c1, .95)) : hexA(mino.ring, .9)) : `rgba(${TH.glassRGB},.08)`;
       g.beginPath(); g.arc(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R * .62, 4.2 * U, 0, 6.283); g.fill();
     }
-    const lines = [['Kâğıt üstünde ev sahibi', EP.home.name], ['Saha', 'tarafsız · Batum'], ['Beklenti', 'Türk taraftar ağırlıklı']];
+    const lines = (sc.crowd && sc.crowd.rows) || [['Kâğıt üstünde ev sahibi', EP.home.name], ['Saha', 'tarafsız · Batum'], ['Beklenti', 'Türk taraftar ağırlıklı']];
     lines.forEach(([k, v], j) => { const yy = y + chh - (V ? 130 : 170) * U + j * 48 * U, q = eOut(win(lt, 1.6 + j * .15, 2.2 + j * .15));
       g.save(); g.globalAlpha *= q; g.fillStyle = TH.mut; g.font = F(500, 24 * U); g.fillText(k, x + pad, yy);
       g.fillStyle = TH.hi; g.font = F(800, 24 * U); g.textAlign = 'right'; g.fillText(v, x + cw - pad, yy); g.textAlign = 'left'; g.restore(); });
