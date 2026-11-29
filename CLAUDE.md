@@ -35,6 +35,7 @@ Dosya adı: `<kanal>_<bölüm>_<stil>_<format>.mp4` — müzikli ve müziksiz ik
 Kesinleşen eşleşmeleri bu tabloya işle.
 
 ## Futbol maç önü kanalı: KIRK SEKİZ (48)
+- **YouTube:** https://youtube.com/@kirksekiz48 (açıldı 29.11.2026). Kurulum rehberi: `docs/youtube/KANAL_KURULUM.md`.
 - **Logo (onaylandı 26.11.2026): "İ Noktası"** — Playfair Display 900 serif "48" + altın top; yazı logosu Manrope 800 "KIRK SEKİZ", SEKİZ'deki İ'nin noktası altın top. Palet: fildişi `#F4EFE6`, lacivert `#14213D`, altın `#B08A3E` (videoda koyu zeminde `#D4AF5A`). Üretici: `futbol/brand/brand.html` (`brand.mjs`).
 - **Tarafsız:** hiçbir takımın tarafı tutulmaz; "…'a başarılar" yok. Kapanış: "Skor tahminini yorumlara yaz; maçtan sonra birlikte bakalım."
 - **Karizma:** TRİBÜN o bölümün Türk temsilcisinin taraftar sesi ("Haydi Kara Kartal, tarihinden al gücünü!"); her kulübe eşit doz, kulüpler birbirine karşı konumlanmaz. Banka: `docs/KANAL_FUTBOL.md` §9.

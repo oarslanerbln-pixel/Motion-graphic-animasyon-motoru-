@@ -1,5 +1,7 @@
 # KIRK SEKİZ — YouTube kanal kurulumu
 
+Kanal: https://youtube.com/@kirksekiz48 (açıldı 29.11.2026)
+
 **SEN** = senin yapman gereken adımlar (Google hesabına giriş, telefon doğrulaması gibi yalnızca kanal sahibinin yapabileceği işler). **HAZIR** = dosya ya da metin hazır, kopyala ve yapıştır.
 Toplam süre: ≈20 dakika. Bilgisayardan yapmanı öneririm (YouTube Studio'nun bazı ayarları telefonda yok).
 
@@ -10,13 +12,7 @@ Toplam süre: ≈20 dakika. Bilgisayardan yapmanı öneririm (YouTube Studio'nun
    - Kişisel adınla değil, **marka adıyla** aç: "Özel bir ad kullan" seçeneğini seç.
    - Bu şekilde açılan kanal bir **Marka Hesabı** olur. İleride başka birini yönetici yapabilir, kanalı devredebilirsin; kişisel Gmail adın görünmez.
 2. **Ad:** `KIRK SEKİZ`
-3. **Kullanıcı adı (handle)**, sırayla dene:
-   1. `@kirksekiz`
-   2. `@kirksekiz48`
-   3. `@48kirksekiz`
-   4. `@kirksekizanaliz`
-
-   Hangisi boştaysa onu al ve bana yaz. Açıklamalardaki bağlantıları ona göre güncellerim. Bu ortamdan YouTube'a erişemediğim için hangisinin boş olduğunu kontrol edemiyorum.
+3. **Kullanıcı adı:** ✅ `@kirksekiz48` → https://youtube.com/@kirksekiz48
 
 ## Adım 2: Telefon doğrulaması (SEN, 2 dk)
 youtube.com/verify → SMS ile doğrula. Bu adım şart; yapılmazsa:
@@ -72,6 +68,7 @@ Studio → **Ayarlar**:
   📌 Skor tahminini yorumlara yaz; maçtan sonra birlikte bakalım.
 
   KIRK SEKİZ: maçtan 48 saat önce, tarafsız taktik analiz. Avrupa geceleri ve Milli Takım.
+  🔔 Abone ol: https://youtube.com/@kirksekiz48?sub_confirmation=1
 
   ℹ️ Muhtemel 11 basın tahminidir; resmî kadro maç günü açıklanır. Analizlerimiz Elo gücü, güncel form ve maç bağlamını birleştiren bir modelle desteklenir; oran ya da bahis tavsiyesi değildir.
   🎙️ Seslendirme yapay zekâ ile üretilmiştir. Animasyonlar kanala özeldir; kulüp logosu veya maç görüntüsü kullanılmamıştır.

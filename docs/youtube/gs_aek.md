@@ -34,6 +34,7 @@ Galatasaray salı akşamı 23:00'te Atina'da AEK karşısında. Şampiyonlar Lig
 📌 Skor tahminini yorumlara yaz; maçtan sonra birlikte bakalım.
 
 KIRK SEKİZ: maçtan 48 saat önce, tarafsız taktik analiz. Avrupa geceleri ve Milli Takım.
+🔔 Abone ol: https://youtube.com/@kirksekiz48?sub_confirmation=1
 
 ℹ️ Muhtemel 11 basın tahminidir; resmî kadro maç günü açıklanır. Analizlerimiz Elo gücü, güncel form ve maç bağlamını birleştiren bir modelle desteklenir; oran ya da bahis tavsiyesi değildir.
 🎙️ Seslendirme yapay zekâ ile üretilmiştir. Animasyonlar kanala özeldir; kulüp logosu veya maç görüntüsü kullanılmamıştır.
@@ -46,7 +47,7 @@ Kaynaklar: UEFA.com · Open-Meteo (hava) · ClubElo · spor basını
 
 ## 2) Fragman (Shorts)
 **Başlık:** `Aslan Atina'da: plan ne? 🦁 Tam analiz kanalda #shorts`
-**Açıklama:** `Tam analiz (uzun video): <uzun videonun bağlantısı> · Skor tahminini yorumlara yaz!`
+**Açıklama:** `Tam analiz (uzun video): <uzun videonun bağlantısı> · Skor tahminini yorumlara yaz! · @kirksekiz48`
 **İlgili video:** uzun videoyu seç.
 
 ## YouTube Studio ayarları (ikisi için)
