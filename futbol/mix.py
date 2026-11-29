@@ -6,6 +6,7 @@
 - Master: loudnorm=I=-14:TP=-1.2 → müzikli ve müziksiz iki versiyon.
 
     python3 futbol/mix.py --ep pilot_bjk_hbs
+    python3 futbol/mix.py --ep gs_aek_uzun --music out/muzik/yatak1.mp3    # harici parça (Lyria): stereo, döngü, ducking
 Girdi: out/<ep>/voice.wav + futbol/data/<ep>_tl.js   Çıktı: out/<ep>/mix.wav, out/<ep>/voice_master.wav
 """
 import argparse, json, re, subprocess
@@ -44,25 +45,41 @@ def pad(dur, seed=4):
     y *= .85 + .15 * np.sin(2 * np.pi * t / 11)
     return y / (np.max(np.abs(y)) + 1e-9)
 
+def read_stereo(p):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(p), '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+
+def loop_to(m, n, xf=4.0):
+    """Parçayı n örneğe uzat: kısa ise sonu ile başı arasında eşit güçlü çapraz geçişle döngü."""
+    k = int(xf * SR); out = m.copy()
+    while len(out) < n:
+        w = np.sin(np.linspace(0, np.pi / 2, k))[:, None]
+        out = np.concatenate([out[:-k], out[-k:] * w[::-1] + m[:k] * w, m[k:]])
+    return out[:n]
+
 def load_tl(ep):
     js = (ROOT / 'futbol' / 'data' / f'{ep}_tl.js').read_text()
     return json.loads(re.search(r'window\.TL = (\[.*?\]);', js).group(1))
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--ep', default='pilot_bjk_hbs')
+    ap.add_argument('--music', default='', help='harici müzik dosyası; boşsa sentez pad')
     ap.add_argument('--speech', type=float, default=.13); ap.add_argument('--gaps', type=float, default=.34)
     a = ap.parse_args()
     out = ROOT / 'out' / a.ep
     v = read_wav(out / 'voice.wav'); dur = len(v) / SR
-    m = pad(dur)
+    m = loop_to(read_stereo(ROOT / a.music), len(v)) if a.music else pad(dur)
     rms = lambda x: np.sqrt(np.mean(x ** 2) + 1e-12)
     speech = np.zeros(len(v), bool)
     for s in load_tl(a.ep): speech[int(s['t0'] * SR):int(s['t1'] * SR)] = True
-    m *= rms(v[speech]) / rms(m)                       # müzik RMS'i konuşmaya eşitlenir
+    m *= rms(v[speech]) / rms(m)                       # müzik RMS'i konuşmaya eşitlenir (stereo: iki kanal ortalaması)
     g = np.where(speech, a.speech, a.gaps).astype(np.float32)
     k = int(.35 * SR); g = np.convolve(g, np.hanning(k) / np.hanning(k).sum(), 'same')   # yumuşak ducking geçişi
     fade = np.minimum(1, np.minimum(np.arange(len(m)) / (1.5 * SR), (len(m) - np.arange(len(m))) / (2.0 * SR)))
-    write_wav(out / '_mix_raw.wav', v + m * g * fade)
+    if m.ndim == 2:   # stereo: ses ortada, müzik geniş
+        mix = v[:, None] + m * (g * fade)[:, None]
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-c:a', 'pcm_s24le', str(out / '_mix_raw.wav')], input=mix.astype(np.float32).tobytes(), check=True)
+    else: write_wav(out / '_mix_raw.wav', v + m * g * fade)
     write_wav(out / '_voice_raw.wav', v)
     for src, dst in (('_mix_raw.wav', 'mix.wav'), ('_voice_raw.wav', 'voice_master.wav')):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out / src), '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11', '-ar', str(SR), '-c:a', 'pcm_s24le', str(out / dst)], check=True)

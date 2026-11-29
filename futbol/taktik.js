@@ -282,7 +282,7 @@ function brandBug(T, a) {
   const b = EP.brand || '', k = b.lastIndexOf('İ'), pre = k >= 0 ? b.slice(0, k) : b, post = k >= 0 ? b.slice(k + 1) : '';
   const wPre = g.measureText(pre).width, wI = k >= 0 ? g.measureText('I').width : 0, wPost = g.measureText(post).width;
   const tw = wPre + wI + wPost - ls, x0 = V ? W / 2 - tw / 2 : 64 * U;
-  g.fillStyle = TH.hi; g.fillText(pre, x0, y);
+  g.fillStyle = PHOTO > .5 ? '#F4EFE6' : TH.hi; g.fillText(pre, x0, y);   // fotoğraf üstünde açık renk
   if (k >= 0) {
     g.fillText('I', x0 + wPre, y); g.fillText(post, x0 + wPre + wI, y);
     const cx = x0 + wPre + (wI - ls) / 2 - fs * .04, r = fs * .13 * (1 + .06 * Math.sin(T * 2.4));
@@ -1085,6 +1085,54 @@ SC.cold = (c) => {
   g.restore();
 };
 
+// ---------- fotoğraf ara sahnesi (Gemini/Flow görselleri): geniş baskı + yavaş kamera hareketi ----------
+// { type: 'photo', seg: [a, b], imgs: [{ src, kick, cap, move: 'up'|'in'|'out'|'left'|'right', fx, fy }] } — görseller sahneye eşit bölünür
+const IMG = {}; let PHOTO = 0;   // o karede fotoğraf sahnesinin görünürlüğü (marka rengi için)
+function preloadImgs() {
+  const srcs = new Set(); EP.scenes.forEach(sc => (sc.imgs || []).forEach(i => srcs.add(i.src)));
+  return Promise.all([...srcs].map(src => new Promise(res => { const im = new Image(); im.onload = () => { IMG[src] = im; res(); }; im.onerror = () => res(); im.src = src; })));
+}
+SC.photo = (c) => {
+  const { a, sc, T } = c, n = sc.imgs.length, t0 = sc.t0 + (sc.chapter ? 1.3 : 0), span = (sc.t1 + .55 - t0) / n;
+  const ph = H * (V ? .74 : .79);                       // baskı yüksekliği; altı fildişi (altyazı alanı)
+  PHOTO = Math.max(PHOTO, a);
+  g.save(); g.globalAlpha = a;
+  for (let i = 0; i < n; i++) {
+    const it = sc.imgs[i], im = IMG[it.src]; if (!im) continue;
+    const s0 = t0 + i * span, s1 = s0 + span, xf = .7;
+    const al = i === 0 ? 1 : eIO(win(T, s0 - xf / 2, s0 + xf / 2));
+    if (T < s0 - xf / 2 || (i < n - 1 && T > s1 + xf / 2)) continue;
+    const u = cl((T - (s0 - xf / 2)) / (span + xf)), e = eIO(u) * .7 + u * .3;
+    // kamera: kapak oturtma + hareket
+    let sc0 = Math.max(W / im.width, ph / im.height), z = 1.1, ox = 0, oy = 0;
+    const mv = it.move || 'in';
+    if (mv === 'in') z = 1.06 + .1 * e; else if (mv === 'out') z = 1.16 - .1 * e;
+    if (mv === 'up') { z = 1.22; oy = lerp(.5, -.5, e); }            // alttan yukarı (tilt)
+    if (mv === 'left') { z = 1.18; ox = lerp(.5, -.5, e); } if (mv === 'right') { z = 1.18; ox = lerp(-.5, .5, e); }
+    const iw = im.width * sc0 * z, ih = im.height * sc0 * z;
+    const fx = it.fx ?? .5, fy = it.fy ?? .5;
+    const x = (W - iw) * fx + ox * (iw - W) * .5, y = (ph - ih) * fy + oy * (ih - ph) * .5;
+    g.save(); g.globalAlpha = a * al; g.beginPath(); g.rect(0, 0, W, ph); g.clip();
+    g.drawImage(im, x, y, iw, ih);
+    // alt kısımda yazı için yumuşak koyulaşma + üstte marka için hafif
+    let gr = g.createLinearGradient(0, ph * .55, 0, ph); gr.addColorStop(0, 'rgba(10,16,32,0)'); gr.addColorStop(1, 'rgba(10,16,32,.7)'); g.fillStyle = gr; g.fillRect(0, ph * .55, W, ph * .45);
+    gr = g.createLinearGradient(0, 0, 0, ph * .18); gr.addColorStop(0, 'rgba(10,16,32,.45)'); gr.addColorStop(1, 'rgba(10,16,32,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, ph * .18);
+    g.restore();
+    // altyazı: üst satır mono, alt satır serif — görsel değişince yeniden açılır
+    if (!CLEAN && (it.cap || it.kick)) {
+      const cp = win(T, s0 + .25, s0 + 1.1), cx = V ? 70 * U : 110 * U, cy = ph - (V ? 90 : 80) * U;
+      g.save(); g.globalAlpha = a * al;
+      if (it.kick) maskText(it.kick, cx, cy - (V ? 92 : 82) * U, F(700, (V ? 28 : 24) * U, 'JetBrains Mono'), '#E8DCC0', cp, 'left', 5 * U);
+      if (it.cap) maskText(it.cap, cx, cy, F(800, fitPx(it.cap, 800, 'Unbounded', (V ? 76 : 66) * U, W * .8), 'Unbounded'), '#F4EFE6', win(T, s0 + .4, s0 + 1.3), 'left', 2 * U);
+      g.fillStyle = '#D4AF5A'; g.fillRect(cx, cy + 24 * U, 110 * U * eExpo(cp), 3 * U);
+      g.restore();
+    }
+  }
+  // baskının alt kenarı: ince altın çizgi
+  g.fillStyle = hexA(TH.acc, .9); g.fillRect(0, ph, W * eExpo(win(T, t0, t0 + .8)), 2 * U);
+  g.restore();
+};
+
 // ---------- uzun bölüm sahneleri ----------
 const RES_COL = { G: '#7FE0A8', B: '#C5B8E2', M: '#E58AA8' }, RES_TXT = { G: 'G', B: 'B', M: 'M' };
 const teamOf = s => s === 'away' ? EP.away : EP.home;
@@ -1328,7 +1376,7 @@ function bloom() {
 
 // ---------- ana render ----------
 function render(T) {
-  NOW = T;
+  NOW = T; PHOTO = 0;
   g.setTransform(S, 0, 0, S, 0, 0);
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   bg(T);
@@ -1363,7 +1411,7 @@ function render(T) {
 }
 
 window.ENGINE = { W, H, S, V,
-  ready: fontsReady.then(() => { buildTimeline(); paginate();
+  ready: fontsReady.then(preloadImgs).then(() => { buildTimeline(); paginate();
     const bad = FONTS.flatMap(([fam, , ws]) => ws.filter(w => !document.fonts.check(`${w} 40px '${fam}'`, TRS)).map(w => fam + ' ' + w));
     return { dur: EP.dur, fps: 30, fontsMissing: bad, segs: EP.segs.map(s => [+s.t0.toFixed(2), +s.t1.toFixed(2)]), scenes: EP.scenes.map(s => [s.type, +s.t0.toFixed(2), +s.t1.toFixed(2)]) }; }),
   render,
