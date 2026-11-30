@@ -1,15 +1,14 @@
 # YouTube yükleme paketi — Leverkusen × Beşiktaş (KIRK SEKİZ)
 
 Maç: 10 Aralık 2026 Perşembe, 23:00 TSİ, BayArena, Leverkusen (UEFA Avrupa Ligi, lig aşaması 6. hafta). Yayın: TRT 1 (maç günü teyit et).
-**Yayın:** 8 Aralık Salı (maçtan ≈48 saat önce), 19:00–21:00 arası. Önce uzun video, 30 dk sonra fragman (Short).
+**Yayın:** 8 Aralık Salı (maçtan ≈48 saat önce), 19:00–21:00 arası. **Bu bölümde fragman yok** (kullanıcı kararı 30.11: Gemini kotası uzun bölüme ayrıldı; veri dosyası `bjk_lev_fragman.js` hazır, kota açılırsa üretilebilir).
 **Yayından önce (7 Aralık):** muhtemel 11 (Agbadou/Djalo, ikinci ön libero), Leverkusen kadrosu ve hava güncellenir; değişen paragraf yeniden üretilir.
 
 ## Dosyalar (`out/`)
 | Dosya | Kullanım |
 |---|---|
 | `kirksekiz_bjk-lev-uzun_fildisi_2560x1440_yukle.mp4` | **Uzun video** (1440p, müzikli) |
-| `kirksekiz_bjk-lev-fragman_fildisi_2160x3840.mp4` | **Fragman** (Shorts / Reels / TikTok) |
-| `bjk_lev_uzun/bjk_lev_uzun.tr.srt` · `bjk_lev_fragman/bjk_lev_fragman.tr.srt` | Türkçe altyazılar |
+| `bjk_lev_uzun/bjk_lev_uzun.tr.srt` | Türkçe altyazılar |
 | `bjk_lev_uzun/thumbnail_1280x720.jpg` | Küçük resim |
 
 ## 1) Uzun video
@@ -35,11 +34,6 @@ Kaynaklar: UEFA.com · Bayer04.de · Mackolik · Fotomaç · Hürriyet · Sporx 
 #Beşiktaş #Leverkusen #AvrupaLigi #MaçÖnü #TaktikAnaliz #KaraKartal
 ```
 **Etiketler:** beşiktaş, leverkusen, bayer leverkusen, leverkusen beşiktaş, avrupa ligi, bayarena, maç önü analiz, taktik analiz, muhtemel 11, kara kartal, kırk sekiz
-
-## 2) Fragman (Shorts)
-**Başlık:** `Kara Kartal Leverkusen'de: plan ne? 🦅 Tam analiz kanalda #shorts`
-**Açıklama:** `Tam analiz (uzun video): <uzun videonun bağlantısı> · Skor tahminini yorumlara yaz! · @kirksekiz48`
-**İlgili video:** uzun videoyu seç.
 
 ## Kontrol listesi
 - [ ] Telaffuz: Vlahović, Olaitan, Trossard, Orkun Kökçü, Union Saint-Gilloise, BayArena.
