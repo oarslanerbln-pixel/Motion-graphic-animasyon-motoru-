@@ -211,8 +211,10 @@ def main():
                 try: y = trim(to48(synth(para, segs[ch[0]][0], a.model, sty, a.voice or None), SR_IN, CHAIN))
                 finally: NATURAL = old
                 if not a.no_qa:
-                    sim, lr = score(para, asr(y) or '')
-                    if not qa_ok(sim, lr): print(f'  paragraf {ch} QA uymadı ({sim:.2f}, {lr:.2f})', flush=True); continue
+                    heard = asr(y) or ''; sim, lr = score(para, heard)
+                    if not qa_ok(sim, lr):
+                        np.save(cache / f'_red_{ch[0]:02d}_{k}.npy', y)   # teşhis için reddedilen ses
+                        print(f'  paragraf {ch} QA uymadı ({sim:.2f}, {lr:.2f}): {heard[:160]}', flush=True); continue
                 sp = split_para(y, texts)
                 if sp is None: print(f'  paragraf {ch} bölünemedi (duraklama az)', flush=True); continue
                 pieces, gp = sp
