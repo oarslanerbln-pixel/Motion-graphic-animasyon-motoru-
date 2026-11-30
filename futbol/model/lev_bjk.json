@@ -1,0 +1,17 @@
+{
+  "mac": "Bayer Leverkusen – Beşiktaş · UEFA Avrupa Ligi 6. hafta · 10.12.2026 · BayArena, Leverkusen",
+  "ev": "Leverkusen", "dep": "Beşiktaş",
+  "elo_ev": {"ort": 1830, "ss": 40, "kaynak": "VARSAYIM: doğrulanmış ClubElo değeri yok; Bundesliga üst sıra, Avrupa Ligi'nde 5 maçta 10-1 averaj"},
+  "elo_dep": {"ort": 1690, "ss": 40, "kaynak": "VARSAYIM: doğrulanmış ClubElo değeri yok; Süper Lig üst sıra"},
+  "ev_avantaji_elo": {"min": 50, "max": 75, "not": "BayArena: düzenli ev avantajı; deplasman tribününde Beşiktaş taraftarı (Almanya'daki Türk nüfusu) ev avantajını bir miktar törpüler"},
+  "lig_ort_gol_takim": 1.45, "toplam_gol_onsel": 2.9,
+  "form": {
+    "ev":  {"mac": 5, "atilan": 10, "yenilen": 1, "kaynak": "2-0 Celje, 4-0 Lech (d), 2-0 OFI (d), 0-1 Marsilya, 2-0 Dinamo Zagreb (d)"},
+    "dep": {"mac": 5, "atilan": 13, "yenilen": 9, "kaynak": "4-1 Marsilya, 3-2 Hoffenheim (d), 2-2 Crystal Palace, 2-3 Celtic (d), 2-1 Hapoel Beer Sheva (tarafsız, Batum)"}
+  },
+  "form_agirligi": 0.25,
+  "eksik_etkisi": {"dep_gol_carpani": 1.0, "not": "kadro haberleri maç haftası; şimdilik etkisiz"},
+  "hava": {"not": "Aralık, Leverkusen gece ≈3–6°C, yağış olasılığı; maç haftası güncellenecek: nötr"},
+  "oyun_durumu": {"geride_atak": 1.15, "onde_atak": 1.05, "ikinci_yari_payi": 0.55},
+  "sim": 100000, "tohum": 48
+}
