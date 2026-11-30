@@ -98,8 +98,8 @@ function foto() {
   const fit = (t, max, mw) => { let s = max; g.font = `900 ${s}px 'Playfair Display'`; while (g.measureText(t).width > mw && s > 40) { s -= 2; g.font = `900 ${s}px 'Playfair Display'`; } return s; };
   const l1 = Q.get('l1') || '', l2 = Q.get('l2') || '', l3 = Q.get('l3') || '';
   g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 24;
-  const s1 = fit(l1, 136, 600); g.fillStyle = IV; g.fillText(l1, 56, 310);
-  const s2 = fit(l2, 136, 600); g.fillStyle = GD; g.fillText(l2, 56, 310 + s2 * 1.02); g.shadowBlur = 0;
+  const s1 = fit(l1, 120, +(Q.get('mw') || 520)); g.fillStyle = IV; g.fillText(l1, 56, 310);
+  const s2 = fit(l2, 120, +(Q.get('mw') || 520)); g.fillStyle = GD; g.fillText(l2, 56, 310 + s2 * 1.02); g.shadowBlur = 0;
   g.fillStyle = GD; g.fillRect(58, 530, 110, 4);
   g.font = '800 27px Manrope'; g.letterSpacing = '2.5px'; g.fillStyle = IV; g.fillText(l3, 56, 582);
   const cs = [Q.get('hc'), Q.get('ac')].filter(Boolean);
