@@ -7,7 +7,7 @@ Maç: 10 Aralık 2026 Perşembe, 23:00 TSİ, BayArena, Leverkusen (UEFA Avrupa L
 ## Dosyalar (`out/`)
 | Dosya | Kullanım |
 |---|---|
-| `kirksekiz_bjk-lev-uzun_fildisi_2560x1440_yukle.mp4` | **Uzun video** (1440p, müzikli) |
+| `kirksekiz_bjk-lev-uzun_fildisi_2560x1440_yukle.mp4` | **Uzun video** (1440p, ≈3:54, müzikli; müziksiz sürüm de hazır) |
 | `bjk_lev_uzun/bjk_lev_uzun.tr.srt` | Türkçe altyazılar |
 | `bjk_lev_uzun/thumbnail_1280x720.jpg` | Küçük resim |
 
@@ -19,7 +19,16 @@ Alternatif: `Kara Kartal Leverkusen'de: rakibin gözünden plan, 3 kilit isim, i
 ```
 Beşiktaş perşembe akşamı 23:00'te Leverkusen deplasmanında. Avrupa Ligi'nde iki takımın planı, kilit oyuncular, tribün ve hava; asıl soru da şu: kim nasıl oynarsa avantajı alır?
 
-[BÖLÜMLER — render sonrası eklenecek]
+00:00 Giriş
+00:20 Maç Kartı
+00:42 Tablo ve Form
+01:16 Rakibin Gözünden
+01:37 Beşiktaş'ın Planı
+02:07 Şöyle Oynarsa
+02:31 Tribün ve Hava
+02:47 Favori ve Gerçek
+03:04 Kim Nasıl Oynarsa
+03:36 Tahmin Ligi
 
 📌 Skor tahminini yorumlara yaz; maçtan sonra birlikte bakalım.
 

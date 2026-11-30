@@ -33,7 +33,14 @@ PERSONA = {
 ASR_DIR = Path('/home/user/asr_models/sherpa-onnx-whisper-small')
 _REC = None
 def asr(y48):
-    """48 kHz mono → Whisper-small (tr) metni; model yoksa None."""
+    """48 kHz mono → Whisper-small (tr) metni; model yoksa None. Whisper 30 sn dinler: uzun sesi sessiz noktalardan ≤25 sn parçalara böler."""
+    if len(y48) > 27 * SR:
+        fr = SR // 100; m = len(y48) // fr; e = np.sqrt(np.mean(y48[:m * fr].reshape(m, fr) ** 2, axis=1))
+        cuts, st = [], 0
+        while (m - st) > 2700:
+            w = e[st + 1500:st + 2500]; k = st + 1500 + int(np.argmin(w)); cuts.append((st, k)); st = k
+        cuts.append((st, m)); parts = [asr(y48[a_ * fr:b_ * fr]) for a_, b_ in cuts]
+        return None if any(p_ is None for p_ in parts) else ' '.join(parts)
     global _REC
     if _REC is None:
         if not (ASR_DIR / 'small-encoder.int8.onnx').exists(): return None
@@ -57,7 +64,7 @@ def score(text, heard):
     """(benzerlik 0–1, uzunluk oranı). Talimat okunursa uzunluk oranı yükselir, benzerlik düşer."""
     a, b = _norm(text, True), _norm(heard, True)
     if not a: return 1.0, 1.0
-    return SequenceMatcher(None, a, b).ratio(), len(b) / len(a)
+    return SequenceMatcher(None, a, b, autojunk=False).ratio(), len(b) / len(a)   # autojunk: >200 karakterde yanıltıcı düşük benzerlik
 
 def qa_ok(sim, lr): return sim >= .80 and .88 <= lr <= 1.18   # 38 doğru replikte: sim ≥ .92, oran .92–1.03
 
