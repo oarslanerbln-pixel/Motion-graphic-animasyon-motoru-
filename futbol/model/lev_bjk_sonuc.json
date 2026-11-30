@@ -1,0 +1,85 @@
+{
+ "mac": "Bayer Leverkusen – Beşiktaş · UEFA Avrupa Ligi 6. hafta · 10.12.2026 · BayArena, Leverkusen",
+ "simulasyon": 100000,
+ "lambda": {
+  "ev_ort": 2.17,
+  "dep_ort": 0.71,
+  "ev_aralik80": [
+   2.0,
+   2.33
+  ],
+  "dep_aralik80": [
+   0.55,
+   0.88
+  ]
+ },
+ "sonuc": {
+  "ev_galibiyet": 70.9,
+  "beraberlik": 19.0,
+  "dep_galibiyet": 10.1
+ },
+ "en_olasi_skorlar": [
+  {
+   "skor": "2-0",
+   "p": 12.3
+  },
+  {
+   "skor": "1-0",
+   "p": 10.8
+  },
+  {
+   "skor": "2-1",
+   "p": 9.6
+  },
+  {
+   "skor": "3-0",
+   "p": 9.1
+  },
+  {
+   "skor": "1-1",
+   "p": 8.8
+  },
+  {
+   "skor": "3-1",
+   "p": 7.1
+  }
+ ],
+ "ilk_yari_0_0": 26.8,
+ "ev_ilk_gol_30dk_once": 44.2,
+ "dep_bir_an_onde": 26.1,
+ "karsilikli_gol": 48.7,
+ "ust_2_5": 58.3,
+ "senaryolar": {
+  "ev_ilk": {
+   "p": 55.3,
+   "kosullu": {
+    "ev_galibiyet": 87.7,
+    "beraberlik": 9.6,
+    "dep_galibiyet": 2.7
+   }
+  },
+  "golsuz": {
+   "p": 27.0,
+   "kosullu": {
+    "ev_galibiyet": 56.8,
+    "beraberlik": 31.8,
+    "dep_galibiyet": 11.4
+   }
+  },
+  "dep_ilk": {
+   "p": 17.7,
+   "kosullu": {
+    "ev_galibiyet": 40.1,
+    "beraberlik": 28.8,
+    "dep_galibiyet": 31.1
+   }
+  }
+ },
+ "varsayimlar": [
+  "VARSAYIM: doğrulanmış ClubElo değeri yok; Süper Lig üst sıra",
+  "BayArena: düzenli ev avantajı; deplasman tribününde Beşiktaş taraftarı (Almanya'daki Türk nüfusu) ev avantajını bir miktar törpüler",
+  "kadro haberleri maç haftası; şimdilik etkisiz",
+  "Aralık, Leverkusen gece ≈3–6°C, yağış olasılığı; maç haftası güncellenecek: nötr",
+  "Form ağırlığı %25 (4 maç küçük örnek)"
+ ]
+}
