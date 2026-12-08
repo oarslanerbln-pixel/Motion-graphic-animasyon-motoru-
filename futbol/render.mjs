@@ -6,7 +6,7 @@ import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import { ROOT, FMT, serve, openEngine, args, chromium } from './lib.mjs';
 
-const a = args({ ep: 'pilot_bjk_hbs', fmt: 'v', s: '2', workers: '2', audio: '', name: '', crf: '15', theme: 'gece', js: 'taktik', kanal: 'maconu', sharp: '0.45', preset: 'medium', clean: '', t0: '', t1: '' });
+const a = args({ ep: 'pilot_bjk_hbs', fmt: 'v', s: '2', workers: '2', audio: '', name: '', crf: '15', theme: 'gece', js: 'taktik', kanal: 'maconu', sharp: '0.45', preset: 'medium', clean: '', t0: '', t1: '', only: '' });
 // --clean 1: yazı/marka/altyazı yok (Remotion'a klip) · --t0/--t1 sn: yalnızca bu aralık
 const [w, h] = FMT[a.fmt], fps = 30, N = +a.workers;
 const outDir = path.join(ROOT, 'out'); fs.mkdirSync(outDir, { recursive: true });
@@ -15,7 +15,7 @@ const name = a.name || `${a.kanal}_${a.ep}_taktik-${a.theme}_${w}x${h}`;
 const srv = await serve();
 const browser = await chromium.launch();
 const t0 = Date.now();
-const first = await openEngine(browser, srv.base, { ep: a.ep, w, h, s: a.s, theme: a.theme, js: a.js, clean: a.clean });
+const first = await openEngine(browser, srv.base, { ep: a.ep, w, h, s: a.s, theme: a.theme, js: a.js, clean: a.clean, only: a.only });
 const F0 = a.t0 ? Math.round(+a.t0 * fps) : 0, F1 = a.t1 ? Math.round(+a.t1 * fps) : Math.ceil(first.info.dur * fps);
 const total = F1 - F0;
 console.log(`${name}: ${total} kare, ${first.info.dur.toFixed(2)} sn, ${N} worker`);
@@ -37,7 +37,7 @@ async function worker(k, eng) {
   return part;
 }
 const engines = [first];
-for (let k = 1; k < N; k++) engines.push(await openEngine(browser, srv.base, { ep: a.ep, w, h, s: a.s, theme: a.theme, js: a.js, clean: a.clean }));
+for (let k = 1; k < N; k++) engines.push(await openEngine(browser, srv.base, { ep: a.ep, w, h, s: a.s, theme: a.theme, js: a.js, clean: a.clean, only: a.only }));
 const parts = await Promise.all(engines.map((e, k) => worker(k, e)));
 await browser.close(); srv.close();
 const list = path.join(outDir, `${name}.txt`);

@@ -6,7 +6,8 @@
 const Q = new URLSearchParams(location.search);
 const W = +Q.get('w') || 1920, H = +Q.get('h') || 1080, S = +(Q.get('s') || 1);
 const V = H > W;                          // dikey mi
-const CLEAN = Q.get('clean') === '1';     // küçük resim için: altyazı, marka ve başlık yok
+const CLEAN = Q.get('clean') === '1';
+const ONLY = Q.get('only') ? Q.get('only').split(',') : null;   // klip render: yalnızca bu sahne türleri çizilir (önceki sahnenin geçişi sızmaz)     // küçük resim için: altyazı, marka ve başlık yok
 const U = Math.min(W, H) / 1080;          // ölçek birimi
 const EP = window.EP;
 
@@ -1385,6 +1386,7 @@ function render(T) {
   beams(T, 1 - .35 * inTac);
   bokeh(T, false, 1 - .4 * inTac);
   for (const sc of EP.scenes) {
+    if (ONLY && !ONLY.includes(sc.type)) continue;
     const fo = .55; if (T < sc.t0 || T > sc.t1 + fo) continue;
     const a = (sc.t0 === 0 ? 1 : eOut(win(T, sc.t0, sc.t0 + .5))) * (1 - eIO(win(T, sc.t1, sc.t1 + fo)));
     if (a <= 0) continue;
