@@ -27,6 +27,8 @@ HEYECAN = ('Heyecanlı bir Türk maç spikeri gibi oku: maç gecesi stüdyodan c
            'Vurgulu kelimeleri patlat, kısa cümleleri tempolu ve kararlı söyle, ünlem cümlelerinde coşkuyu yükselt; ama bağırma, doğal kal. '
            'Genç izleyiciyle konuşur gibi, samimi. İstanbul Türkçesi.')   # KIRK SEKİZ v2 (kullanıcı seçimi 08.12: Charon + heyecan)
 STYLES = {'dogal': NATURAL, 'heyecan': HEYECAN}
+# kısa İngilizce talimat: uzun Türkçe talimatı sesli okuyan kısa paragraflarda yedek (talimatsız üretimden önce denenir)
+STYLES_EN = {'dogal': 'Say this in Turkish like a calm, natural, experienced football commentator:', 'heyecan': 'Say this in Turkish like an excited, energetic football commentator, smiling and punchy:'}
 PERSONA = {
     'A': ('Charon', 'Sakin, net ve güven veren deneyimli bir futbol analisti gibi oku. Doğal tonlama, orta tempo, '
                     'isimlerde ve sayılarda hafif vurgu. İstanbul Türkçesi.'),
@@ -217,10 +219,10 @@ def main():
         for ch in chunks:
             if len(ch) == 1 or all((cache / f'seg{i:02d}_{segs[i][0]}.npy').exists() for i in ch): continue
             texts = [say(segs[i][1], lex_) for i in ch]; para = ' '.join(texts); ts = time.time(); ok = False
-            plan = [True, True, False] if not a.no_style else [False, False]
+            plan = [True, 'en', 'en', False] if not a.no_style else [False, False]
             for k, sty in enumerate(plan):
-                old = NATURAL; NATURAL = old + PARA
-                try: y = trim(to48(synth(para, segs[ch[0]][0], a.model, sty, a.voice or None), SR_IN, CHAIN))
+                old = NATURAL; NATURAL = STYLES_EN[a.style] if sty == 'en' else old + PARA
+                try: y = trim(to48(synth(para, segs[ch[0]][0], a.model, bool(sty), a.voice or None), SR_IN, CHAIN))
                 finally: NATURAL = old
                 if not a.no_qa:
                     heard = asr(y) or ''; sim, lr = score(para, heard)
