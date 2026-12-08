@@ -1,0 +1,85 @@
+{
+ "mac": "Trabzonspor – Jablonec · UEFA Konferans Ligi 5. hafta · 10.12.2026 · Papara Park, Trabzon",
+ "simulasyon": 100000,
+ "lambda": {
+  "ev_ort": 1.73,
+  "dep_ort": 0.74,
+  "ev_aralik80": [
+   1.54,
+   1.91
+  ],
+  "dep_aralik80": [
+   0.56,
+   0.93
+  ]
+ },
+ "sonuc": {
+  "ev_galibiyet": 60.9,
+  "beraberlik": 24.3,
+  "dep_galibiyet": 14.8
+ },
+ "en_olasi_skorlar": [
+  {
+   "skor": "1-0",
+   "p": 13.3
+  },
+  {
+   "skor": "2-0",
+   "p": 12.0
+  },
+  {
+   "skor": "1-1",
+   "p": 11.2
+  },
+  {
+   "skor": "2-1",
+   "p": 9.5
+  },
+  {
+   "skor": "0-0",
+   "p": 8.2
+  },
+  {
+   "skor": "3-0",
+   "p": 7.2
+  }
+ ],
+ "ilk_yari_0_0": 32.5,
+ "ev_ilk_gol_30dk_once": 37.1,
+ "dep_bir_an_onde": 30.4,
+ "karsilikli_gol": 46.2,
+ "ust_2_5": 47.9,
+ "senaryolar": {
+  "ev_ilk": {
+   "p": 47.5,
+   "kosullu": {
+    "ev_galibiyet": 83.1,
+    "beraberlik": 12.9,
+    "dep_galibiyet": 4.0
+   }
+  },
+  "golsuz": {
+   "p": 32.7,
+   "kosullu": {
+    "ev_galibiyet": 48.0,
+    "beraberlik": 37.3,
+    "dep_galibiyet": 14.6
+   }
+  },
+  "dep_ilk": {
+   "p": 19.8,
+   "kosullu": {
+    "ev_galibiyet": 28.9,
+    "beraberlik": 30.0,
+    "dep_galibiyet": 41.1
+   }
+  }
+ },
+ "varsayimlar": [
+  "VARSAYIM: Çek ligi üst-orta sıra",
+  "Papara Park Avrupa gecelerinde güçlü",
+  "kadro haberleri: önemli eksik bildirilmedi",
+  "Trabzon Aralık akşamı serin, yağış olasılığı: nötr",
+  "Form ağırlığı %25 (4 maç küçük örnek)"
+ ]
+}

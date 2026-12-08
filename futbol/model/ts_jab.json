@@ -1,0 +1,17 @@
+{
+  "mac": "Trabzonspor – Jablonec · UEFA Konferans Ligi 5. hafta · 10.12.2026 · Papara Park, Trabzon",
+  "ev": "Trabzonspor", "dep": "Jablonec",
+  "elo_ev": {"ort": 1650, "ss": 45, "kaynak": "VARSAYIM: doğrulanmış ClubElo değeri yok; Süper Lig üst-orta sıra"},
+  "elo_dep": {"ort": 1520, "ss": 50, "kaynak": "VARSAYIM: Çek ligi üst-orta sıra"},
+  "ev_avantaji_elo": {"min": 60, "max": 90, "not": "Papara Park Avrupa gecelerinde güçlü"},
+  "lig_ort_gol_takim": 1.4, "toplam_gol_onsel": 2.7,
+  "form": {
+    "ev":  {"mac": 4, "atilan": 8, "yenilen": 4, "kaynak": "4-2 KuPS (d), 2-0 Hearts, 0-1 Freiburg, 2-1 CSKA Sofya (d)"},
+    "dep": {"mac": 4, "atilan": 4, "yenilen": 3, "kaynak": "1G 2B 1M; 2-0 Lugano (son maç); diğer skorlar teyitsiz (varsayım)"}
+  },
+  "form_agirligi": 0.25,
+  "eksik_etkisi": {"dep_gol_carpani": 1.0, "not": "kadro haberleri: önemli eksik bildirilmedi"},
+  "hava": {"not": "Trabzon Aralık akşamı serin, yağış olasılığı: nötr"},
+  "oyun_durumu": {"geride_atak": 1.15, "onde_atak": 1.05, "ikinci_yari_payi": 0.55},
+  "sim": 100000, "tohum": 48
+}
