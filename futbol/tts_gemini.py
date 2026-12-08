@@ -23,6 +23,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SR_IN, SR = 24000, 48000
 NATURAL = ('Doğal ve gerçekçi bir tonla oku: deneyimli bir Türk spor yorumcusu, izleyiciyle sohbet eder gibi. Abartma, rol yapma; '
            'cümlenin anlamına göre kendiliğinden vurgu yap, heyecanlı cümlelerde enerjiyi hafifçe yükselt. İstanbul Türkçesi.')
+HEYECAN = ('Heyecanlı bir Türk maç spikeri gibi oku: maç gecesi stüdyodan canlı yayındasın, enerjin yüksek, sesinde gülümseme var. '
+           'Vurgulu kelimeleri patlat, kısa cümleleri tempolu ve kararlı söyle, ünlem cümlelerinde coşkuyu yükselt; ama bağırma, doğal kal. '
+           'Genç izleyiciyle konuşur gibi, samimi. İstanbul Türkçesi.')   # KIRK SEKİZ v2 (kullanıcı seçimi 08.12: Charon + heyecan)
+STYLES = {'dogal': NATURAL, 'heyecan': HEYECAN}
 PERSONA = {
     'A': ('Charon', 'Sakin, net ve güven veren deneyimli bir futbol analisti gibi oku. Doğal tonlama, orta tempo, '
                     'isimlerde ve sayılarda hafif vurgu. İstanbul Türkçesi.'),
@@ -183,12 +187,14 @@ def main():
     ap.add_argument('--no-style', action='store_true'); ap.add_argument('--only', default='')
     ap.add_argument('--voice', default='', help='tek anlatıcı sesi (ör. Charon); boşsa ANALİST/TRİBÜN iki ses')
     ap.add_argument('--no-qa', action='store_true', help='Whisper kontrolünü kapat'); ap.add_argument('--qa-only', action='store_true', help='yalnızca önbelleği dinle')
+    ap.add_argument('--style', default='dogal', choices=list(STYLES), help='tek anlatıcı üslubu: dogal (v1) | heyecan (v2)')
     ap.add_argument('--para', default='scene', choices=['scene', 'all', 'off'], help='paragraf halinde okut (doğal tonlama): sahne sahne, 6\'şar ya da kapalı')
     ap.add_argument('--tempo', type=float, default=1.0); ap.add_argument('--out-dir', default='')
     ap.add_argument('--lead', type=float, default=.6); ap.add_argument('--gap', type=float, default=.28); ap.add_argument('--tail', type=float, default=2.0)
     a = ap.parse_args()
     out = Path(a.out_dir) if a.out_dir else ROOT / 'out' / a.ep
-    cache = out / ('gemini_cache_' + (a.voice or 'ikili') + ('' if a.para == 'off' else '_p')); cache.mkdir(parents=True, exist_ok=True)
+    global NATURAL; NATURAL = STYLES[a.style]
+    cache = out / ('gemini_cache_' + (a.voice or 'ikili') + ('' if a.para == 'off' else '_p') + ('' if a.style == 'dogal' else '_' + a.style)); cache.mkdir(parents=True, exist_ok=True)
     segs = load_segs(a.ep); only = {int(i) for i in a.only.split(',')} if a.only else None
     chunks = load_chunks(a.ep, len(segs), a.para) if a.para != 'off' else [[i] for i in range(len(segs))]
     gf = cache / 'gaps.json'; gaps = {int(k): v for k, v in json.loads(gf.read_text()).items()} if gf.exists() else {}
@@ -213,7 +219,6 @@ def main():
             texts = [say(segs[i][1], lex_) for i in ch]; para = ' '.join(texts); ts = time.time(); ok = False
             plan = [True, True, False] if not a.no_style else [False, False]
             for k, sty in enumerate(plan):
-                global NATURAL
                 old = NATURAL; NATURAL = old + PARA
                 try: y = trim(to48(synth(para, segs[ch[0]][0], a.model, sty, a.voice or None), SR_IN, CHAIN))
                 finally: NATURAL = old

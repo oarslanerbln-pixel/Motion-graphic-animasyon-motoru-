@@ -120,6 +120,12 @@ Klipler `futbol/assets/flow/<bölüm>/` altına konur.
 
 ---
 
+## 6b. Ses ve müzik seçimi (08.12.2026, pilot geri bildirimi)
+- Kullanıcı: "Fena değil, güzel. Anlatım biraz daha heyecanlı olabilir. Müzik çocuk müziği gibi."
+- **Ses:** Charon, `--style heyecan` (maç gecesi canlı yayın spikeri; vurgular patlar, ünlemlerde coşku, bağırma yok). Fenrir ve Puck da denendi; Charon seçildi.
+- **Müzik:** `v2_b_hiphop.mp3` (808 bas, half-time trap hi-hat, karanlık piyano, 85 BPM). Pizzicato/staccato yaylı, zil, oyuncak sesleri "çocuk müziği" hissi verir: **kullanılmaz**.
+- Fenrir/Puck uzun Türkçe talimatı sesli okur; onlar için kısa İngilizce talimat ("Say this in Turkish like an excited…") gerekir.
+
 ## 7. Kurgu kontrol listesi (her bölüm)
 
 - [ ] İlk 3 sn'de soru ya da şaşırtıcı bilgi var.
