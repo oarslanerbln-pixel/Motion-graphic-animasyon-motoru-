@@ -35,6 +35,7 @@ Dosya adı: `<kanal>_<bölüm>_<stil>_<format>.mp4` — müzikli ve müziksiz ik
 Kesinleşen eşleşmeleri bu tabloya işle.
 
 ## Futbol maç önü kanalı: KIRK SEKİZ (48)
+- **v2 YÖN (kullanıcı kararı 08.12.2026): `docs/KIRKSEKIZ_V2.md` önce okunur.** v1 akademik ve dar kitleliydi; v2: samimi ve vurucu anlatı (6–12 kelimelik cümle, "neden önemli", tek "vay be" bilgisi, TRİBÜN 3 kez), hızlı kurgu (≤5 sn görüntü, vuruşta kesme), maç gecesi editoryal görsel dil, Remotion + mevcut taktik motoru + Flow/Veo klipleri (kullanıcı üretir) + Gemini görsel + Lyria.
 - **YouTube:** https://youtube.com/@kirksekiz48 (açıldı 29.11.2026). Kurulum rehberi: `docs/youtube/KANAL_KURULUM.md`.
 - **Logo (onaylandı 26.11.2026): "İ Noktası"** — Playfair Display 900 serif "48" + altın top; yazı logosu Manrope 800 "KIRK SEKİZ", SEKİZ'deki İ'nin noktası altın top. Palet: fildişi `#F4EFE6`, lacivert `#14213D`, altın `#B08A3E` (videoda koyu zeminde `#D4AF5A`). Üretici: `futbol/brand/brand.html` (`brand.mjs`).
 - **Tarafsız:** hiçbir takımın tarafı tutulmaz; "…'a başarılar" yok. Kapanış: "Skor tahminini yorumlara yaz; maçtan sonra birlikte bakalım."
