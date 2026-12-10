@@ -31,6 +31,6 @@ const data = { ep, dur, segs, v2, clips, home: EP.home, away: EP.away, kicker: E
 fs.writeFileSync(path.join(out, 'ep.json'), JSON.stringify(data));
 // fontlar
 const fd = path.join(ROOT, 'futbol', 'remotion', 'public', 'fonts'); fs.mkdirSync(fd, { recursive: true });
-for (const [dir, w] of [['playfair-display', 900], ['manrope', 700], ['manrope', 800], ['jetbrains-mono', 700]])
+for (const [dir, w] of [['playfair-display', 900], ['manrope', 700], ['manrope', 800], ['jetbrains-mono', 700], ['unbounded', 700], ['unbounded', 800]])
   for (const sub of ['latin', 'latin-ext']) { const f = `${dir}-${sub}-${w}-normal.woff2`; const p = path.join(ROOT, 'fonts', `fontsource-${dir}`, 'files', f); if (fs.existsSync(p)) fs.copyFileSync(p, path.join(fd, f)); }
 console.log(`hazır: ${out} · ${dur.toFixed(1)} sn · ${v2.length} bölüm · klipler: ${Object.keys(clips).join(', ') || 'yok'}`);

@@ -24,7 +24,7 @@ const Kesit: React.FC<any> = ({ ep, data, from, to }) => {
 };
 export const Root: React.FC = () => (<>
   <Composition id="Bolum" component={Bolum} width={1920} height={1080} fps={30} durationInFrames={300}
-    defaultProps={{ ep: 'ts_jab', data: null, vertical: false }} calculateMetadata={meta} />
+    defaultProps={{ ep: 'ts_jab', data: null, vertical: false, look: 'gece' }} calculateMetadata={meta} />
   <Composition id="Dikey" component={Bolum} width={1080} height={1920} fps={30} durationInFrames={300}
     defaultProps={{ ep: 'ts_jab', data: null, vertical: true }} calculateMetadata={meta} />
   <Composition id="Kesit" component={Kesit} width={1080} height={1920} fps={30} durationInFrames={300}
