@@ -124,11 +124,15 @@ const Bg: React.FC<{ T: number; c1?: string; c2?: string }> = ({ T, c1, c2 }) =>
     <div style={{ position: 'absolute', left: '-6%', top: '58%', width: '46%', height: '60%', background: C1, opacity: .9, transform: 'rotate(-6deg)',
       clipPath: 'polygon(0 6%, 12% 0, 40% 5%, 70% 0, 100% 7%, 96% 100%, 0 100%)' }} />
     <AbsoluteFill style={{ backgroundImage: 'linear-gradient(rgba(23,21,15,.05) 1px, transparent 1px)', backgroundSize: '100% 46px' }} /></AbsoluteFill>);
-  if (isY()) { const sh = (T * 40) % 400, vv = useVideoConfig().height > useVideoConfig().width, dx = vv ? -560 : 0, hh = vv ? 2200 : 1400;
+  if (isY()) { const sh = (T * 40) % 400, vv = useVideoConfig().height > useVideoConfig().width, dx = vv ? -560 : 0, hh = vv ? 1480 : 1400; // dikeyde şeritler altyazı bandından önce biter
+    // parlak kulüp rengi (ör. FB sarısı) altyazıyı boğmasın: geniş blok koyu renge, ince şerit parlak renge geçer
+    const lum = (c?: string) => { const m = (c || '').match(/^#([0-9a-f]{6})$/i); if (!m) return 0; const n = parseInt(m[1], 16); return (.299 * (n >> 16) + .587 * ((n >> 8) & 255) + .114 * (n & 255)) / 255; };
+    if (lum(c1) > .6 && c2 && lum(c2) < .5) [c1, c2] = [c2, c1];
+    const fade = vv ? { WebkitMaskImage: 'linear-gradient(180deg, #000 72%, transparent)', maskImage: 'linear-gradient(180deg, #000 72%, transparent)' } : {};
     return (<AbsoluteFill style={{ background: '#070B14', overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', right: -200 + dx, top: -100, width: 900, height: hh, background: c1 || C1, transform: 'skewX(-18deg)', opacity: .85 }} />
-      <div style={{ position: 'absolute', right: 520 + dx, top: -100, width: 90, height: hh, background: c2 || C2, transform: 'skewX(-18deg)', opacity: .9 }} />
-      <div style={{ position: 'absolute', right: 640 + dx, top: -100, width: 26, height: hh, background: GOLD, transform: 'skewX(-18deg)' }} />
+      <div style={{ ...fade, position: 'absolute', right: -200 + dx, top: -100, width: 900, height: hh, background: c1 || C1, transform: 'skewX(-18deg)', opacity: .85 }} />
+      <div style={{ ...fade, position: 'absolute', right: 520 + dx, top: -100, width: 90, height: hh, background: c2 || C2, transform: 'skewX(-18deg)', opacity: .9 }} />
+      <div style={{ ...fade, position: 'absolute', right: 640 + dx, top: -100, width: 26, height: hh, background: GOLD, transform: 'skewX(-18deg)' }} />
       <AbsoluteFill style={{ backgroundImage: 'repeating-linear-gradient(115deg, rgba(255,255,255,.04) 0 2px, transparent 2px 16px)', backgroundPosition: `${sh}px 0` }} /></AbsoluteFill>); }
   return (<AbsoluteFill style={{ background: `radial-gradient(circle at ${70 + 6 * Math.sin(T * .4)}% 30%, ${c1 || C1}66 0%, transparent 45%), radial-gradient(circle at 15% 85%, ${(c2 || c1 || C1)}44 0%, transparent 40%), ${NAVY}` }} />);
 };

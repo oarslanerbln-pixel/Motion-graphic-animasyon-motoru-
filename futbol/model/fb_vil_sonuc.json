@@ -1,0 +1,85 @@
+{
+ "mac": "Fenerbahçe – Villarreal · UEFA Şampiyonlar Ligi 7. hafta · 20.01.2027 · Şükrü Saracoğlu, İstanbul",
+ "simulasyon": 100000,
+ "lambda": {
+  "ev_ort": 1.87,
+  "dep_ort": 1.8,
+  "ev_aralik80": [
+   1.68,
+   2.05
+  ],
+  "dep_aralik80": [
+   1.62,
+   1.99
+  ]
+ },
+ "sonuc": {
+  "ev_galibiyet": 39.7,
+  "beraberlik": 23.8,
+  "dep_galibiyet": 36.5
+ },
+ "en_olasi_skorlar": [
+  {
+   "skor": "1-1",
+   "p": 8.7
+  },
+  {
+   "skor": "2-2",
+   "p": 8.2
+  },
+  {
+   "skor": "2-1",
+   "p": 7.7
+  },
+  {
+   "skor": "1-2",
+   "p": 7.3
+  },
+  {
+   "skor": "3-2",
+   "p": 4.9
+  },
+  {
+   "skor": "3-1",
+   "p": 4.9
+  }
+ ],
+ "ilk_yari_0_0": 18.7,
+ "ev_ilk_gol_30dk_once": 34.3,
+ "dep_bir_an_onde": 59.5,
+ "karsilikli_gol": 75.2,
+ "ust_2_5": 74.3,
+ "senaryolar": {
+  "ev_ilk": {
+   "p": 41.4,
+   "kosullu": {
+    "ev_galibiyet": 60.7,
+    "beraberlik": 21.3,
+    "dep_galibiyet": 18.0
+   }
+  },
+  "golsuz": {
+   "p": 18.9,
+   "kosullu": {
+    "ev_galibiyet": 35.0,
+    "beraberlik": 32.8,
+    "dep_galibiyet": 32.1
+   }
+  },
+  "dep_ilk": {
+   "p": 39.6,
+   "kosullu": {
+    "ev_galibiyet": 20.0,
+    "beraberlik": 22.1,
+    "dep_galibiyet": 57.9
+   }
+  }
+ },
+ "varsayimlar": [
+  "VARSAYIM: LaLiga üst-orta sıra, Aralık'ta üst üste 6 galibiyet (Cumhuriyet)",
+  "Kadıköy: evinde bu sezon UCL'de yenilgisiz (Roma 1-1, Slavia 2-2, Liverpool 3-2)",
+  "Villarreal'de Carlos Romero (sol bek) kırmızı kart cezalı: savunmaya küçük etki, nötr tutuldu",
+  "Ocak ortası İstanbul, ≈6–8°C (mevsim tahmini): nötr",
+  "Form ağırlığı %25 (4 maç küçük örnek)"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "mac": "Fenerbahçe – Villarreal · UEFA Şampiyonlar Ligi 7. hafta · 20.01.2027 · Şükrü Saracoğlu, İstanbul",
+  "ev": "Fenerbahçe", "dep": "Villarreal",
+  "elo_ev": {"ort": 1740, "ss": 40, "kaynak": "VARSAYIM: doğrulanmış ClubElo değeri yok; Türk şampiyon adayı aralığı"},
+  "elo_dep": {"ort": 1780, "ss": 40, "kaynak": "VARSAYIM: LaLiga üst-orta sıra, Aralık'ta üst üste 6 galibiyet (Cumhuriyet)"},
+  "ev_avantaji_elo": {"min": 65, "max": 95, "not": "Kadıköy: evinde bu sezon UCL'de yenilgisiz (Roma 1-1, Slavia 2-2, Liverpool 3-2)"},
+  "lig_ort_gol_takim": 1.45, "toplam_gol_onsel": 2.9,
+  "form": {
+    "ev":  {"mac": 6, "atilan": 9, "yenilen": 13, "kaynak": "1-1 Roma, 0-6 Aston Villa (d), 2-2 Slavia, 3-2 Liverpool, 1-0 Shakhtar (d), 2-2 LASK (d)"},
+    "dep": {"mac": 6, "atilan": 13, "yenilen": 16, "kaynak": "3G 0B 3M, 13-16; 6. hafta 4-2 Sabah"}
+  },
+  "form_agirligi": 0.25,
+  "eksik_etkisi": {"dep_gol_carpani": 1.0, "not": "Villarreal'de Carlos Romero (sol bek) kırmızı kart cezalı: savunmaya küçük etki, nötr tutuldu"},
+  "hava": {"not": "Ocak ortası İstanbul, ≈6–8°C (mevsim tahmini): nötr"},
+  "oyun_durumu": {"geride_atak": 1.15, "onde_atak": 1.05, "ikinci_yari_payi": 0.55},
+  "sim": 100000, "tohum": 48
+}

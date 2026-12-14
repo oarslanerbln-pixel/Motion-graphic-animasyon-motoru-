@@ -49,6 +49,8 @@ THEMES.tebesir = { name: 'Tebeşir Tahtası', min: true, chalk: true, bg: ['#2C3
 for (const t of Object.values(THEMES)) { t.pa = t.pa || t.acc; t.pa2 = t.pa2 || t.acc2; t.paHi = t.paHi || '#FFFFFF'; t.hi = t.hi || '#FFFFFF'; t.glassRGB = t.glassRGB || '255,255,255'; t.subRGB = t.subRGB || '242,244,247'; t.shadeRGB = t.shadeRGB || '2,4,8'; }
 const TH = THEMES[Q.get('theme')] || THEMES.gece;
 EP.spk.A.col = TH.acc2; EP.spk.T.col = TH.acc;
+// isteğe bağlı forma rengi: kulüp renkleri birbirine benzediğinde (FB lacivert-sarı × Villarreal sarı) figürler ayrışsın
+for (const t of [EP.home, EP.away]) if (t && t.kit) Object.assign(t, t.kit);
 let NOW = 0;
 const cv = document.getElementById('c');
 cv.width = Math.round(W * S); cv.height = Math.round(H * S);

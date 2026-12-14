@@ -151,3 +151,7 @@ Tarih tek kaynakta: önce teyit. Yayın: 15 Aralık akşamı.
 4. **13 Ara:** TTS (paragraf kipi) → Remotion kurgu → önizleme → kullanıcı geri bildirimi.
 5. **14 Ara:** Son render (yatay + 3 dikey kesit), küçük resim (foto şablonu), YouTube paketi.
 6. **15 Ara:** Yayın.
+
+## 6c. Renk çakışması (14.12, FB–Villarreal)
+- Taktik motoru: veri dosyasında `home.kit` / `away.kit` ({c1,c2}) verilirse figürler bu forma renkleriyle çizilir (kulüp renkleri benzerse: FB tamamen lacivert × Villarreal tamamen sarı).
+- Yayın grafiği zemini: kulüp rengi çok parlaksa (ör. FB sarısı) geniş blok koyu renge, ince şerit parlak renge geçer; dikeyde şeritler altyazı bandından önce yumuşakça biter.
