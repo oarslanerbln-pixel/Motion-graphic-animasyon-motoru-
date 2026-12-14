@@ -240,7 +240,7 @@ const Rival = ({ D, S, ep, V }) => {
 };
 
 const Wow = ({ D, S, V }) => {
-  const T = useT(S.t0), s = S.seg[0], tn = wT(D, s, 'sekiz'), t2 = D.segs[s + 1].t0;
+  const T = useT(S.t0), s = S.seg[0], tn = wT(D, s, S.nums[0].key || 'sekiz'), t2 = D.segs[s + 1].t0;
   const n = Math.round(interpolate(T, [tn - .2, tn + .8], [0, S.nums[0].v], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
   const flash = 1 - win(T, t2, t2 + .5);
   return (<AbsoluteFill><Glow c1={D.home.c2} c2={D.home.c1} T={T} />

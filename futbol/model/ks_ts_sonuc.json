@@ -1,0 +1,85 @@
+{
+ "mac": "Kızılyıldız – Trabzonspor · UEFA Konferans Ligi 6. hafta · 17.12.2026 · Rajko Mitić, Belgrad",
+ "simulasyon": 100000,
+ "lambda": {
+  "ev_ort": 1.4,
+  "dep_ort": 1.23,
+  "ev_aralik80": [
+   1.19,
+   1.6
+  ],
+  "dep_aralik80": [
+   1.03,
+   1.44
+  ]
+ },
+ "sonuc": {
+  "ev_galibiyet": 40.2,
+  "beraberlik": 27.9,
+  "dep_galibiyet": 31.9
+ },
+ "en_olasi_skorlar": [
+  {
+   "skor": "1-1",
+   "p": 13.0
+  },
+  {
+   "skor": "1-0",
+   "p": 8.9
+  },
+  {
+   "skor": "2-1",
+   "p": 8.7
+  },
+  {
+   "skor": "1-2",
+   "p": 7.7
+  },
+  {
+   "skor": "0-1",
+   "p": 7.6
+  },
+  {
+   "skor": "0-0",
+   "p": 7.1
+  }
+ ],
+ "ilk_yari_0_0": 30.4,
+ "ev_ilk_gol_30dk_once": 29.2,
+ "dep_bir_an_onde": 50.2,
+ "karsilikli_gol": 57.1,
+ "ust_2_5": 52.0,
+ "senaryolar": {
+  "ev_ilk": {
+   "p": 37.1,
+   "kosullu": {
+    "ev_galibiyet": 66.2,
+    "beraberlik": 21.6,
+    "dep_galibiyet": 12.3
+   }
+  },
+  "golsuz": {
+   "p": 30.6,
+   "kosullu": {
+    "ev_galibiyet": 33.7,
+    "beraberlik": 38.8,
+    "dep_galibiyet": 27.4
+   }
+  },
+  "dep_ilk": {
+   "p": 32.3,
+   "kosullu": {
+    "ev_galibiyet": 16.5,
+    "beraberlik": 24.9,
+    "dep_galibiyet": 58.6
+   }
+  }
+ },
+ "varsayimlar": [
+  "VARSAYIM: Süper Lig üst sıra, Konferans Ligi'nde 5 maçta 12 puan",
+  "Marakana: Avrupa'nın en zorlu deplasmanlarından",
+  "kadro haberleri: önemli eksik bildirilmedi",
+  "Trabzon Aralık akşamı serin, yağış olasılığı: nötr",
+  "Form ağırlığı %25 (4 maç küçük örnek)"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "mac": "Kızılyıldız – Trabzonspor · UEFA Konferans Ligi 6. hafta · 17.12.2026 · Rajko Mitić, Belgrad",
+ "ev": "Kızılyıldız",
+ "dep": "Trabzonspor",
+ "elo_ev": {
+  "ort": 1660,
+  "ss": 50,
+  "kaynak": "VARSAYIM: Sırbistan şampiyonu, Avrupa deneyimli"
+ },
+ "elo_dep": {
+  "ort": 1650,
+  "ss": 45,
+  "kaynak": "VARSAYIM: Süper Lig üst sıra, Konferans Ligi'nde 5 maçta 12 puan"
+ },
+ "ev_avantaji_elo": {
+  "min": 70,
+  "max": 100,
+  "not": "Marakana: Avrupa'nın en zorlu deplasmanlarından"
+ },
+ "lig_ort_gol_takim": 1.4,
+ "toplam_gol_onsel": 2.7,
+ "form": {
+  "ev": {
+   "mac": 5,
+   "atilan": 6,
+   "yenilen": 6,
+   "kaynak": "5 maçta 8 puan, son maç 1-0 Iberia (d); skorlar kısmen varsayım"
+  },
+  "dep": {
+   "mac": 5,
+   "atilan": 10,
+   "yenilen": 4,
+   "kaynak": "4-2 KuPS (d), 2-0 Hearts, 0-1 Freiburg, 2-1 CSKA (d), 2-0 Jablonec"
+  }
+ },
+ "form_agirligi": 0.25,
+ "eksik_etkisi": {
+  "dep_gol_carpani": 1.0,
+  "not": "kadro haberleri: önemli eksik bildirilmedi"
+ },
+ "hava": {
+  "not": "Trabzon Aralık akşamı serin, yağış olasılığı: nötr"
+ },
+ "oyun_durumu": {
+  "geride_atak": 1.15,
+  "onde_atak": 1.05,
+  "ikinci_yari_payi": 0.55
+ },
+ "sim": 100000,
+ "tohum": 48
+}

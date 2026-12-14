@@ -196,7 +196,8 @@ def main():
     a = ap.parse_args()
     out = Path(a.out_dir) if a.out_dir else ROOT / 'out' / a.ep
     global NATURAL; NATURAL = STYLES[a.style]
-    cache = out / ('gemini_cache_' + (a.voice or 'ikili') + ('' if a.para == 'off' else '_p') + ('' if a.style == 'dogal' else '_' + a.style)); cache.mkdir(parents=True, exist_ok=True)
+    mtag = '' if a.model == 'gemini-2.5-pro-preview-tts' else '_' + a.model.replace('gemini-', '').replace('-preview', '').replace('-tts', '').replace('.', '')
+    cache = out / ('gemini_cache_' + (a.voice or 'ikili') + ('' if a.para == 'off' else '_p') + ('' if a.style == 'dogal' else '_' + a.style) + mtag); cache.mkdir(parents=True, exist_ok=True)
     segs = load_segs(a.ep); only = {int(i) for i in a.only.split(',')} if a.only else None
     chunks = load_chunks(a.ep, len(segs), a.para) if a.para != 'off' else [[i] for i in range(len(segs))]
     gf = cache / 'gaps.json'; gaps = {int(k): v for k, v in json.loads(gf.read_text()).items()} if gf.exists() else {}
