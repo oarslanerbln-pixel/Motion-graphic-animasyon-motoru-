@@ -122,7 +122,7 @@ window.EP = {
       { s: 16, nm: 'SALAH', img: 'oyuncu1.jpg', stat: '4 MAÇ · 3 GOL', line: 'Bir gol daha = rahat gece' },
       { s: 17, nm: 'ONUACHU', img: 'oyuncu2.jpg', stat: 'HAVADA RAKİPSİZ', line: 'Bir orta, bir kafa, bir gol' },
       { s: 18, nm: 'SAVIOLO', img: 'oyuncu3.jpg', stat: "SOFYA'DA 90+3", line: 'Büyük anların adamı' } ] },
-    { k: 'crowd',   seg: [19, 21], img: 'tribun.jpg', chant: ['KARADENİZ', 'FIRTINASI'], wx: '≈7°C · KAPALI · KURU' },
+    { k: 'crowd',   seg: [19, 21], img: 'tribun.jpg', kick: 'PAPARA PARK · TRİBÜN', chant: ['KARADENİZ', 'FIRTINASI'], wx: '≈7°C · KAPALI · KURU' },
     { k: 'fav',     seg: [22, 22], fav: 'TRABZONSPOR', but: 'AMA JABLONEC SABIRLI' },
     { k: 'clip',    seg: [23, 26], title: 'KİM NASIL OYNARSA', steps: [[24, 'ERKEN GOL'], [25, 'JABLONEC SABRI'], [26, 'UZUN EŞİTLİK']] },
     { k: 'outro',   seg: [27, 29], next: 'SONRAKİ DURAK · BELGRAD', chant: 'HAYDİ BORDO MAVİ' },

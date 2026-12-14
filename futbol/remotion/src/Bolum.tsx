@@ -190,7 +190,7 @@ const Hook = ({ D, S, ep, V }) => {
         {!isK() && <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(11,19,36,.85), rgba(11,19,36,.25))' }} />}</AbsoluteFill></Sequence>
       : <Photo V={V} src={staticFile(`${ep}/${S.img}`)} T={T} t0={S.t0} t1={s1} />)}
     {T < s1 + .4 && <div style={{ opacity: 1 - win(T, s1, s1 + .3) }}>
-      <Big T={T} items={[{ t: S.big[0], at: wT(D, S.seg[0], 'bir') }, { t: S.big[1], at: wT(D, S.seg[0], 'galibiyet'), c: GOLD }]} size={V ? 170 : 190} y={V ? 520 : 250} /></div>}
+      <Big T={T} items={[{ t: S.big[0], at: wT(D, S.seg[0], (S.bigKeys || ['bir'])[0]) }, { t: S.big[1], at: wT(D, S.seg[0], (S.bigKeys || ['', 'galibiyet'])[1]), c: GOLD }]} size={V ? 170 : 190} y={V ? 520 : 250} /></div>}
     {T >= s1 && <AbsoluteFill style={{ opacity: win(T, s1, s1 + .4) }}>
       <Photo V={V} src={staticFile(`${ep}/${S.img}`)} T={T} t0={s1} t1={S.t1} move="in" dim={.35} />
       <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 380 : 210 }}><Chip T={T} at={s1 + .1} text={D.kicker} /></div>
@@ -202,14 +202,17 @@ const Hook = ({ D, S, ep, V }) => {
 
 const Stakes = ({ D, S, V }) => {
   const T = useT(S.t0), [a, b, c] = [S.seg[0], S.seg[0] + 1, S.seg[0] + 2];
-  const win12 = wT(D, c, 'kazanırsa'), cnt = Math.round(interpolate(T, [win12, win12 + 1], [S.pts, S.win], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
+  const tdr = S.draw != null ? [a, b, c].map(i => wT(D, i, 'berabere')).find(t => t > D.segs[a].t0) : null;
+  const kz = [a, b, c].find(i => D.segs[i].words.some(w => lowTR(w.w).startsWith('kazanırsa'))) ?? c, win12 = wT(D, kz, 'kazanırsa'), cnt = Math.round(interpolate(T, [win12, win12 + 1], [S.pts, S.win], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
   const W = V ? 960 : 1500, x0 = V ? 60 : 210, slot = W / 24, ty = V ? 1050 : 640, tp = eOut(win(T, D.segs[b].t0, D.segs[b].t0 + .8));
   return (<AbsoluteFill><Glow c1={D.home.c1} c2={D.home.c2} T={T} />
     <Big T={T} items={[{ t: 'NEDEN', at: S.t0 + .15 }, { t: 'ÖNEMLİ?', at: S.t0 + .35, c: GOLD }]} size={V ? 120 : 110} y={V ? 260 : 140} />
     <div style={{ position: 'absolute', right: V ? 60 : 150, top: V ? 560 : 170, textAlign: 'right', opacity: eOut(win(T, D.segs[a].t0, D.segs[a].t0 + .4)) }}>
-      <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 5, color: T >= win12 ? GOLD : MUTE }}>{T >= win12 ? 'KAZANIRSA' : 'ŞU AN'}</div>
-      <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 210, lineHeight: 1, color: T >= win12 ? GOLD : IVORY }}>{cnt}<span style={{ fontSize: 60, marginLeft: 16 }}>PUAN</span></div>
-      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 34, color: IVORY }}>{S.rank}. SIRA · 4 MAÇ</div>
+      {(() => { const dr = tdr != null && T >= tdr, lab = dr ? 'BERABERLİKTE' : T >= win12 ? 'KAZANIRSA' : 'ŞU AN', val = dr ? S.draw : cnt, col = dr ? IVORY : T >= win12 ? GOLD : IVORY;
+        return (<div style={isY() ? { background: '#070B14', padding: '18px 34px 22px', transform: 'skewX(-9deg)', boxShadow: '0 14px 40px rgba(0,0,0,.5)' } : {}}>
+          <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 5, color: dr ? MUTE : T >= win12 ? GOLD : MUTE }}>{lab}</div>
+          <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: isY() ? 170 : 210, lineHeight: 1, color: col }}>{val}{dr ? <span style={{ fontSize: 60, marginLeft: 12 }}>?</span> : null}<span style={{ fontSize: 60, marginLeft: 16 }}>PUAN</span></div></div>); })()}
+      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 34, color: IVORY }}>{S.rank}. SIRA · {S.games || 4} MAÇ</div>
     </div>
     <div style={{ opacity: tp }}>
       {Array.from({ length: 24 }).map((_, i) => { const top8 = i < 8, me = i === S.rank - 1, d = eOut(win(T, D.segs[b].t0 + i * .02, D.segs[b].t0 + .3 + i * .02));
@@ -225,9 +228,11 @@ const Stakes = ({ D, S, V }) => {
 
 const Rival = ({ D, S, ep, V }) => {
   const T = useT(S.t0), s = S.seg[0], at = [D.segs[s + 1].t0, D.segs[s + 1].t0 + 1.4, D.segs[s + 2].t0, D.segs[s + 3].t0];
-  return (<AbsoluteFill><Photo V={V} src={staticFile(`${ep}/${S.img}`)} T={T} t0={S.t0} t1={S.t1} move="left" dim={.4} tint={D.away.c1} />
+  const seq: [number, string][] = S.imgs ? S.imgs.map(([si, im]) => [si === s ? S.t0 : D.segs[si].t0 - .1, im]) : [[S.t0, S.img]];
+  const ki = seq.filter(([t]) => T >= t).length - 1, [it0, iim] = seq[Math.max(0, ki)], it1 = ki + 1 < seq.length ? seq[ki + 1][0] : S.t1;
+  return (<AbsoluteFill><AbsoluteFill key={ki} style={{ opacity: ki > 0 ? eOut(win(T, it0, it0 + .25)) : 1 }}><Photo V={V} src={staticFile(`${ep}/${iim}`)} T={T} t0={it0} t1={it1} move={ki % 2 ? 'in' : 'left'} dim={.4} tint={D.away.c1} /></AbsoluteFill>
     <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 330 : 170 }}><Chip T={T} at={S.t0 + .1} text="RAKİBİ TANI" c={D.away.ring} /></div>
-    <Big T={T} items={[{ t: S.name, at: wT(D, s, 'jablonec') }]} size={V ? 130 : 170} y={V ? 420 : 250} />
+    <Big T={T} items={[{ t: S.name, at: wT(D, s, S.key || lowTR(S.name)) }]} size={V ? 130 : 170} y={V ? 420 : 250} />
     <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 640 : 470, display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start' }}>
       {S.facts.map((f, i) => <Chip key={i} T={T} at={at[i] ?? at[0]} text={f} c={i === S.facts.length - 1 ? GOLD : IVORY} big />)}
     </div>
@@ -284,7 +289,7 @@ const Players = ({ D, S, ep, V }) => {
 const Crowd = ({ D, S, ep, V }) => {
   const T = useT(S.t0), s = S.seg[0], tc = D.segs[s + 1].t0, shake = T >= tc ? Math.sin(T * 40) * 3 * (1 - win(T, tc, tc + .8)) : 0;
   return (<AbsoluteFill><Photo V={V} src={staticFile(`${ep}/${S.img}`)} T={T} t0={S.t0} t1={S.t1} move="up" dim={.3} />
-    <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 360 : 200 }}><Chip T={T} at={S.t0 + .1} text="PAPARA PARK · TRİBÜN" /></div>
+    <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 360 : 200 }}><Chip T={T} at={S.t0 + .1} text={S.kick || "TRİBÜN"} /></div>
     {T < tc ? <Big T={T} items={[{ t: 'AVRUPA', at: wT(D, s, 'avrupa') }, { t: 'GECESİ', at: wT(D, s, 'avrupa') + .2, c: GOLD }]} size={V ? 150 : 160} y={V ? 450 : 270} />
       : <div style={{ transform: `translate(${shake}px, ${-shake}px)` }}><Big T={T} items={[{ t: S.chant[0], at: wT(D, s + 1, 'karadeniz') }, { t: S.chant[1], at: wT(D, s + 1, 'fırtınası'), c: GOLD }]} size={V ? 130 : 170} y={V ? 450 : 260} /></div>}
     <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 900 : 660 }}><Chip T={T} at={D.segs[s + 2].t0} text={S.wx} c={IVORY} big /></div>
