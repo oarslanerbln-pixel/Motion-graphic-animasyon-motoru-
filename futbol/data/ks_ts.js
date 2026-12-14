@@ -107,7 +107,7 @@ window.EP = {
     { k: 'crowd',  seg: [19, 21], img: 'marakana_genis.jpg', kick: 'MARAKANA · BELGRAD', chant: ['KARADENİZ', 'FIRTINASI'], wx: '≈0–5°C · SOĞUK' },
     { k: 'fav',    seg: [22, 22], fav: 'KIZILYILDIZ', but: 'AMA TRABZONSPOR FORMDA' },
     { k: 'clip',   seg: [23, 26], title: 'KİM NASIL OYNARSA', steps: [[24, 'SAKİN BAŞLANGIÇ'], [25, 'ERKEN KIZILYILDIZ'], [26, 'SON DAKİKALAR']] },
-    { k: 'outro',  seg: [27, 29], next: 'SONRAKİ DURAK · SON 16 / PLAY-OFF', chant: 'HAYDİ BORDO MAVİ' },
+    { k: 'outro',  seg: [27, 29], next: 'SONRAKİ DURAK · SON 16 / PLAY-OFF', chant: ['HAYDİ', 'BORDO MAVİ'] },
   ],
 
   lineupNote: 'MUHTEMEL 11 · basın tahmini',

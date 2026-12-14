@@ -251,7 +251,7 @@ const Wow = ({ D, S, V }) => {
       <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: (V ? 360 : 400) * (isY() ? .75 : 1), lineHeight: .9, color: IVORY }}>{n}<span style={{ fontSize: 120, color: GOLD, marginLeft: 20 }}>{S.nums[0].u}</span></div>
       <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, letterSpacing: 8, color: MUTE }}>{S.nums[0].s}</div></div>
     : <div style={{ position: 'absolute', left: 0, right: 0, top: V ? 560 : 250, textAlign: 'center', transform: `scale(${1 + .25 * flash})` }}>
-      <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: (V ? 300 : 360) * (isY() ? .62 : 1), lineHeight: .9, color: GOLD, textShadow: `0 0 ${60 * flash + 20}px rgba(212,175,90,.6)` }}>{S.nums[1].pre}<span style={{ fontSize: 160 }}>'</span></div>
+      <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: (V ? 300 : 360) * (isY() ? .62 : 1), lineHeight: .9, color: GOLD, textShadow: `0 0 ${60 * flash + 20}px rgba(212,175,90,.6)` }}>{S.nums[1].pre}<span style={{ fontSize: 160 * (isY() ? .55 : 1) }}>{S.nums[1].u ?? "'"}</span></div>
       <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, letterSpacing: 8, color: IVORY, marginTop: 10 }}>{S.nums[1].s}</div></div>}
     <AbsoluteFill style={{ background: '#fff', opacity: .35 * flash * (T >= t2 ? 1 : 0) }} />
   </AbsoluteFill>);
@@ -291,7 +291,7 @@ const Crowd = ({ D, S, ep, V }) => {
   return (<AbsoluteFill><Photo V={V} src={staticFile(`${ep}/${S.img}`)} T={T} t0={S.t0} t1={S.t1} move="up" dim={.3} />
     <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 360 : 200 }}><Chip T={T} at={S.t0 + .1} text={S.kick || "TRİBÜN"} /></div>
     {T < tc ? <Big T={T} items={[{ t: 'AVRUPA', at: wT(D, s, 'avrupa') }, { t: 'GECESİ', at: wT(D, s, 'avrupa') + .2, c: GOLD }]} size={V ? 150 : 160} y={V ? 450 : 270} />
-      : <div style={{ transform: `translate(${shake}px, ${-shake}px)` }}><Big T={T} items={[{ t: S.chant[0], at: wT(D, s + 1, 'karadeniz') }, { t: S.chant[1], at: wT(D, s + 1, 'fırtınası'), c: GOLD }]} size={V ? 130 : 170} y={V ? 450 : 260} /></div>}
+      : <div style={{ transform: `translate(${shake}px, ${-shake}px)` }}><Big T={T} items={[{ t: S.chant[0], at: wT(D, s + 1, (S.chantKeys || ['karadeniz'])[0]) }, { t: S.chant[1], at: wT(D, s + 1, (S.chantKeys || ['', 'fırtınası'])[1]), c: GOLD }]} size={V ? 130 : 170} y={V ? 450 : 260} /></div>}
     <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 900 : 660 }}><Chip T={T} at={D.segs[s + 2].t0} text={S.wx} c={IVORY} big /></div>
   </AbsoluteFill>);
 };
@@ -311,7 +311,7 @@ const Outro = ({ D, S, V }) => {
   return (<AbsoluteFill><Glow c1={D.home.c1} c2={D.home.c2} T={T} />
     {T < te ? <>
       <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 380 : 220 }}><Chip T={T} at={S.t0 + .1} text={S.next} big /></div>
-      {T >= tc && <Big T={T} items={[{ t: 'HAYDİ', at: tc }, { t: 'BORDO MAVİ', at: tc + .3, c: GOLD }]} size={V ? 150 : 180} y={V ? 480 : 300} />}
+      {T >= tc && <Big T={T} items={[{ t: Array.isArray(S.chant) ? S.chant[0] : 'HAYDİ', at: tc }, { t: Array.isArray(S.chant) ? S.chant[1] : 'BORDO MAVİ', at: tc + .3, c: GOLD }]} size={V ? 150 : 180} y={V ? 480 : 300} />}
     </> : <>
       <Big T={T} items={[{ t: 'TAHMİN', at: te }, { t: 'LİGİ', at: te + .15, c: GOLD }]} size={V ? 140 : 130} y={V ? 260 : 110} align="center" />
       <div style={{ position: 'absolute', left: 0, right: 0, top: V ? 700 : 450, display: 'flex', justifyContent: 'center', gap: 40, alignItems: 'center', transform: `scale(${cl(bp, 0, 1.1)})` }}>

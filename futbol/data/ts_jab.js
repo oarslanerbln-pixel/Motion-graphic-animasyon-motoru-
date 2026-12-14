@@ -125,7 +125,7 @@ window.EP = {
     { k: 'crowd',   seg: [19, 21], img: 'tribun.jpg', kick: 'PAPARA PARK · TRİBÜN', chant: ['KARADENİZ', 'FIRTINASI'], wx: '≈7°C · KAPALI · KURU' },
     { k: 'fav',     seg: [22, 22], fav: 'TRABZONSPOR', but: 'AMA JABLONEC SABIRLI' },
     { k: 'clip',    seg: [23, 26], title: 'KİM NASIL OYNARSA', steps: [[24, 'ERKEN GOL'], [25, 'JABLONEC SABRI'], [26, 'UZUN EŞİTLİK']] },
-    { k: 'outro',   seg: [27, 29], next: 'SONRAKİ DURAK · BELGRAD', chant: 'HAYDİ BORDO MAVİ' },
+    { k: 'outro',   seg: [27, 29], next: 'SONRAKİ DURAK · BELGRAD', chant: ['HAYDİ', 'BORDO MAVİ'] },
   ],
 
   lineupNote: 'MUHTEMEL 11 · basın tahmini',
