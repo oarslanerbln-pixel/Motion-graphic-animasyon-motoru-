@@ -248,10 +248,10 @@ const Wow = ({ D, S, V }) => {
     {T < tn - .3 && <div style={{ position: 'absolute', left: 0, right: 0, top: V ? 600 : 250, textAlign: 'center', opacity: eOut(win(T, S.t0 + .4, S.t0 + .9)) * (1 - win(T, tn - .6, tn - .3)),
       transform: `scale(${1 + .05 * Math.sin(T * 5)})`, fontFamily: SERIF, fontWeight: 900, fontSize: V ? 380 : 420, lineHeight: .9, color: GOLD, textShadow: '0 0 50px rgba(212,175,90,.4)' }}>?</div>}
     {T < t2 ? <div style={{ position: 'absolute', left: 0, right: 0, top: V ? 560 : 260, textAlign: 'center', opacity: eOut(win(T, tn - .3, tn)) }}>
-      <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: V ? 360 : 400, lineHeight: .9, color: IVORY }}>{n}<span style={{ fontSize: 120, color: GOLD, marginLeft: 20 }}>{S.nums[0].u}</span></div>
+      <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: (V ? 360 : 400) * (isY() ? .75 : 1), lineHeight: .9, color: IVORY }}>{n}<span style={{ fontSize: 120, color: GOLD, marginLeft: 20 }}>{S.nums[0].u}</span></div>
       <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, letterSpacing: 8, color: MUTE }}>{S.nums[0].s}</div></div>
     : <div style={{ position: 'absolute', left: 0, right: 0, top: V ? 560 : 250, textAlign: 'center', transform: `scale(${1 + .25 * flash})` }}>
-      <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: V ? 300 : 360, lineHeight: .9, color: GOLD, textShadow: `0 0 ${60 * flash + 20}px rgba(212,175,90,.6)` }}>{S.nums[1].pre}<span style={{ fontSize: 160 }}>'</span></div>
+      <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: (V ? 300 : 360) * (isY() ? .62 : 1), lineHeight: .9, color: GOLD, textShadow: `0 0 ${60 * flash + 20}px rgba(212,175,90,.6)` }}>{S.nums[1].pre}<span style={{ fontSize: 160 }}>'</span></div>
       <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, letterSpacing: 8, color: IVORY, marginTop: 10 }}>{S.nums[1].s}</div></div>}
     <AbsoluteFill style={{ background: '#fff', opacity: .35 * flash * (T >= t2 ? 1 : 0) }} />
   </AbsoluteFill>);
