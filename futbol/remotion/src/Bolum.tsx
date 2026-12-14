@@ -202,7 +202,7 @@ const Hook = ({ D, S, ep, V }) => {
 
 const Stakes = ({ D, S, V }) => {
   const T = useT(S.t0), [a, b, c] = [S.seg[0], S.seg[0] + 1, S.seg[0] + 2];
-  const tdr = S.draw != null ? [a, b, c].map(i => wT(D, i, 'berabere')).find(t => t > D.segs[a].t0) : null;
+  const hasW = (i, k) => D.segs[i].words.some(w => lowTR(w.w).startsWith(k)), sdr = [a, b, c].find(i => hasW(i, 'berabere')), tdr = S.draw != null && sdr != null ? wT(D, sdr, 'berabere') : null;
   const kz = [a, b, c].find(i => D.segs[i].words.some(w => lowTR(w.w).startsWith('kazanırsa'))) ?? c, win12 = wT(D, kz, 'kazanırsa'), cnt = Math.round(interpolate(T, [win12, win12 + 1], [S.pts, S.win], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
   const W = V ? 960 : 1500, x0 = V ? 60 : 210, slot = W / 24, ty = V ? 1050 : 640, tp = eOut(win(T, D.segs[b].t0, D.segs[b].t0 + .8));
   return (<AbsoluteFill><Glow c1={D.home.c1} c2={D.home.c2} T={T} />
