@@ -11,10 +11,10 @@ const metaKesit = async ({ props }) => {
   const data = await (await fetch(staticFile(`${props.ep}/ep.json`))).json();
   return { durationInFrames: Math.round((props.to - props.from) * 30) + END, props: { ...props, data } };
 };
-const Kesit: React.FC<any> = ({ ep, data, from, to }) => {
+const Kesit: React.FC<any> = ({ ep, data, from, to, look }) => {
   const f = useCurrentFrame(), F0 = Math.round(from * 30), L = Math.round((to - from) * 30), p = interpolate(f - L, [0, 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (<AbsoluteFill style={{ background: '#0B1324' }}>
-    <Sequence from={-F0} durationInFrames={F0 + L}><Bolum ep={ep} data={data} vertical={true} /></Sequence>
+    <Sequence from={-F0} durationInFrames={F0 + L}><Bolum ep={ep} data={data} vertical={true} look={look} /></Sequence>
     {f >= L && <AbsoluteFill style={{ opacity: p, alignItems: 'center', justifyContent: 'center', textAlign: 'center', background: 'radial-gradient(circle at 50% 40%, #7B1E3B88, #0B1324 60%)' }}>
       <div style={{ fontFamily: "'Playfair Display'", fontWeight: 900, fontSize: 130, color: '#F4EFE6', lineHeight: 1 }}>TAM ANALİZ</div>
       <div style={{ fontFamily: "'Playfair Display'", fontWeight: 900, fontSize: 130, color: '#D4AF5A', lineHeight: 1.05 }}>KANALDA</div>

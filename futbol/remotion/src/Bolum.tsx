@@ -186,7 +186,7 @@ const Hook = ({ D, S, ep, V }) => {
   const T = useT(S.t0), s1 = D.segs[S.seg[0] + 1].t0 - .2, cold = D.clips.cold;
   return (<AbsoluteFill style={{ background: NAVY }}>
     {T < s1 + .6 && (cold ? <Sequence from={0}><AbsoluteFill style={{ opacity: 1 - win(T, s1, s1 + .5) }}>
-        <Vid src={staticFile(`${ep}/${cold.file}`)} startFrom={Math.round((S.t0 - cold.t0) * FPS)} V={V} />
+        <Vid src={staticFile(`${ep}/${cold.file}`)} startFrom={Math.max(0, Math.round((S.t0 - cold.t0) * FPS))} V={V} />
         {!isK() && <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(11,19,36,.85), rgba(11,19,36,.25))' }} />}</AbsoluteFill></Sequence>
       : <Photo V={V} src={staticFile(`${ep}/${S.img}`)} T={T} t0={S.t0} t1={s1} />)}
     {T < s1 + .4 && <div style={{ opacity: 1 - win(T, s1, s1 + .3) }}>
