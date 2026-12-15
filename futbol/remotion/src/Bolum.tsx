@@ -62,11 +62,11 @@ const Brand: React.FC<{ V: boolean }> = ({ V }) => (
   </div>);
 
 // dev başlık: gece = maskeyle yükselen serif · yayin = eğik renk bloklarında kalın sans · kolaj = yırtık kâğıt şeritlerinde serif
-const Big: React.FC<{ T: number; items: { t: string; at: number; c?: string }[]; size?: number; x?: number; y?: number; align?: any; lh?: number }> =
+const Big: React.FC<{ T: number; items: { t: string; at: number; c?: string; bg?: string }[]; size?: number; x?: number; y?: number; align?: any; lh?: number }> =
   ({ T, items, size = 150, x = 110, y = 300, align = 'left', lh = 1.0 }) => (
   <div style={{ position: 'absolute', left: align === 'center' ? 0 : x, right: align === 'center' ? 0 : undefined, top: y, textAlign: align }}>
     {items.map((it, i) => { const p = win(T, it.at, it.at + .45), e = eOut(p);
-      if (isY()) { const bg = it.c ? GOLD : C1, fg = it.c ? '#070B14' : '#FFFFFF', sp = eOut(win(T, it.at, it.at + .25)), tp = eOut(win(T, it.at + .12, it.at + .45));
+      if (isY()) { const bg = it.bg || (it.c ? GOLD : C1), fg = it.c ? '#070B14' : '#FFFFFF', sp = eOut(win(T, it.at, it.at + .25)), tp = eOut(win(T, it.at + .12, it.at + .45));
         return (<div key={i} style={{ display: align === 'center' ? 'block' : 'block', marginBottom: size * .08 }}>
           <div style={{ display: 'inline-block', position: 'relative', transform: 'skewX(-9deg)', padding: `${size * .04}px ${size * .22}px ${size * .1}px`, opacity: p > 0 ? 1 : 0 }}>
             <div style={{ position: 'absolute', inset: 0, background: bg, transform: `scaleX(${sp})`, transformOrigin: 'left', boxShadow: '0 14px 40px rgba(0,0,0,.45)' }} />
@@ -130,8 +130,8 @@ const Bg: React.FC<{ T: number; c1?: string; c2?: string }> = ({ T, c1, c2 }) =>
     if (lum(c1) > .6 && c2 && lum(c2) < .5) [c1, c2] = [c2, c1];
     // siyah-beyaz kulüp (BJK): koyu blok zeminde kaybolur → geniş blok siyah-beyaz forma çubukları, ince şeritler beyaz/gri
     const bw = lum(c1) < .15 && lum(c2) > .8;
-    const mk = bw ? 'linear-gradient(180deg, #000 55%, transparent 78%)' : 'linear-gradient(180deg, #000 72%, transparent)';   // çubuklar altyazı bandına inmesin
-    const fade = vv || bw ? { WebkitMaskImage: mk, maskImage: mk } : {};
+    const mk = bw || !vv ? 'linear-gradient(180deg, #000 55%, transparent 78%)' : 'linear-gradient(180deg, #000 72%, transparent)';   // çubuklar altyazı bandına inmesin
+    const fade = { WebkitMaskImage: mk, maskImage: mk };   // yatayda da: sarı çubuk beyaz altyazının altına girmesin
     return (<AbsoluteFill style={{ background: '#070B14', overflow: 'hidden' }}>
       <div style={{ ...fade, position: 'absolute', right: -200 + dx, top: -100, width: 900, height: hh, background: bw ? 'repeating-linear-gradient(90deg, #0B0B0B 0 64px, #EDEDED 64px 128px)' : (c1 || C1), transform: 'skewX(-18deg)', opacity: bw ? .5 : .85 }} />
       <div style={{ ...fade, position: 'absolute', right: 520 + dx, top: -100, width: 90, height: hh, background: c2 || C2, transform: 'skewX(-18deg)', opacity: .9 }} />
@@ -305,11 +305,11 @@ const Crowd = ({ D, S, ep, V }) => {
 };
 
 const Fav = ({ D, S, V }) => {
-  const T = useT(S.t0), ta = wT(D, S.seg[0], 'ama');
+  const T = useT(S.t0), ta = wT(D, S.seg[0], 'ama'), fs = [D.home, D.away].find(t => t.short === S.fav || t.name === S.fav) || D.home;   // favorinin rengi
   return (<AbsoluteFill><Glow c1={D.home.c1} c2={D.away.c1} T={T} />
     <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 380 : 220 }}><Chip T={T} at={S.t0 + .1} text="FAVORİ" big /></div>
-    <Big T={T} items={[{ t: S.fav, at: wT(D, S.seg[0], 'belli') }]} size={V ? 110 : 160} y={V ? 480 : 300} />
-    <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 700 : 520, fontFamily: SANS, fontWeight: 800, fontSize: V ? 52 : 56, color: D.away.ring,
+    <Big T={T} items={[{ t: S.fav, at: wT(D, S.seg[0], 'belli'), bg: fs.kit?.c1 || fs.c1 }]} size={V ? 110 : 160} y={V ? 480 : 300} />
+    <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 700 : 520, fontFamily: SANS, fontWeight: 800, fontSize: V ? 52 : 56, color: IVORY,
       opacity: eOut(win(T, ta, ta + .4)), transform: `translateX(${(1 - eOut(win(T, ta, ta + .4))) * -40}px)` }}>{S.but}</div>
   </AbsoluteFill>);
 };
