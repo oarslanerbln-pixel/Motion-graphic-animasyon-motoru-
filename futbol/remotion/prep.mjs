@@ -30,7 +30,7 @@ for (const f of fs.existsSync(path.join(ROOT, 'out', 'clips', ep)) ? fs.readdirS
   fs.copyFileSync(path.join(ROOT, 'out', 'clips', ep, f), path.join(out, f)); clips[m[1]] = { file: f, t0: +m[2], t1: +m[3] };
 }
 const sc = (EP.scenes || []).find(x => x.type === 'scenplay');
-const data = { ep, dur, segs, v2, clips, home: EP.home, away: EP.away, lineup: EP.lineup, opp: EP.opp, cold: EP.cold, plays: sc ? sc.items.map(i => ({ t: i.t, tab: i.tab, play: i.play })) : [], kicker: EP.kicker, infoLine: EP.infoLine, brand: EP.brand };
+const data = { ep, dur, segs, v2, clips, home: EP.home, away: EP.away, lineup: EP.lineup, opp: EP.opp, cold: EP.cold, plan3d: EP.plan3d, t3: EP.t3, plays: sc ? sc.items.map(i => ({ t: i.t, tab: i.tab, play: i.play })) : [], kicker: EP.kicker, infoLine: EP.infoLine, brand: EP.brand };
 fs.writeFileSync(path.join(out, 'ep.json'), JSON.stringify(data));
 // fontlar
 const fd = path.join(ROOT, 'futbol', 'remotion', 'public', 'fonts'); fs.mkdirSync(fd, { recursive: true });

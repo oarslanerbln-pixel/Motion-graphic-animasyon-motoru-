@@ -6,10 +6,11 @@ import { Sinematik, SINEMATIK_DUR } from './three/Sinematik';
 import { Taktik3D, taktikDur } from './three/Taktik3D';
 const metaT3 = async ({ props }) => {
   const d = await (await fetch(staticFile(`${props.ep}/ep.json`))).json();
-  const pl = props.which === 'cold' ? d.cold.play : d.plays[+props.which].play;
-  return { durationInFrames: taktikDur(pl), props: { ...props, data: { ep: d, play: pl } } };
+  // t3clips.mjs: hazır oyun (play) + kare sayısı verilebilir (bölüm zamanına hizalı parça)
+  const pl = props.play || (props.which === 'cold' ? d.cold.play : props.which === 'plan' ? d.plan3d : d.plays[+props.which].play);
+  return { durationInFrames: props.frames || taktikDur(pl), props: { ...props, data: { ep: d, play: pl } } };
 };
-const T3: React.FC<any> = ({ data, title, kick }) => data ? <Taktik3D ep={data.ep} play={data.play} title={title} kick={kick} /> : null;
+const T3: React.FC<any> = ({ data, title, kick, bar }) => data ? <Taktik3D ep={data.ep} play={data.play} title={title} kick={kick} bar={bar} /> : null;
 const meta = async ({ props }) => {
   const data = await (await fetch(staticFile(`${props.ep}/ep.json`))).json();
   return { durationInFrames: Math.ceil(data.dur * 30), props: { ...props, data } };

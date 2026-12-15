@@ -44,8 +44,8 @@ def main(cfg_path):
         dr = rng.normal(C['elo_ev']['ort'], C['elo_ev']['ss']) - rng.normal(C['elo_dep']['ort'], C['elo_dep']['ss']) \
              + rng.uniform(C['ev_avantaji_elo']['min'], C['ev_avantaji_elo']['max'])
         le0, ld0 = solve_lambdas(we(dr), C['toplam_gol_onsel'])
-        le = (1 - wf) * le0 + wf * fe
-        ld = ((1 - wf) * ld0 + wf * fd) * C['eksik_etkisi']['dep_gol_carpani']
+        le = ((1 - wf) * le0 + wf * fe) * C['eksik_etkisi'].get('ev_gol_carpani', 1.0)
+        ld = ((1 - wf) * ld0 + wf * fd) * C['eksik_etkisi'].get('dep_gol_carpani', 1.0)
         lam_log.append((le, ld))
         # dakika dakika simülasyon (per maç)
         ge = np.zeros(per, int); gd = np.zeros(per, int); first = np.full(per, -1); first_min = np.full(per, 99)

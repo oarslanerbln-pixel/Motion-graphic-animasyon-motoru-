@@ -70,7 +70,7 @@ window.EP = {
           play: { ball0: 'a:6', steps: [
             { d: 0.9, runs: [['h:KANTÉ', [.62, .48]], ['h:İSMAİL', [.62, .62]]], hl: ['h:KANTÉ'] },
             { d: 0.9, ball: 'h:KANTÉ', runs: [['h:GUENDOUZI', [.78, .40]]] },
-            { d: 1.0, ball: 'h:GUENDOUZI', runs: [['h:MURIQI', [.86, .50]], ['a:3', [.88, .44]]], hl: ['h:GUENDOUZI'] },
+            { d: 1.0, ball: 'h:GUENDOUZI', runs: [['h:MURIQI', [.86, .50]], ['a:3', [.88, .44]]], hl: ['h:GUENDOUZI'], zone: { r: [.70, .30, .84, .52], t: 'BOŞLUK' } },
             { d: 0.6, shot: 'away', hl: ['h:GUENDOUZI'] },
           ] } },
         { t: 'Villarreal sabrı', tab: 'Villarreal sabrı', d: 'Fenerbahçe geride boşluk verebilir', adv: 'away', w: 'ama', s: 26,
