@@ -5,7 +5,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import { useThree } from '@react-three/fiber';
-import { EffectComposer, Bloom, Vignette, Noise, SMAA } from '@react-three/postprocessing';
+import { EffectComposer, Bloom, Noise, SMAA } from '@react-three/postprocessing';
 import { BlendFunction } from 'postprocessing';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -154,7 +154,6 @@ const Scene: React.FC<{ ep: EP; play: Play; gltf: any; title?: string; steps?: [
   const gold = '#D4AF5A';
   return (<>
     <color attach="background" args={['#1B2638']} />
-    <fog attach="fog" args={['#1B2638', 160, 380]} />
     <hemisphereLight args={['#DCE6FF', '#2A3A24', 1.0]} />
     <directionalLight position={[-30, 70, 40]} intensity={2.5} castShadow shadow-mapSize={[4096, 4096]} shadow-bias={-.0004}
       shadow-camera-left={-70} shadow-camera-right={70} shadow-camera-top={50} shadow-camera-bottom={-50} shadow-camera-near={10} shadow-camera-far={200} shadow-radius={3} />
@@ -185,8 +184,8 @@ const Scene: React.FC<{ ep: EP; play: Play; gltf: any; title?: string; steps?: [
       return (<group key={'sp' + k} position={[p[0], 0, p[1]]}>
         <mesh position={[0, 11, 0]}><cylinderGeometry args={[.35, 3.4, 22, 40, 1, true]} /><shaderMaterial transparent depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide}
           uniforms={{ uA: { value: a } }} vertexShader={`varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalMatrix*normal; vV=-mv.xyz; gl_Position=projectionMatrix*mv; }`}
-          fragmentShader={`uniform float uA; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ float rim=pow(abs(dot(normalize(vN),normalize(vV))),1.5); float g=(1.-vUv.y); float al=rim*mix(.08,.55,1.-g)*uA*smoothstep(0.,.15,vUv.y); gl_FragColor=vec4(vec3(1.,.93,.75)*al,al); }`} /></mesh>
-        <mesh position={[0, .04, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[3.4, 48]} /><meshBasicMaterial map={spotTex} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} opacity={.75 * a} /></mesh>
+          fragmentShader={`uniform float uA; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ float rim=pow(abs(dot(normalize(vN),normalize(vV))),1.5); float g=(1.-vUv.y); float al=rim*mix(.02,.2,1.-g)*uA*smoothstep(0.,.15,vUv.y); gl_FragColor=vec4(vec3(1.,.93,.75)*al,al); }`} /></mesh>
+        <mesh position={[0, .04, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[3.4, 48]} /><meshBasicMaterial map={spotTex} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} opacity={.5 * a} /></mesh>
       </group>); })}
     {/* boşluk bölgeleri */}
     {S.zones.map((z, i) => { const [x0, y0] = P(z.r[0], z.r[1]), [x1, y1] = P(z.r[2], z.r[3]), w = Math.abs(x1 - x0), d = Math.abs(y1 - y0), cx = (x0 + x1) / 2, cz = (y0 + y1) / 2;
@@ -221,9 +220,8 @@ const Scene: React.FC<{ ep: EP; play: Play; gltf: any; title?: string; steps?: [
       <meshBasicMaterial color={S.flash.q ? '#7FE3FF' : gold} transparent opacity={cl(1 - S.flash.a / 1.2)} toneMapped={false} /></mesh>}
     <EffectComposer multisampling={0}>
       <SMAA />
-      <Bloom intensity={.9} luminanceThreshold={.7} luminanceSmoothing={.2} mipmapBlur />
-      <Vignette offset={.5} darkness={.3} />
-      <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={.25} />
+      <Bloom intensity={.3} luminanceThreshold={.9} luminanceSmoothing={.1} mipmapBlur />
+      <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={.06} />
     </EffectComposer>
   </>);
 };

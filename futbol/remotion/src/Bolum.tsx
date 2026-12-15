@@ -46,12 +46,12 @@ const Fonts: React.FC = () => {
 
 const Grain: React.FC = () => {
   const f = useCurrentFrame();
-  return (<AbsoluteFill style={{ mixBlendMode: isK() ? 'multiply' : 'overlay', opacity: isK() ? .22 : .10, pointerEvents: 'none' }}>
+  return (<AbsoluteFill style={{ mixBlendMode: isK() ? 'multiply' : 'overlay', opacity: isK() ? .22 : .05, pointerEvents: 'none' }}>
     <svg width="100%" height="100%"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency={isK() ? '.6' : '.85'} numOctaves="2" seed={isK() ? 3 : f % 12} /></filter>
       <rect width="100%" height="100%" filter="url(#g)" /></svg></AbsoluteFill>);
 };
 const Vignette: React.FC = () => <AbsoluteFill style={{ background: isK() ? 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(90,60,20,.22) 100%)'
-  : 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)', pointerEvents: 'none' }} />;
+  : 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 65%, rgba(0,0,0,.2) 100%)', pointerEvents: 'none' }} />;
 
 const Brand: React.FC<{ V: boolean }> = ({ V }) => (
   <div style={{ position: 'absolute', left: V ? 60 : 64, top: V ? 70 : 48, display: 'flex', alignItems: 'center', gap: 14, opacity: .92 }}>
@@ -109,9 +109,10 @@ const Photo: React.FC<{ src: string; T: number; t0: number; t1: number; move?: s
   if (isK()) return (<AbsoluteFill><Bg T={T} /><Card k={Math.round(t0)} V={V}>{img('grayscale(1) contrast(1.35) brightness(1.08)')}
       <AbsoluteFill style={{ backgroundImage: 'radial-gradient(rgba(20,16,8,.55) 1.1px, transparent 1.6px)', backgroundSize: '6px 6px', mixBlendMode: 'multiply', opacity: .55 }} />
       <AbsoluteFill style={{ background: C1, mixBlendMode: 'screen', opacity: .22 }} /></Card></AbsoluteFill>);
-  if (isY()) return (<AbsoluteFill style={{ overflow: 'hidden' }}>{img('contrast(1.18) saturate(1.25)')}
-    <AbsoluteFill style={{ background: `linear-gradient(100deg, rgba(7,11,20,.92) 0%, rgba(7,11,20,.75) 38%, ${C1}55 60%, rgba(7,11,20,0) 85%)` }} />
-    <AbsoluteFill style={{ backgroundImage: 'repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 2px, transparent 2px 14px)' }} /></AbsoluteFill>);
+  if (isY()) return (<AbsoluteFill style={{ overflow: 'hidden' }}>{img('contrast(1.1) saturate(1.2) brightness(1.14)')}
+    <AbsoluteFill style={{ background: `linear-gradient(100deg, rgba(7,11,20,.72) 0%, rgba(7,11,20,.4) 32%, ${C1}26 52%, rgba(7,11,20,0) 70%)` }} />
+    <AbsoluteFill style={{ background: 'linear-gradient(0deg, rgba(7,11,20,.62) 0%, rgba(7,11,20,0) 30%)' }} />
+    <AbsoluteFill style={{ backgroundImage: 'repeating-linear-gradient(115deg, rgba(255,255,255,.02) 0 2px, transparent 2px 14px)' }} /></AbsoluteFill>);
   return (<AbsoluteFill style={{ overflow: 'hidden' }}>{img()}
     <AbsoluteFill style={{ background: `linear-gradient(90deg, rgba(11,19,36,${dim + .4}) 0%, rgba(11,19,36,${dim}) 45%, rgba(11,19,36,${dim * .3}) 100%)` }} />
     {tint ? <AbsoluteFill style={{ background: tint, mixBlendMode: 'soft-light', opacity: .55 }} /> : null}
