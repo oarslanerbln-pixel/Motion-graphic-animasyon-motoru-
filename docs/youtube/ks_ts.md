@@ -23,12 +23,13 @@ Konferans Ligi'nde son hafta: Trabzonspor perşembe 23:00'te Belgrad'da Kızıly
 00:00 Giriş
 00:11 Neden önemli?
 00:25 Rakibi tanı: Kızılyıldız
-00:43 Asıl ilginç kısım
-00:56 Plan: 3 adım
-01:13 3 kilit isim
-01:32 Marakana ve hava
-01:49 Favori ve kim nasıl oynarsa
-02:15 Tahmin ligi
+00:35 Rakamlar ve eksikler
+00:44 Asıl ilginç kısım
+00:57 Plan: 3 adım
+01:15 3 kilit isim
+01:35 Marakana ve hava
+01:50 Favori ve kim nasıl oynarsa
+02:16 Tahmin ligi
 
 📌 Skor tahminini yorumlara yaz; maçtan sonra birlikte bakalım.
 
@@ -51,7 +52,12 @@ Her açıklamanın sonuna: `Tam analiz kanalda 👉 @kirksekiz48` · "İlgili vi
 |---|---|---|
 | 1 | `Son maç, son düdük: Trabzonspor ilk 8'e çok yakın 👀 #shorts` | `Kazanırsa 15 puan, ilk 8 garanti. Skorun ne? 👇` |
 | 2 | `Trabzonspor iki maçtır 90'dan sonra gol atıyor 🔥 #shorts` | `Sofya'da 90+3, Trabzon'da 90+2. Belgrad'da da mı?` |
-| 3 | `Marakana'da 3 kilit isim 🌊 #shorts` | `Onuachu, Salah, Fabinho ve kırmızı beyaz duvar.` |
+| 3 | `Marakana'da 3 kilit isim 🌊 #shorts` | `Onuachu, Saviolo, Mendy ve kırmızı beyaz duvar.` |
 
 ## Studio ayarları
 Kategori Spor · Dil Türkçe · Çocuklar için değil · **Değiştirilmiş veya sentetik içerik: Evet** · Oynatma listesi: "Maç Önü · Tam Analiz" + "Trabzonspor · Avrupa" (Shorts: "48 Saniyede Maç Önü (Shorts)").
+
+## Küçük resim (15.12, kulüp kimliği: Karadeniz fırtınası)
+```bash
+node futbol/brand/thumb.mjs --team ts --style vurus --img out/ks_ts/th_src.jpg --l4 "PERŞEMBE 23:00 · BELGRAD" --l1 "SON MAÇ" --b1 "#6CC4F0" --f1 "#0A0A0A" --l2 "FIRTINA BELGRAD'DA!" --b2 "#7A1E3C" --f2 "#FFFFFF" --bd1 "15" --bd2 "PUAN = İLK 8" --bc "#0A1F44" --bf "#FFFFFF" --l3 "KIZILYILDIZ × TRABZONSPOR" --hc "#6CC4F0" --ac "#7A1E3C" --out out/ks_ts/thumb.jpg
+```
