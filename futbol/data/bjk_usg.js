@@ -127,10 +127,10 @@ window.EP = {
       { s: 17, nm: 'ORKUN', img: 'oyuncu1.jpg', stat: 'OYUN KURUCU', line: 'Top onda, Beşiktaş nefes alır' },
       { s: 18, nm: 'VLAHOVİĆ', img: 'oyuncu2.jpg', stat: 'LİGİN GOL KRALI', line: 'Tek pozisyon yeter' },
       { s: 19, nm: 'NÜBEL', img: 'oyuncu3.jpg', stat: 'KALENİN SİGORTASI', line: 'Leverkusen gecesini unutturmak' } ] },
-    { k: 'crowd',  seg: [20, 22], img: 'tribun.jpg', kick: 'DOLMABAHÇE · TRİBÜN', chant: ['KARA', 'KARTAL'], chantKeys: ['kara', 'kartal'], wx: 'OCAK · SOĞUK · MAÇ HAFTASI GÜNCELLENECEK' },
+    { k: 'crowd',  seg: [20, 22], img: 'tribun.jpg', img2: 'kartal2.jpg', kick: 'DOLMABAHÇE · TRİBÜN', chant: ['KARA', 'KARTAL'], chantKeys: ['kara', 'kartal'], wx: 'OCAK · SOĞUK · MAÇ HAFTASI GÜNCELLENECEK' },
     { k: 'fav',    seg: [23, 23], fav: 'BAŞA BAŞ', but: 'İLK GOLÜ ATAN AVANTAJI ALIR' },
     { k: 'clip',   seg: [24, 27], title: 'KİM NASIL OYNARSA', steps: [[25, 'ERKEN GOL'], [26, 'UNION SABRI'], [27, 'UZUN EŞİTLİK']] },
-    { k: 'outro',  seg: [28, 30], next: 'SONRAKİ DURAK · LİG AŞAMASI SON HAFTA', chant: ['HAYDİ', 'BEŞİKTAŞ'] },
+    { k: 'outro',  seg: [28, 30], img: 'kartal.jpg', next: 'SONRAKİ DURAK · LİG AŞAMASI SON HAFTA', chant: ['HAYDİ', 'BEŞİKTAŞ'] },
   ],
 
   lineupNote: 'MUHTEMEL 11 · ön tahmin · maç haftası güncellenecek',

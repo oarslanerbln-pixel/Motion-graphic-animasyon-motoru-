@@ -293,6 +293,7 @@ const Players = ({ D, S, ep, V }) => {
 const Crowd = ({ D, S, ep, V }) => {
   const T = useT(S.t0), s = S.seg[0], tc = D.segs[s + 1].t0, shake = T >= tc ? Math.sin(T * 40) * 3 * (1 - win(T, tc, tc + .8)) : 0;
   return (<AbsoluteFill><Photo V={V} src={staticFile(`${ep}/${S.img}`)} T={T} t0={S.t0} t1={S.t1} move="up" dim={.3} />
+    {S.img2 && T >= tc - .15 && <AbsoluteFill style={{ opacity: eOut(win(T, tc - .15, tc + .15)) }}><Photo V={V} src={staticFile(`${ep}/${S.img2}`)} T={T} t0={tc - .15} t1={S.t1} move="in" dim={.3} /></AbsoluteFill>}
     <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 360 : 200 }}><Chip T={T} at={S.t0 + .1} text={S.kick || "TRİBÜN"} /></div>
     {T < tc ? <Big T={T} items={[{ t: 'AVRUPA', at: wT(D, s, 'avrupa') }, { t: 'GECESİ', at: wT(D, s, 'avrupa') + .2, c: GOLD }]} size={V ? 150 : 160} y={V ? 450 : 270} />
       : <div style={{ transform: `translate(${shake}px, ${-shake}px)` }}><Big T={T} items={[{ t: S.chant[0], at: wT(D, s + 1, (S.chantKeys || ['karadeniz'])[0]) }, { t: S.chant[1], at: wT(D, s + 1, (S.chantKeys || ['', 'fırtınası'])[1]), c: GOLD }]} size={V ? 130 : 170} y={V ? 450 : 260} /></div>}
@@ -310,9 +311,10 @@ const Fav = ({ D, S, V }) => {
   </AbsoluteFill>);
 };
 
-const Outro = ({ D, S, V }) => {
+const Outro = ({ D, S, ep, V }) => {
   const T = useT(S.t0), s = S.seg[0], tc = D.segs[s + 1].t0, te = D.segs[s + 2].t0, bp = eBack(win(T, te, te + .6));
   return (<AbsoluteFill><Glow c1={D.home.c1} c2={D.home.c2} T={T} />
+    {S.img && T < te + .4 && <AbsoluteFill style={{ opacity: eOut(win(T, tc - .3, tc)) * (1 - win(T, te, te + .4)) }}><Photo V={V} src={staticFile(`${ep}/${S.img}`)} T={T} t0={tc - .3} t1={te + .4} move="in" dim={.45} /></AbsoluteFill>}
     {T < te ? <>
       <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 380 : 220 }}><Chip T={T} at={S.t0 + .1} text={S.next} big /></div>
       {T >= tc && <Big T={T} items={[{ t: Array.isArray(S.chant) ? S.chant[0] : 'HAYDİ', at: tc }, { t: Array.isArray(S.chant) ? S.chant[1] : 'BORDO MAVİ', at: tc + .3, c: GOLD }]} size={V ? 150 : 180} y={V ? 480 : 300} />}

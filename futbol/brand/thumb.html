@@ -12,7 +12,8 @@ const S = 'AaZz09·İıŞşĞğÜÖÇ×';
 const img = new Image(); img.src = Q.get('img');
 Promise.all([new Promise(r => img.onload = r), ...['800 40px Unbounded','300 40px Unbounded','800 40px Manrope','700 40px Manrope',"900 40px 'Playfair Display'"].map(f => document.fonts.load(f, S))]).then(() => {
   if (Q.get('style') === 'fildisi') { fildisi(); return; }
-  if (Q.get('style') === 'foto') { foto(); return; }
+  if (Q.get('style') === 'foto' || Q.get('style') === 'takim') { foto(); return; }
+  if (Q.get('style') === 'vurus') { vurus(); return; }
   // arka plan: kare biraz sağa kaydırılmış, solda okunurluk için koyulaşma
   const sc = Math.max(W / img.width, H / img.height) * 1.12;
   g.drawImage(img, W - img.width * sc + 60, (H - img.height * sc) / 2, img.width * sc, img.height * sc);
@@ -78,33 +79,85 @@ function fildisi() {
   window.DONE = document.getElementById('c').toDataURL('image/jpeg', .93);
 }
 // Tam ekran fotoğraf şablonu: görsel sağda, solda koyu lacivert zemin üstünde fildişi serif başlık + altın vurgu.
+// style=takim: kulüp kimliği — tc1/tc2 başlık renkleri, base koyulaşma rengi (r,g,b), sc forma çubuğu renkleri (virgüllü), mono=1 siyah-beyaz görsel
 function foto() {
-  const IV = '#F4EFE6', GD = '#D4AF5A';
+  const TK = Q.get('style') === 'takim', IV = (TK && Q.get('tc1')) || '#F4EFE6', GD = (TK && Q.get('tc2')) || '#D4AF5A', BS = (TK && Q.get('base')) || '10,16,32';
+  const SC = TK && Q.get('sc') ? Q.get('sc').split(',') : null;
   const sc = Math.max(W / img.width, H / img.height); const iw = img.width * sc, ih = img.height * sc;
-  g.drawImage(img, (W - iw) * +(Q.get('fx') || 1), (H - ih) * +(Q.get('fy') || .5), iw, ih);
+  if (TK && Q.get('mono') === '1') g.filter = 'grayscale(1) contrast(1.12)';
+  g.drawImage(img, (W - iw) * +(Q.get('fx') || 1), (H - ih) * +(Q.get('fy') || .5), iw, ih); g.filter = 'none';
   let gr = g.createLinearGradient(0, 0, W * .62, 0);
-  gr.addColorStop(0, 'rgba(10,16,32,.92)'); gr.addColorStop(.6, 'rgba(10,16,32,.6)'); gr.addColorStop(1, 'rgba(10,16,32,0)');
+  gr.addColorStop(0, `rgba(${BS},.94)`); gr.addColorStop(.6, `rgba(${BS},.62)`); gr.addColorStop(1, `rgba(${BS},0)`);
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  gr = g.createLinearGradient(0, H * .7, 0, H); gr.addColorStop(0, 'rgba(10,16,32,0)'); gr.addColorStop(1, 'rgba(10,16,32,.7)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  gr = g.createLinearGradient(0, H * .7, 0, H); gr.addColorStop(0, `rgba(${BS},0)`); gr.addColorStop(1, `rgba(${BS},.7)`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  if (SC) { // sol kenarda forma çubukları + sağ altta ince çapraz şerit
+    const sw = 13; SC.concat(SC).forEach((c, i) => { g.fillStyle = c; g.fillRect(i * sw, 0, sw, H); });
+    g.save(); g.translate(W, H); g.rotate(-Math.PI / 4); SC.concat(SC, SC).forEach((c, i) => { g.fillStyle = c; g.fillRect(-90, -150 + i * 16, 180, 16); }); g.restore(); }
   g.fillStyle = IV; g.font = "900 46px 'Playfair Display'"; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.letterSpacing = '-2px';
   g.fillText('48', 56, 96); const w48 = g.measureText('48').width;
-  g.fillStyle = GD; g.beginPath(); g.arc(56 + w48 + 4, 64, 4.5, 0, 6.283); g.fill();
+  g.fillStyle = '#D4AF5A'; g.beginPath(); g.arc(56 + w48 + 4, 64, 4.5, 0, 6.283); g.fill();
   g.fillStyle = 'rgba(244,239,230,.4)'; g.fillRect(56 + w48 + 20, 62, 2, 38);
   { const fs = 21, ls = fs * .14, x0 = 56 + w48 + 36, y = 91; g.font = `800 ${fs}px Manrope`; g.letterSpacing = ls + 'px'; g.fillStyle = IV;
     const a1 = g.measureText('KIRK SEK').width, b1 = g.measureText('I').width;
     g.fillText('KIRK SEK', x0, y); g.fillText('I', x0 + a1, y); g.fillText('Z', x0 + a1 + b1, y);
-    g.fillStyle = GD; g.beginPath(); g.arc(x0 + a1 + (b1 - ls) / 2 - fs * .04, y - fs * .92, fs * .13, 0, 6.283); g.fill(); }
+    g.fillStyle = '#D4AF5A'; g.beginPath(); g.arc(x0 + a1 + (b1 - ls) / 2 - fs * .04, y - fs * .92, fs * .13, 0, 6.283); g.fill(); }
   g.letterSpacing = '0px';
   const fit = (t, max, mw) => { let s = max; g.font = `900 ${s}px 'Playfair Display'`; while (g.measureText(t).width > mw && s > 40) { s -= 2; g.font = `900 ${s}px 'Playfair Display'`; } return s; };
   const l1 = Q.get('l1') || '', l2 = Q.get('l2') || '', l3 = Q.get('l3') || '';
   g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 24;
   const s1 = fit(l1, 120, +(Q.get('mw') || 520)); g.fillStyle = IV; g.fillText(l1, 56, 310);
   const s2 = fit(l2, 120, +(Q.get('mw') || 520)); g.fillStyle = GD; g.fillText(l2, 56, 310 + s2 * 1.02); g.shadowBlur = 0;
-  g.fillStyle = GD; g.fillRect(58, 530, 110, 4);
+  if (SC) SC.concat(SC, SC).forEach((c, i) => { g.fillStyle = c; g.fillRect(58 + i * 20, 528, 20, 7); }); else { g.fillStyle = GD; g.fillRect(58, 530, 110, 4); }
   g.font = '800 27px Manrope'; g.letterSpacing = '2.5px'; g.fillStyle = IV; g.fillText(l3, 56, 582);
   const cs = [Q.get('hc'), Q.get('ac')].filter(Boolean);
   cs.forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.roundRect(58 + i * 34, 610, 24, 24, 5); g.fill(); g.strokeStyle = 'rgba(244,239,230,.35)'; g.lineWidth = 1.5; g.stroke(); });
   if (Q.get('l4')) { g.font = '700 19px Manrope'; g.letterSpacing = '3px'; g.fillStyle = 'rgba(244,239,230,.75)'; g.fillText(Q.get('l4'), 58 + cs.length * 34 + 10, 629); }
+  window.DONE = document.getElementById('c').toDataURL('image/jpeg', .93);
+}
+
+// style=vurus: eğik renk bloklarında dev Unbounded başlık + istatistik rozeti (heyecanlı, yayın grafiği dili)
+//   l1/l2 satırlar · b1,f1 / b2,f2 blok ve yazı renkleri · bd1/bd2 rozet (bc,bf) · l3 eşleşme · l4 üst etiket · mono=1 · sc forma çubukları · base
+function vurus() {
+  const IV = '#F4EFE6', BS = Q.get('base') || '6,6,6', SC = Q.get('sc') ? Q.get('sc').split(',') : null;
+  const sc = Math.max(W / img.width, H / img.height) * +(Q.get('zoom') || 1.06); const iw = img.width * sc, ih = img.height * sc;
+  if (Q.get('mono') === '1') g.filter = 'grayscale(1) contrast(1.18) brightness(1.05)';
+  g.drawImage(img, (W - iw) * +(Q.get('fx') || 1), (H - ih) * +(Q.get('fy') || .5), iw, ih); g.filter = 'none';
+  let gr = g.createLinearGradient(0, 0, W * .66, 0);
+  gr.addColorStop(0, `rgba(${BS},.95)`); gr.addColorStop(.55, `rgba(${BS},.7)`); gr.addColorStop(1, `rgba(${BS},0)`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  gr = g.createLinearGradient(0, H * .62, 0, H); gr.addColorStop(0, `rgba(${BS},0)`); gr.addColorStop(1, `rgba(${BS},.85)`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  if (SC) { const sw = 12; SC.concat(SC).forEach((c, i) => { g.fillStyle = c; g.fillRect(i * sw, 0, sw, H); }); }
+  const X = SC ? 76 : 56;
+  // logo
+  g.fillStyle = IV; g.font = "900 40px 'Playfair Display'"; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.letterSpacing = '-2px';
+  g.fillText('48', X, 84); const w48 = g.measureText('48').width; g.fillStyle = '#D4AF5A'; g.beginPath(); g.arc(X + w48 + 4, 56, 4, 0, 6.283); g.fill();
+  g.letterSpacing = '3px'; g.font = '800 18px Manrope'; g.fillStyle = IV; g.fillText('KIRK SEKİZ', X + w48 + 22, 80); g.letterSpacing = '0px';
+  // üst etiket
+  if (Q.get('l4')) { g.font = '800 22px Manrope'; g.letterSpacing = '4px'; const t = Q.get('l4'), tw = g.measureText(t).width;
+    g.fillStyle = 'rgba(244,239,230,.14)'; g.fillRect(X, 118, tw + 30, 40); g.fillStyle = Q.get('lc') || '#D4AF5A'; g.fillRect(X, 118, 5, 40);
+    g.fillStyle = IV; g.fillText(t, X + 18, 146); g.letterSpacing = '0px'; }
+  // eğik bloklar
+  const lines = [[Q.get('l1'), Q.get('b1') || '#F4EFE6', Q.get('f1') || '#0A0A0A'], [Q.get('l2'), Q.get('b2') || '#0A0A0A', Q.get('f2') || '#FFFFFF']].filter(l => l[0]);
+  const mw = +(Q.get('mw') || 700); let y = +(Q.get('y0') || 200);
+  lines.forEach(([t, b, f], i) => {
+    let fs = +(Q.get('fs' + (i + 1)) || 112); g.font = `800 ${fs}px Unbounded`; while (g.measureText(t).width > mw && fs > 40) { fs -= 2; g.font = `800 ${fs}px Unbounded`; }
+    const tw = g.measureText(t).width, pad = fs * .22, bh = fs * 1.18;
+    g.save(); g.translate(X - 6 + i * 26, y); g.rotate(-.045);
+    g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 30; g.shadowOffsetY = 10; g.fillStyle = b;
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(tw + pad * 2 + 18, 0); g.lineTo(tw + pad * 2, bh); g.lineTo(-10, bh); g.closePath(); g.fill();
+    if (b.toLowerCase() === '#0a0a0a' || b.toLowerCase() === '#000000') { g.shadowBlur = 0; g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 3; g.stroke(); }
+    g.shadowBlur = 0; g.shadowOffsetY = 0; g.fillStyle = f; g.fillText(t, pad, bh * .5 + fs * .37); g.restore();
+    y += bh + 18;
+  });
+  // rozet
+  if (Q.get('bd1')) { const cx = +(Q.get('bx') || 640), cy = +(Q.get('by') || 560), r = 92;
+    g.save(); g.translate(cx, cy); g.rotate(.12); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30;
+    g.fillStyle = Q.get('bc') || '#D4AF5A'; g.beginPath(); for (let k = 0; k < 24; k++) { const a = k / 24 * 6.283, rr = k % 2 ? r * .9 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); g.shadowBlur = 0;
+    g.fillStyle = Q.get('bf') || '#0A0A0A'; g.textAlign = 'center'; let f1 = 46; g.font = `800 ${f1}px Unbounded`; while (g.measureText(Q.get('bd1')).width > r * 1.5 && f1 > 20) { f1 -= 2; g.font = `800 ${f1}px Unbounded`; } g.fillText(Q.get('bd1'), 0, 4);
+    let f2 = 17; g.font = `800 ${f2}px Manrope`; while (g.measureText(Q.get('bd2') || '').width > r * 1.45 && f2 > 10) { f2 -= 1; g.font = `800 ${f2}px Manrope`; } g.letterSpacing = '2px'; g.fillText(Q.get('bd2') || '', 0, 34); g.letterSpacing = '0px'; g.restore(); g.textAlign = 'left'; }
+  // eşleşme
+  if (Q.get('l3')) { g.font = '800 28px Manrope'; g.letterSpacing = '3px'; g.fillStyle = IV; g.fillText(Q.get('l3'), X, 662); g.letterSpacing = '0px';
+    const cs = [Q.get('hc'), Q.get('ac')].filter(Boolean); g.font = '800 28px Manrope'; g.letterSpacing = '3px'; const w3 = g.measureText(Q.get('l3')).width; g.letterSpacing = '0px';
+    cs.forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.roundRect(X + w3 + 22 + i * 30, 640, 22, 22, 4); g.fill(); g.strokeStyle = 'rgba(244,239,230,.35)'; g.lineWidth = 1.5; g.stroke(); }); }
   window.DONE = document.getElementById('c').toDataURL('image/jpeg', .93);
 }
 </script></body></html>

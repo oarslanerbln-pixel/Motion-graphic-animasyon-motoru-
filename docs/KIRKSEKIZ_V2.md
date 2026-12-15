@@ -155,3 +155,21 @@ Tarih tek kaynakta: önce teyit. Yayın: 15 Aralık akşamı.
 ## 6c. Renk çakışması (14.12, FB–Villarreal)
 - Taktik motoru: veri dosyasında `home.kit` / `away.kit` ({c1,c2}) verilirse figürler bu forma renkleriyle çizilir (kulüp renkleri benzerse: FB tamamen lacivert × Villarreal tamamen sarı).
 - Yayın grafiği zemini: kulüp rengi çok parlaksa (ör. FB sarısı) geniş blok koyu renge, ince şerit parlak renge geçer; dikeyde şeritler altyazı bandından önce yumuşakça biter.
+
+## 6d. Kulüp kimliği: küçük resim ve görseller (kullanıcı kararı 15.12.2026)
+Tanınırlık için her bölümde Türk temsilcisinin kimliği küçük resimde ve ara görsellerde öne çıkar.
+
+| Kulüp | Simge (gerçek hayvan / doğa fotoğrafı) | Renk ve işlem | `thumb.mjs --team` |
+|---|---|---|---|
+| Beşiktaş | Kartal (yakın plan baş, stadyum ışığında uçuş, projektör kulesinde) | Siyah-beyaz, monokrom görsel, siyah-beyaz forma çubukları | `bjk` |
+| Galatasaray | Aslan (yele, bakış, gece ışığı) | Sarı-kırmızı `#FDB912` / `#A90432`, sıcak ton | `gs` |
+| Fenerbahçe | Kanarya (yakın plan, sarı tüy; tribünde sarı-lacivert ışık) | Sarı-lacivert `#FFED00` / `#0E1E5B` | `fb` |
+| Trabzonspor | Karadeniz fırtınası (dalga, şimşek, Karadeniz kıyısı) | Bordo-mavi `#7A1E3C` / `#6CC4F0` | `ts` |
+
+Kurallar:
+- Arma ve logo yasağı sürer. Hayvan, armayı andıran stilize, simetrik ya da kalkanlı amblem olarak verilmez; yalnızca gerçek fotoğraf olur. Görselde yazı ve rozet bulunmaz.
+- Rakip kulüp yalnızca renk vurgusuyla gösterilir; tarafsızlık için iki takımın rengi de küçük resimde yer alır.
+- **Küçük resim şablonu `--style vurus`:** eğik renk bloklarında dev Unbounded başlık, istatistik rozeti, üst etiket (gün · saat · stat) ve eşleşme satırı.
+  - Metin heyecanlı ama taraf tutmayan bir soru ya da durum olur: "YENİLMEZ / KARTAL'IN İNİNDE!", "SERİ BURADA BİTER Mİ?".
+  - Örnek: `node futbol/brand/thumb.mjs --team bjk --style vurus --img <görsel> --l4 "PERŞEMBE 20:45 · DOLMABAHÇE" --l1 "YENİLMEZ" --b1 "#F6C700" --l2 "KARTAL'IN İNİNDE!" --b2 "#0A0A0A" --f2 "#FFFFFF" --bd1 "6 MAÇ" --bd2 "YENİLGİSİZ" --l3 "BEŞİKTAŞ × UNION SG" --hc "#F2F2F2" --ac "#F6C700"`
+- **Bölümde:** kulüp simgesi tribün sahnesinde tezahürat anında (`crowd.img2`) ve kapanış tezahüratında (`outro.img`) görünür.
