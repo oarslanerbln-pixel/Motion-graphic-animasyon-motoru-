@@ -309,7 +309,7 @@ const Fav = ({ D, S, V }) => {
   const T = useT(S.t0), ta = wT(D, S.seg[0], 'ama'), fs = [D.home, D.away].find(t => t.short === S.fav || t.name === S.fav) || D.home;   // favorinin rengi
   return (<AbsoluteFill><Glow c1={D.home.c1} c2={D.away.c1} T={T} />
     <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 380 : 220 }}><Chip T={T} at={S.t0 + .1} text="FAVORİ" big /></div>
-    <Big T={T} items={[{ t: S.fav, at: wT(D, S.seg[0], 'belli'), bg: fs.kit?.c1 || fs.c1 }]} size={V ? 110 : 160} y={V ? 480 : 300} />
+    <Big T={T} items={[{ t: S.fav, at: wT(D, S.seg[0], 'belli'), bg: fs.c1 }]} size={V ? 110 : 160} y={V ? 480 : 300} />
     <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 700 : 520, fontFamily: SANS, fontWeight: 800, fontSize: V ? 52 : 56, color: IVORY,
       opacity: eOut(win(T, ta, ta + .4)), transform: `translateX(${(1 - eOut(win(T, ta, ta + .4))) * -40}px)` }}>{S.but}</div>
   </AbsoluteFill>);
@@ -348,7 +348,7 @@ const Stats = ({ D, S, V }) => {
     {[[tr, x0, 'flex-start'], [rk, x0 + W, 'flex-end']].map(([t, x, al]: any, i) => { const o = eOut(win(T, S.t0 + .2 + i * .15, S.t0 + .6 + i * .15));
       return <div key={i} style={{ position: 'absolute', left: i ? undefined : x, right: i ? (V ? 1080 : 1920) - x : undefined, top: (V ? 430 : 200) + (1 - o) * 20, opacity: o,
         display: 'flex', flexDirection: 'column', alignItems: al }}>
-        <div style={{ background: (t.kit && t.kit.c1) || t.c1, color: '#fff', fontFamily: SERIF, fontWeight: 900, fontSize: V ? 54 : 58, padding: '6px 22px', transform: 'skewX(-9deg)' }}>{t.short}</div></div>; })}
+        <div style={{ background: t.c1, color: '#fff', fontFamily: SERIF, fontWeight: 900, fontSize: V ? 54 : 58, padding: '6px 22px', transform: 'skewX(-9deg)' }}>{t.short}</div></div>; })}
     {rows.map((r, i) => { const at = r.s != null ? wT(D, r.s, r.key) - .15 : S.t0 + .8 + i * .6, o = eOut(win(T, at, at + .45)), y = y0 + i * gap;
       const mx = Math.max(r.a, r.b, 1), ga = r.az ? r.a < r.b : r.a > r.b, gb = r.az ? r.b < r.a : r.b > r.a;
       const na = Math.round(interpolate(T, [at, at + .7], [0, r.a], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
