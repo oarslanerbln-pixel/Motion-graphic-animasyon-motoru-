@@ -1,0 +1,85 @@
+{
+ "mac": "PSG – Galatasaray · UEFA Şampiyonlar Ligi 8. (son) hafta · 27.01.2027 · Parc des Princes, Paris",
+ "simulasyon": 100000,
+ "lambda": {
+  "ev_ort": 2.63,
+  "dep_ort": 0.68,
+  "ev_aralik80": [
+   2.49,
+   2.75
+  ],
+  "dep_aralik80": [
+   0.56,
+   0.8
+  ]
+ },
+ "sonuc": {
+  "ev_galibiyet": 79.2,
+  "beraberlik": 14.3,
+  "dep_galibiyet": 6.5
+ },
+ "en_olasi_skorlar": [
+  {
+   "skor": "2-0",
+   "p": 11.5
+  },
+  {
+   "skor": "3-0",
+   "p": 10.5
+  },
+  {
+   "skor": "2-1",
+   "p": 8.6
+  },
+  {
+   "skor": "1-0",
+   "p": 8.5
+  },
+  {
+   "skor": "3-1",
+   "p": 7.9
+  },
+  {
+   "skor": "4-0",
+   "p": 7.2
+  }
+ ],
+ "ilk_yari_0_0": 22.1,
+ "ev_ilk_gol_30dk_once": 50.7,
+ "dep_bir_an_onde": 22.0,
+ "karsilikli_gol": 49.3,
+ "ust_2_5": 67.3,
+ "senaryolar": {
+  "ev_ilk": {
+   "p": 62.2,
+   "kosullu": {
+    "ev_galibiyet": 91.4,
+    "beraberlik": 6.9,
+    "dep_galibiyet": 1.7
+   }
+  },
+  "golsuz": {
+   "p": 22.3,
+   "kosullu": {
+    "ev_galibiyet": 64.7,
+    "beraberlik": 26.5,
+    "dep_galibiyet": 8.7
+   }
+  },
+  "dep_ilk": {
+   "p": 15.6,
+   "kosullu": {
+    "ev_galibiyet": 51.2,
+    "beraberlik": 26.4,
+    "dep_galibiyet": 22.4
+   }
+  }
+ },
+ "varsayimlar": [
+  "VARSAYIM: Süper Lig zirvesi; UCL 6 maç 10 puan, 12-12 averaj",
+  "Parc des Princes",
+  "GS: Barış Alper cezalı, Osimhen sakat",
+  "Ocak sonu Paris, ≈4–7°C, yağış olası: nötr",
+  "Form ağırlığı %25 (4 maç küçük örnek)"
+ ]
+}

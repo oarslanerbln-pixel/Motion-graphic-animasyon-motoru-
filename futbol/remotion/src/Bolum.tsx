@@ -71,7 +71,7 @@ const Big: React.FC<{ T: number; items: { t: string; at: number; c?: string }[];
           <div style={{ display: 'inline-block', position: 'relative', transform: 'skewX(-9deg)', padding: `${size * .04}px ${size * .22}px ${size * .1}px`, opacity: p > 0 ? 1 : 0 }}>
             <div style={{ position: 'absolute', inset: 0, background: bg, transform: `scaleX(${sp})`, transformOrigin: 'left', boxShadow: '0 14px 40px rgba(0,0,0,.45)' }} />
             <div style={{ position: 'relative', fontFamily: "'Unbounded'", fontWeight: 800, fontSize: size * .78, lineHeight: 1.05, color: fg, letterSpacing: -1,
-              transform: `translateX(${(1 - tp) * -60}px) skewX(9deg) skewX(-6deg)`, opacity: tp, textTransform: 'uppercase' }}>{it.t}</div></div></div>); }
+              transform: `translateX(${(1 - tp) * -60}px) skewX(9deg) skewX(-6deg)`, opacity: tp, textTransform: 'uppercase' }}>{String(it.t).toLocaleUpperCase('tr-TR')}</div></div></div>); }
       if (isK()) { const pp = eBack(cl(p * 1.2));
         return (<div key={i} style={{ marginBottom: size * .06 }}>
           <div style={{ display: 'inline-block', background: '#FBF8F1', padding: `${size * .02}px ${size * .14}px ${size * .06}px`, boxShadow: '4px 8px 18px rgba(60,40,10,.28)',
@@ -128,11 +128,14 @@ const Bg: React.FC<{ T: number; c1?: string; c2?: string }> = ({ T, c1, c2 }) =>
     // parlak kulüp rengi (ör. FB sarısı) altyazıyı boğmasın: geniş blok koyu renge, ince şerit parlak renge geçer
     const lum = (c?: string) => { const m = (c || '').match(/^#([0-9a-f]{6})$/i); if (!m) return 0; const n = parseInt(m[1], 16); return (.299 * (n >> 16) + .587 * ((n >> 8) & 255) + .114 * (n & 255)) / 255; };
     if (lum(c1) > .6 && c2 && lum(c2) < .5) [c1, c2] = [c2, c1];
-    const fade = vv ? { WebkitMaskImage: 'linear-gradient(180deg, #000 72%, transparent)', maskImage: 'linear-gradient(180deg, #000 72%, transparent)' } : {};
+    // siyah-beyaz kulüp (BJK): koyu blok zeminde kaybolur → geniş blok siyah-beyaz forma çubukları, ince şeritler beyaz/gri
+    const bw = lum(c1) < .15 && lum(c2) > .8;
+    const mk = bw ? 'linear-gradient(180deg, #000 55%, transparent 78%)' : 'linear-gradient(180deg, #000 72%, transparent)';   // çubuklar altyazı bandına inmesin
+    const fade = vv || bw ? { WebkitMaskImage: mk, maskImage: mk } : {};
     return (<AbsoluteFill style={{ background: '#070B14', overflow: 'hidden' }}>
-      <div style={{ ...fade, position: 'absolute', right: -200 + dx, top: -100, width: 900, height: hh, background: c1 || C1, transform: 'skewX(-18deg)', opacity: .85 }} />
+      <div style={{ ...fade, position: 'absolute', right: -200 + dx, top: -100, width: 900, height: hh, background: bw ? 'repeating-linear-gradient(90deg, #0B0B0B 0 64px, #EDEDED 64px 128px)' : (c1 || C1), transform: 'skewX(-18deg)', opacity: bw ? .5 : .85 }} />
       <div style={{ ...fade, position: 'absolute', right: 520 + dx, top: -100, width: 90, height: hh, background: c2 || C2, transform: 'skewX(-18deg)', opacity: .9 }} />
-      <div style={{ ...fade, position: 'absolute', right: 640 + dx, top: -100, width: 26, height: hh, background: GOLD, transform: 'skewX(-18deg)' }} />
+      <div style={{ ...fade, position: 'absolute', right: 640 + dx, top: -100, width: 26, height: hh, background: bw ? '#8C8C8C' : GOLD, transform: 'skewX(-18deg)' }} />
       <AbsoluteFill style={{ backgroundImage: 'repeating-linear-gradient(115deg, rgba(255,255,255,.04) 0 2px, transparent 2px 16px)', backgroundPosition: `${sh}px 0` }} /></AbsoluteFill>); }
   return (<AbsoluteFill style={{ background: `radial-gradient(circle at ${70 + 6 * Math.sin(T * .4)}% 30%, ${c1 || C1}66 0%, transparent 45%), radial-gradient(circle at 15% 85%, ${(c2 || c1 || C1)}44 0%, transparent 40%), ${NAVY}` }} />);
 };
@@ -161,7 +164,7 @@ const Captions: React.FC<{ D: any; T: number; V: boolean }> = ({ D, T, V }) => {
       <span style={isK() ? { background: '#FBF8F1', padding: '2px 18px', boxShadow: '3px 6px 12px rgba(60,40,10,.2)', display: 'inline-block', transform: `rotate(${k ? .6 : -.5}deg)` } : {}}>
       {l.map(i => { const w = s.words[i], on = T >= w.t0 && T < w.t1 + .05, past = T >= w.t1;
         if (isY()) return <span key={i} style={{ display: 'inline-block', margin: '0 .1em', padding: '0 .14em', background: on ? GOLD : 'transparent', color: on ? '#070B14' : '#FFFFFF',
-          opacity: on || past ? 1 : .55, transform: on ? 'skewX(-8deg) scale(1.06)' : 'none', textShadow: on ? 'none' : '0 3px 0 rgba(0,0,0,.7), 0 0 14px rgba(0,0,0,.6)', textTransform: 'uppercase' }}>{w.w}</span>;
+          opacity: on || past ? 1 : .55, transform: on ? 'skewX(-8deg) scale(1.06)' : 'none', textShadow: on ? 'none' : '0 3px 0 rgba(0,0,0,.7), 0 0 14px rgba(0,0,0,.6)', textTransform: 'uppercase' }}>{w.w.toLocaleUpperCase('tr-TR')}</span>;
         if (isK()) return <span key={i} style={{ display: 'inline-block', margin: '0 .12em', color: on ? C1 : '#17150F', opacity: on || past ? 1 : .4, textDecoration: on ? `underline 6px ${C1}` : 'none', textUnderlineOffset: 8 }}>{w.w}</span>;
         return <span key={i} style={{ color: on ? GOLD : past ? 'rgba(244,239,230,.92)' : 'rgba(244,239,230,.42)', display: 'inline-block', margin: '0 .16em',
           transform: on ? 'translateY(-3px) scale(1.04)' : 'none', textShadow: on ? '0 0 22px rgba(212,175,90,.45)' : '0 2px 10px rgba(0,0,0,.5)' }}>{w.w}</span>; })}

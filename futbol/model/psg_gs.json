@@ -1,0 +1,17 @@
+{
+  "mac": "PSG – Galatasaray · UEFA Şampiyonlar Ligi 8. (son) hafta · 27.01.2027 · Parc des Princes, Paris",
+  "ev": "Paris Saint-Germain", "dep": "Galatasaray",
+  "elo_ev": {"ort": 1990, "ss": 35, "kaynak": "VARSAYIM: doğrulanmış ClubElo yok; üst üste iki UCL şampiyonu (2025, 2026), bu sezon ilk sıralarda"},
+  "elo_dep": {"ort": 1730, "ss": 40, "kaynak": "VARSAYIM: Süper Lig zirvesi; UCL 6 maç 10 puan, 12-12 averaj"},
+  "ev_avantaji_elo": {"min": 55, "max": 85, "not": "Parc des Princes"},
+  "lig_ort_gol_takim": 1.5, "toplam_gol_onsel": 3.0,
+  "form": {
+    "ev":  {"mac": 6, "atilan": 14, "yenilen": 6, "kaynak": "VARSAYIM: ayrıntılı skorlar doğrulanmadı; 6. hafta Aston Villa 1-1"},
+    "dep": {"mac": 6, "atilan": 12, "yenilen": 12, "kaynak": "Galatasaray 6 maç: 12-12 (Sporx/Yeniçağ)"}
+  },
+  "form_agirligi": 0.25,
+  "eksik_etkisi": {"ev_gol_carpani": 1.0, "dep_gol_carpani": 0.92, "not": "GS: Barış Alper cezalı, Osimhen sakat"},
+  "hava": {"not": "Ocak sonu Paris, ≈4–7°C, yağış olası: nötr"},
+  "oyun_durumu": {"geride_atak": 1.15, "onde_atak": 1.05, "ikinci_yari_payi": 0.55},
+  "sim": 100000, "tohum": 48
+}
