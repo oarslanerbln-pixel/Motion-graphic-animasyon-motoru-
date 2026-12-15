@@ -69,10 +69,10 @@ function playEval(ep: EP, pl: Play, T: number) {
 // ---------- saha dokusu (canvas: şeritler + gürültü + çizgiler) ----------
 const pitchTex = () => {
   const S = 28, M = 6, c = document.createElement('canvas'); c.width = (PW + 2 * M) * S; c.height = (PH + 2 * M) * S; const g = c.getContext('2d')!;
-  for (let i = 0; i < Math.ceil((PW + 2 * M) / 5.25); i++) { g.fillStyle = i % 2 ? '#1E5A2A' : '#246832'; g.fillRect(i * 5.25 * S, 0, 5.25 * S + 1, c.height); }
+  for (let i = 0; i < Math.ceil((PW + 2 * M) / 5.25); i++) { g.fillStyle = i % 2 ? '#277A38' : '#2E8840'; g.fillRect(i * 5.25 * S, 0, 5.25 * S + 1, c.height); }
   let a = 9; const r = () => (a = (a * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 90000; i++) { const x = r() * c.width, y = r() * c.height, l = .3 + r() * .8; g.fillStyle = `rgba(${r() < .5 ? '0,0,0' : '160,220,150'},${.04 + r() * .05})`; g.fillRect(x, y, 1.2, l * S * .25); }
-  const grd = g.createRadialGradient(c.width / 2, c.height / 2, 0, c.width / 2, c.height / 2, c.width * .6); grd.addColorStop(0, 'rgba(255,255,255,0)'); grd.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = grd; g.fillRect(0, 0, c.width, c.height);
+  const grd = g.createRadialGradient(c.width / 2, c.height / 2, 0, c.width / 2, c.height / 2, c.width * .6); grd.addColorStop(0, 'rgba(255,255,255,0)'); grd.addColorStop(1, 'rgba(0,0,0,.1)'); g.fillStyle = grd; g.fillRect(0, 0, c.width, c.height);
   g.strokeStyle = 'rgba(245,248,240,.92)'; g.lineWidth = .13 * S; const m = (v: number) => (v + M) * S;
   g.strokeRect(m(0), m(0), PW * S, PH * S); g.beginPath(); g.moveTo(m(PW / 2), m(0)); g.lineTo(m(PW / 2), m(PH)); g.stroke();
   g.beginPath(); g.arc(m(PW / 2), m(PH / 2), 9.15 * S, 0, 7); g.stroke(); g.fillStyle = 'rgba(245,248,240,.92)';
@@ -153,15 +153,15 @@ const Scene: React.FC<{ ep: EP; play: Play; gltf: any; title?: string; steps?: [
 
   const gold = '#D4AF5A';
   return (<>
-    <color attach="background" args={['#05070C']} />
-    <fog attach="fog" args={['#05070C', 120, 300]} />
-    <hemisphereLight args={['#B8C8FF', '#0A1408', .35]} />
-    <directionalLight position={[-30, 70, 40]} intensity={2.2} castShadow shadow-mapSize={[4096, 4096]} shadow-bias={-.0004}
+    <color attach="background" args={['#1B2638']} />
+    <fog attach="fog" args={['#1B2638', 160, 380]} />
+    <hemisphereLight args={['#DCE6FF', '#2A3A24', 1.0]} />
+    <directionalLight position={[-30, 70, 40]} intensity={2.5} castShadow shadow-mapSize={[4096, 4096]} shadow-bias={-.0004}
       shadow-camera-left={-70} shadow-camera-right={70} shadow-camera-top={50} shadow-camera-bottom={-50} shadow-camera-near={10} shadow-camera-far={200} shadow-radius={3} />
-    <directionalLight position={[40, 25, -60]} intensity={1.1} color={'#CFE0FF'} />
+    <directionalLight position={[40, 25, -60]} intensity={1.4} color={'#CFE0FF'} />
     <spotLight position={[60, 55, -50]} angle={.6} penumbra={.8} intensity={1800} distance={0} decay={1.4} color={'#FFF1DA'} />
     {/* zemin + saha */}
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -.02, 0]} receiveShadow><planeGeometry args={[400, 300]} /><meshStandardMaterial color={'#070A0E'} roughness={1} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -.02, 0]} receiveShadow><planeGeometry args={[400, 300]} /><meshStandardMaterial color={'#1A2330'} roughness={1} /></mesh>
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[PW + 12, PH + 12]} /><meshStandardMaterial map={tex} roughness={.82} /></mesh>
     {/* kaleler */}
     {[-1, 1].map(s => (<group key={s} position={[s * PW / 2, 0, 0]}>
@@ -193,7 +193,15 @@ const Scene: React.FC<{ ep: EP; play: Play; gltf: any; title?: string; steps?: [
       const a = Easing.out(Easing.cubic)(z.a), pulse = .5 + .5 * Math.sin(T * 3.2);
       return (<group key={'z' + i} position={[cx, .05, cz]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} scale={[a, a, 1]}><planeGeometry args={[w, d]} /><meshBasicMaterial map={zoneTex} color={z.col || '#7FE3FF'} transparent opacity={(.35 + .2 * pulse) * a} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></mesh>
-        {z.t && <sprite position={[0, 2.2, 0]} scale={[zoneLabel(z.t).ar * 1.9 * pc.position.distanceTo(new THREE.Vector3(cx, 0, cz)) / 46, 1.9 * pc.position.distanceTo(new THREE.Vector3(cx, 0, cz)) / 46, 1]}><spriteMaterial map={zoneLabel(z.t).t} transparent depthTest={false} opacity={a} toneMapped={false} /></sprite>}
+        {z.t && (() => { // etiket kadrajdan taşmasın: bölge içinde ekrana en iyi sığan noktayı seç
+          const zt = zoneLabel(z.t); let best: number[] = [0, 0], bs = -1e9;
+          for (const fx of [0, .25, -.25, .4, -.4]) for (const fz of [0, .3, -.3]) {
+            const q = new THREE.Vector3(cx + fx * w, 1.2, cz + fz * d).project(pc), k = 1.9 * pc.position.distanceTo(new THREE.Vector3(cx + fx * w, 0, cz + fz * d)) / 46;
+            const hw = zt.ar * k * .5 / (2 * Math.tan(pc.fov * Math.PI / 360) * pc.position.distanceTo(new THREE.Vector3(cx + fx * w, 1.2, cz + fz * d))) * 2 / pc.aspect;
+            const sc = -Math.max(0, Math.abs(q.x) + hw - .92) * 10 - Math.max(0, Math.abs(q.y) - .6) * 10 - (Math.abs(fx) + Math.abs(fz)) * .5 + (q.z < 1 ? 0 : -99);
+            if (sc > bs) { bs = sc; best = [fx * w, fz * d]; } }
+          const kk = 1.9 * pc.position.distanceTo(new THREE.Vector3(cx + best[0], 0, cz + best[1])) / 46;
+          return <sprite position={[best[0], 1.2, best[1]]} scale={[zt.ar * kk, kk, 1]}><spriteMaterial map={zt.t} transparent depthTest={false} opacity={a * hudClear(...(([v]) => [v.x, v.y])([new THREE.Vector3(cx + best[0], 1.2, cz + best[1]).project(pc)]) as [number, number])} toneMapped={false} /></sprite>; })()}
       </group>); })}
     {/* pas yayları (ışıklı tüp) ve koşu okları */}
     {S.trails.map((tr, i) => { const fade = tr.age > 0 ? cl(1 - tr.age / 2.2) : 1; if (fade <= 0 || tr.p <= .01) return null;
@@ -214,7 +222,7 @@ const Scene: React.FC<{ ep: EP; play: Play; gltf: any; title?: string; steps?: [
     <EffectComposer multisampling={0}>
       <SMAA />
       <Bloom intensity={.9} luminanceThreshold={.7} luminanceSmoothing={.2} mipmapBlur />
-      <Vignette offset={.3} darkness={.7} />
+      <Vignette offset={.5} darkness={.3} />
       <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={.25} />
     </EffectComposer>
   </>);
@@ -231,8 +239,8 @@ export const Taktik3D: React.FC<{ ep: EP; play: Play; title?: string; kick?: str
     Promise.all([new GLTFLoader().loadAsync(staticFile('models/Xbot.glb')), fonts])
     .then(([g]) => { setG(g); continueRender(h); }).catch(e => { console.error(e); continueRender(h); }); }, [h]);
   const tIn = interpolate(f, [8, 26], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-  return (<AbsoluteFill style={{ background: '#05070C' }}>
-    <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}>
+  return (<AbsoluteFill style={{ background: '#1B2638' }}>
+    <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.2 }}>
       {gltf && <Scene ep={ep} play={play} gltf={gltf} />}
     </ThreeCanvas>
     {bar && (() => { const v = Math.max(0, f / fps - (play.lead ?? .6)), RV = remap(play, v), secs = Math.floor((bar.min || 0) * 60 + RV.tp), mm = Math.floor(secs / 60), ss = String(secs % 60).padStart(2, '0');

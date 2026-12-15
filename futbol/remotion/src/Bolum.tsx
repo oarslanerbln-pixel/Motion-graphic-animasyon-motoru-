@@ -270,7 +270,7 @@ const Clip = ({ D, S, ep, V, name }) => {
   return (<AbsoluteFill style={{ background: NAVY }}>
     {c ? <Vid src={staticFile(`${ep}/${c.file}`)} startFrom={Math.max(0, Math.round((S.t0 - c.t0) * FPS))} V={V} />
       : <Glow c1={D.home.c1} T={T} />}
-    {!isK() && <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(11,19,36,.75) 0%, rgba(11,19,36,0) 30%)' }} />}
+    {!isK() && <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(11,19,36,.55) 0%, rgba(11,19,36,0) 24%)' }} />}
     <Big T={T} items={[{ t: S.title, at: S.t0 + .15 }]} size={V ? 80 : 74} y={V ? 190 : 120} x={V ? 60 : 110} />
     <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 310 : 225, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
       {S.steps.map(([si, lab], i) => <Chip key={i} T={T} at={D.segs[si].t0 - .1} text={`${i + 1} · ${lab}`} c={i === cur ? GOLD : MUTE} />)}
