@@ -21,13 +21,16 @@ const out = path.join(ROOT, 'futbol', 'remotion', 'public', ep); fs.mkdirSync(ou
 // varlıklar
 const src = path.join(ROOT, 'futbol', 'assets', 'broll', ep);
 if (fs.existsSync(src)) for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(out, f));
+fs.mkdirSync(path.join(ROOT, 'futbol', 'remotion', 'public', 'models'), { recursive: true });
+for (const f of ['Xbot.glb']) { const m = path.join(ROOT, 'out', 'models', f); if (fs.existsSync(m)) fs.copyFileSync(m, path.join(ROOT, 'futbol', 'remotion', 'public', 'models', f)); }
 const mix = path.join(ROOT, 'out', ep, 'mix.wav'); if (fs.existsSync(mix)) fs.copyFileSync(mix, path.join(out, 'mix.wav'));
 const clips = {};
 for (const f of fs.existsSync(path.join(ROOT, 'out', 'clips', ep)) ? fs.readdirSync(path.join(ROOT, 'out', 'clips', ep)) : []) {
   const m = f.match(/^(.+)_(\d+\.?\d*)_(\d+\.?\d*)\.mp4$/); if (!m) continue;
   fs.copyFileSync(path.join(ROOT, 'out', 'clips', ep, f), path.join(out, f)); clips[m[1]] = { file: f, t0: +m[2], t1: +m[3] };
 }
-const data = { ep, dur, segs, v2, clips, home: EP.home, away: EP.away, kicker: EP.kicker, infoLine: EP.infoLine, brand: EP.brand };
+const sc = (EP.scenes || []).find(x => x.type === 'scenplay');
+const data = { ep, dur, segs, v2, clips, home: EP.home, away: EP.away, lineup: EP.lineup, opp: EP.opp, cold: EP.cold, plays: sc ? sc.items.map(i => ({ t: i.t, tab: i.tab, play: i.play })) : [], kicker: EP.kicker, infoLine: EP.infoLine, brand: EP.brand };
 fs.writeFileSync(path.join(out, 'ep.json'), JSON.stringify(data));
 // fontlar
 const fd = path.join(ROOT, 'futbol', 'remotion', 'public', 'fonts'); fs.mkdirSync(fd, { recursive: true });
