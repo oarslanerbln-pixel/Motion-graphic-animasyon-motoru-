@@ -1,6 +1,8 @@
 import React from 'react';
 import { AbsoluteFill, Composition, Sequence, staticFile, useCurrentFrame, interpolate } from 'remotion';
 import { Bolum } from './Bolum';
+import { Stadyum } from './three/Stadyum';
+import { Sinematik, SINEMATIK_DUR } from './three/Sinematik';
 const meta = async ({ props }) => {
   const data = await (await fetch(staticFile(`${props.ep}/ep.json`))).json();
   return { durationInFrames: Math.ceil(data.dur * 30), props: { ...props, data } };
@@ -29,4 +31,7 @@ export const Root: React.FC = () => (<>
     defaultProps={{ ep: 'ts_jab', data: null, vertical: true }} calculateMetadata={meta} />
   <Composition id="Kesit" component={Kesit} width={1080} height={1920} fps={30} durationInFrames={300}
     defaultProps={{ ep: 'ts_jab', data: null, from: 0, to: 10 }} calculateMetadata={metaKesit} />
-</>);
+    <Composition id="Sinematik" component={Sinematik} durationInFrames={SINEMATIK_DUR} fps={30} width={1920} height={1080} defaultProps={{ ep: 'fb_vil' }} />
+    <Composition id="SinematikDikey" component={Sinematik} durationInFrames={SINEMATIK_DUR} fps={30} width={1080} height={1920} defaultProps={{ ep: 'fb_vil' }} />
+    <Composition id="Stadyum3D" component={Stadyum} durationInFrames={255} fps={30} width={1920} height={1080} defaultProps={{}} />
+  </>);
