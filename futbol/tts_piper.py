@@ -15,6 +15,7 @@ Ses zinciri (kit §3'ün TTS'e uyarlanmış hafif hâli): 48 kHz'e çıkarma, hi
 deesser, yumuşak kompresör, çok kısa oda yankısı, limiter.
 """
 import argparse, json, re, subprocess, sys
+import sys as _s; _s.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent)); import eplib
 from pathlib import Path
 import numpy as np
 
@@ -23,10 +24,7 @@ SR = 48000
 VOICE = {'A': ('fahrettin', 1.12, .6, .75), 'T': ('fettah', 1.10, .65, .8)}   # ASR ölçümüyle seçildi (Whisper eşleşme: yavaş = daha anlaşılır)   # model, length_scale(yavaşlık), noise, noise_w
 
 def load_segs(ep):
-    js = (ROOT / 'futbol' / 'data' / f'{ep}.js').read_text(encoding='utf-8')
-    block = js[js.index('segs:'):js.index('],', js.index('segs:'))]
-    return [(m.group(1), m.group(2).replace("\\'", "'"))
-            for m in re.finditer(r"spk:\s*'(\w)',\s*text:\s*'((?:[^'\\]|\\.)*)'", block)]
+    return eplib.load_segs(ep)   # ortak yükleyici: futbol/ep.mjs (şablonlar + güncel değerler)
 
 def norm(t):
     """Okunuş düzeltmeleri: yabancı isimler Türkçe okunuşa, işaretler sözcüğe."""

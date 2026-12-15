@@ -10,6 +10,7 @@ Referans kayıtların kullanım hakkı bizde olmalı (ör. CC0 Piper çıktısı
 Gerekli ağ: huggingface.co (+ cdn-lfs / xethub) ilk indirmede.
 """
 import argparse, json, re, subprocess, sys, time
+import sys as _s; _s.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent)); import eplib
 from pathlib import Path
 import numpy as np
 
@@ -19,10 +20,7 @@ STYLE = {'A': dict(exaggeration=.45, cfg_weight=.5, temperature=.7),    # sakin 
          'T': dict(exaggeration=.65, cfg_weight=.4, temperature=.8)}    # canlı tribün
 
 def load_segs(ep):
-    js = (ROOT / 'futbol' / 'data' / f'{ep}.js').read_text(encoding='utf-8')
-    block = js[js.index('segs:'):js.index('],', js.index('segs:'))]
-    return [(m.group(1), m.group(2).replace("\\'", "'"))
-            for m in re.finditer(r"spk:\s*'(\w)',\s*text:\s*'((?:[^'\\]|\\.)*)'", block)]
+    return eplib.load_segs(ep)   # ortak yükleyici: futbol/ep.mjs (şablonlar + güncel değerler)
 
 def norm(t):
     for a, b in {'Vlahović': 'Vlahoviç', 'Zlatanović': 'Zlatanoviç', 'Saint-Gilloise': 'Sen Jilvaz', 'Crystal Palace': 'Kristal Pelıs',

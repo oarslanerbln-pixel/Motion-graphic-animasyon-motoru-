@@ -7,15 +7,14 @@ her blok en fazla 2 satır × 42 karakter.
     python3 futbol/srt.py --ep pilot_bjk_hbs   → out/<ep>/<ep>.tr.srt
 """
 import argparse, json, re
+import sys as _s; _s.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent)); import eplib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VOW = re.compile(r'[aeıioöuüâîûAEIİOÖUÜÂÎÛ]')
 
 def segs(ep):
-    js = (ROOT / 'futbol' / 'data' / f'{ep}.js').read_text(encoding='utf-8')
-    block = js[js.index('segs:'):js.index('],', js.index('segs:'))]
-    return [m.group(2).replace("\\'", "'") for m in re.finditer(r"spk:\s*'(\w)',\s*text:\s*'((?:[^'\\]|\\.)*)'", block)]
+    return [t for _, t in eplib.load_segs(ep)]
 
 def tl(ep):
     t = (ROOT / 'futbol' / 'data' / f'{ep}_tl.js').read_text()

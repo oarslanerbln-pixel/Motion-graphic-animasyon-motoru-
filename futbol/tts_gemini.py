@@ -15,6 +15,7 @@ ya da GEMINI_API_KEY ortam değişkeni.
     python3 futbol/tts_gemini.py --ep gs_aek_uzun --only 3,7     # tek replikleri yeniden üret (önbelleği sil)
 """
 import argparse, base64, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+import sys as _s; _s.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent)); import eplib
 from pathlib import Path
 import numpy as np
 from difflib import SequenceMatcher
@@ -143,10 +144,7 @@ def syl_w(t):
     return w + .6 * len(re.findall(r'[,;:]', t)) + .8 * len(re.findall(r'[.?!]', t[:-1]))
 
 def load_segs(ep):
-    js = (ROOT / 'futbol' / 'data' / f'{ep}.js').read_text(encoding='utf-8')
-    block = js[js.index('segs:'):js.index('],', js.index('segs:'))]
-    return [(m.group(1), m.group(2).replace("\\'", "'"))
-            for m in re.finditer(r"spk:\s*'(\w)',\s*text:\s*'((?:[^'\\]|\\.)*)'", block)]
+    return eplib.load_segs(ep)   # ortak yükleyici: futbol/ep.mjs (şablonlar + güncel değerler)
 
 def synth(text, spk, model, style=True, voice=None, retries=4):
     v, st = PERSONA[spk]

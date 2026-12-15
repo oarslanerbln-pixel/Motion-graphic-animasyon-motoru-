@@ -1,11 +1,10 @@
 // Remotion hazırlığı: data/<ep>.js + <ep>_tl.js → public/<ep>/ep.json (+ kelime zamanları), ses, görseller, klipler
 //   node futbol/remotion/prep.mjs --ep ts_jab
-import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
+import fs from 'node:fs'; import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const ep = (process.argv[process.argv.indexOf('--ep') + 1]) || 'ts_jab';
-const ctx = { window: {} }; vm.createContext(ctx);
-for (const f of [`futbol/data/${ep}.js`, `futbol/data/${ep}_tl.js`]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx);
-const EP = ctx.window.EP, TL = ctx.window.TL;
+import { loadEP } from '../ep.mjs';
+const { EP, TL } = loadEP(ep);   // ortak yükleyici: şablon cümleler + data/<ep>_guncel.json
 const VOW = /[aeıioöuüâîûAEIİOÖUÜÂÎÛ]/g, syl = w => Math.max(1, (w.match(VOW) || []).length);
 const segs = EP.segs.map((s, i) => {
   const t0 = TL[i].t0, t1 = TL[i].t1, ws = s.text.split(/\s+/).filter(Boolean);

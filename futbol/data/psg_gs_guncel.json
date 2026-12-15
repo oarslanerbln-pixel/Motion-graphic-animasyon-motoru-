@@ -1,0 +1,793 @@
+{
+ "durum": "onaylı",
+ "toplandi": "2026-12-15T19:20",
+ "kontrol": [
+  "tr.eksikler: \"davinson sanchez\" yalnız bir kaynakta",
+  "tr.eksikler: \"davinson sánchez\" yalnız bir kaynakta",
+  "tr.eksikler: \"günay güvenç\" yalnız bir kaynakta",
+  "tr.eksikler: \"rafael leao\" yalnız bir kaynakta",
+  "tr.eksikler: \"rafael leão\" yalnız bir kaynakta",
+  "rakip.eksikler: \"alessandro longoni\" yalnız bir kaynakta",
+  "rakip.eksikler: \"fabián ruiz\" yalnız bir kaynakta",
+  "rakip.eksikler: \"senny mayulu\" yalnız bir kaynakta"
+ ],
+ "kaynaklar": [
+  "101greatgoals.com",
+  "365scores.com",
+  "aa.com.tr",
+  "ajansspor.com",
+  "beinsports.com.tr",
+  "bolavip.com",
+  "canal-supporters.com",
+  "dha.com.tr",
+  "fanatik.com.tr",
+  "footystats.org",
+  "fotmob.com",
+  "fotomac.com.tr",
+  "futbol24.com",
+  "galatasaray.org",
+  "galatasarayfan.com",
+  "goal.com",
+  "habercitv.com.tr",
+  "haberler.com",
+  "haberport.com",
+  "haberton.com",
+  "haberturk.com",
+  "hurriyet.com.tr",
+  "lalertefoot.com",
+  "laliga.com",
+  "ligue1.com",
+  "milliyet.com.tr",
+  "nbcsports.com",
+  "playmakerstats.com",
+  "psg.fr",
+  "sportsdunia.com",
+  "statmuse.com",
+  "tff.org",
+  "the-goalpost.com",
+  "tips.gg",
+  "tntsports.co.uk",
+  "tribuna.com",
+  "uefa.com",
+  "usakhabergazetesi.com.tr",
+  "vi.nl",
+  "washingtonpost.com",
+  "whoscored.com",
+  "wikipedia.org",
+  "yenisafak.com",
+  "youtube.com"
+ ],
+ "degerler": {
+  "tr": {
+   "ad": "Galatasaray",
+   "turnuva_puan": 10,
+   "turnuva_sira": 12,
+   "turnuva_mac": 6,
+   "galibiyet": 3,
+   "beraberlik": 1,
+   "maglubiyet": 2,
+   "atilan": 12,
+   "yenilen": 12,
+   "lig_sira": 1,
+   "lig_puan": 38,
+   "son5": [
+    {
+     "tarih": "2026-12-12",
+     "rakip": "Eyüpspor",
+     "ic_dis": "dış",
+     "skor": "4-0",
+     "turnuva": "Süper Lig"
+    },
+    {
+     "tarih": "2026-12-08",
+     "rakip": "AEK",
+     "ic_dis": "dış",
+     "skor": "3-3",
+     "turnuva": "UCL"
+    },
+    {
+     "tarih": "2026-12-04",
+     "rakip": "Çaykur Rizespor",
+     "ic_dis": "iç",
+     "skor": "3-2",
+     "turnuva": "Süper Lig"
+    },
+    {
+     "tarih": "2026-11-30",
+     "rakip": "Beşiktaş",
+     "ic_dis": "dış",
+     "skor": "1-1",
+     "turnuva": "Süper Lig"
+    },
+    {
+     "tarih": "2026-11-21",
+     "rakip": "Samsunspor",
+     "ic_dis": "iç",
+     "skor": "2-1",
+     "turnuva": "Süper Lig"
+    }
+   ],
+   "eksikler": [
+    {
+     "oyuncu": "Victor Osimhen",
+     "neden": "sakat",
+     "not": "Diz ameliyatı, dönüş tarihi belirsiz"
+    },
+    {
+     "oyuncu": "Rafael Leao",
+     "neden": "sakat",
+     "not": "Kas sakatlığı"
+    },
+    {
+     "oyuncu": "Davinson Sanchez",
+     "neden": "cezalı",
+     "not": "Süper Lig'de sarı kart cezalısı"
+    },
+    {
+     "oyuncu": "Barış Alper Yılmaz",
+     "neden": "cezalı",
+     "not": "Şampiyonlar Ligi'nde kırmızı kart cezalısı"
+    },
+    {
+     "oyuncu": "Günay Güvenç",
+     "neden": "cezalı",
+     "not": "Şampiyonlar Ligi'nde kırmızı kart cezalısı"
+    }
+   ],
+   "teknik_direktor": null
+  },
+  "rakip": {
+   "ad": "Paris Saint-Germain",
+   "turnuva_puan": 14,
+   "turnuva_sira": 3,
+   "turnuva_mac": 6,
+   "galibiyet": 4,
+   "beraberlik": 2,
+   "maglubiyet": 0,
+   "atilan": 23,
+   "yenilen": 8,
+   "lig_sira": 1,
+   "lig_puan": 35,
+   "son5": [
+    {
+     "tarih": "2026-12-12",
+     "rakip": "Paris FC",
+     "ic_dis": "iç",
+     "skor": "2-0",
+     "turnuva": "Ligue 1"
+    },
+    {
+     "tarih": "2026-12-08",
+     "rakip": "Aston Villa",
+     "ic_dis": "dış",
+     "skor": "1-1",
+     "turnuva": "UCL"
+    },
+    {
+     "tarih": "2026-12-04",
+     "rakip": "Toulouse",
+     "ic_dis": "dış",
+     "skor": "2-0",
+     "turnuva": "Ligue 1"
+    },
+    {
+     "tarih": "2026-11-25",
+     "rakip": "AS Roma",
+     "ic_dis": "iç",
+     "skor": "2-2",
+     "turnuva": "UCL"
+    },
+    {
+     "tarih": "2026-11-03",
+     "rakip": "Villarreal",
+     "ic_dis": "dış",
+     "skor": "6-0",
+     "turnuva": "UCL"
+    }
+   ],
+   "eksikler": [
+    {
+     "oyuncu": "Khvicha Kvaratskhelia",
+     "neden": "sakat",
+     "not": "Çapraz bağ"
+    },
+    {
+     "oyuncu": "Désiré Doué",
+     "neden": "sakat",
+     "not": "Çapraz bağ"
+    },
+    {
+     "oyuncu": "Lucas Beraldo",
+     "neden": "sakat",
+     "not": "Baldır"
+    },
+    {
+     "oyuncu": "Alessandro Longoni",
+     "neden": "sakat",
+     "not": "Uyluk"
+    },
+    {
+     "oyuncu": "Senny Mayulu",
+     "neden": "cezalı",
+     "not": "Ligue 1'de kırmızı kart cezalısı"
+    }
+   ],
+   "teknik_direktor": null
+  },
+  "istatistik": [
+   {
+    "baslik": "Şampiyonlar Ligi Atılan Gol",
+    "tr": 12,
+    "rakip": 23,
+    "birim": "gol",
+    "kapsam": "Şampiyonlar Ligi",
+    "kaynak": "TNT Sports",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Şampiyonlar Ligi Yenilen Gol",
+    "tr": 12,
+    "rakip": 8,
+    "birim": "gol",
+    "kapsam": "Şampiyonlar Ligi",
+    "kaynak": "TNT Sports",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Ligde Atılan Gol",
+    "tr": 37,
+    "rakip": 31,
+    "birim": "gol",
+    "kapsam": "Kendi Ligleri",
+    "kaynak": "TFF / Ligue 1",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Ligde Yenilen Gol",
+    "tr": 19,
+    "rakip": 12,
+    "birim": "gol",
+    "kapsam": "Kendi Ligleri",
+    "kaynak": "TFF / Ligue 1",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Şampiyonlar Ligi Galibiyet",
+    "tr": 3,
+    "rakip": 4,
+    "birim": "maç",
+    "kapsam": "Şampiyonlar Ligi",
+    "kaynak": "TNT Sports",
+    "dogrulama": "tek kaynak"
+   }
+  ],
+  "ilginc": [
+   {
+    "bilgi": "PSG, 2025-26 sezonunda Şampiyonlar Ligi finalinde Arsenal'i yenerek kupayı kazanmış ve unvanını koruyan son şampiyon olarak bu turnuvada mücadele etmektedir.",
+    "kaynak": "101 Great Goals"
+   },
+   {
+    "bilgi": "Galatasaray, Şampiyonlar Ligi'ndeki son maçında AEK deplasmanında 3-3 berabere kalırken, maçın 90+8. dakikasında yaşanan gerginlikler sonucu iki oyuncusu (Barış Alper Yılmaz ve Günay Güvenç) aynı dakikada kırmızı kart görmüştür.",
+    "kaynak": "Habertürk"
+   },
+   {
+    "bilgi": "PSG, bu sezon Ligue 1'de şu ana kadar duran toptan (penaltılar hariç) kalesinde hiç gol görmeyen iki takımdan biridir.",
+    "kaynak": "PSG.FR"
+   }
+  ],
+  "son_karsilasma": [
+   {
+    "tarih": "2019-12-11",
+    "skor": "5-0",
+    "turnuva": "UEFA Şampiyonlar Ligi"
+   },
+   {
+    "tarih": "2019-10-01",
+    "skor": "0-1",
+    "turnuva": "UEFA Şampiyonlar Ligi"
+   }
+  ],
+  "_model": "gemini-3.1-pro-preview",
+  "_aramalar": [
+   "\"Paris Saint-Germain\" match results November 2026",
+   "PSG Galatasaray aralarındaki maçlar",
+   "\"Galatasaray\" Champions League standings 2026-2027",
+   "Galatasaray sakat cezalı oyuncular Aralık 2026",
+   "Galatasaray maç sonuçları 2026 Aralık",
+   "PSG results December 2026",
+   "PSG blessés suspendus décembre 2026",
+   "\"Paris Saint-Germain\" Champions League standings 2026-2027",
+   "\"Galatasaray\" Süper Lig puan durumu Aralık 2026",
+   "\"Paris Saint-Germain\" Ligue 1 standings December 2026"
+  ],
+  "_not": "İstenen bilgileri 15 Aralık 2026 tarihindeki en güncel verilere dayanarak aşağıda sunuyorum:\n\n**1. Takımların Güncel Durumu (Şampiyonlar Ligi ve Kendi Ligleri)**\n*Galatasaray:*\n*   **Şampiyonlar Ligi (UCL):** 12. sıra, 10 puan. Oynanan maç: 6 (3 Galibiyet, 1 Beraberlik, 2 Mağlubiyet). Attığı gol: 12, Yediği gol: 12. *(Kaynak: TNT Sports / Futbol24, Aralık 2026)*\n*   **Süper Lig:** 1. sıra, 38 puan. Oynanan maç: 15 (12 Galibiyet, 2 Beraberlik, 1 Mağlubiyet). Attığı gol: 37, Yediği gol: 19. *(Kaynak: TFF / beIN Sports / Milliyet, 14 Aralık 2026)*\n\n*Paris Saint-Germain (PSG):*\n*   **Şampiyonlar Ligi (UCL):** 3. sıra, 14 puan. Oynanan maç: 6 (4 Galibiyet, 2 Beraberlik, 0 Mağlubiyet). Attığı gol: 23, Yediği gol: 8. *(Kaynak: Voetbal International / TNT Sports, Aralık 2026)*\n*   **Ligue 1:** 1. sıra, 35 puan. Oynanan maç: 14 (11 Galibiyet, 2 Beraberlik, 1 Mağlubiyet). Attığı gol: 31, Yediği gol: 12. *(Kaynak: Ligue 1 Resmi Sitesi / Goal.com, 13 Aralık 2026)*\n\n**2. Tüm Kulvarlarda Son 5 Maç (En Yeni Önce)**\n*Galatasaray:*\n*   Eyüpspor 0 - 4 Galatasaray *(Süper Lig, 12 Aralık 2026 - Kaynak: Haberci TV)*\n*   AEK 3 - 3 Galatasaray *(UCL, 8 Aralık 2026 - Kaynak: Habertürk)*\n*   Galatasaray 3 - 2 Çaykur Rizespor *(Süper Lig, 4 Aralık 2026 - Kaynak: beIN Sports)*\n*   Beşiktaş 1 - 1 Galatasaray *(Süper Lig, 30 Kasım 2026 - Kaynak: beIN Sports)*\n*   Galatasaray 2 - 1 Samsunspor *(Süper Lig, 21 Kasım 2026 - Kaynak: beIN Sports)*\n\n*Paris Saint-Germain (PSG):*\n*   PSG 2 - 0 Paris FC *(Ligue 1, 12 Aralık 2026 - Kaynak: PSG.FR / StatMuse)*\n*   Aston Villa 1 - 1 PSG *(UCL, 8 Aralık 2026 - Kaynak: PSG.FR)*\n*   Toulouse 0 - 2 PSG *(Ligue 1, 4 Aralık 2026 - Kaynak: PSG.FR)*\n*   PSG 2 - 2 AS Roma *(UCL, 25 Kasım 2026 - Kaynak: 365Scores)*\n*   Villarreal 0 - 6 PSG *(UCL, 3 Kasım 2026 - Kaynak: PSG.FR)*\n\n**3. Sakat / Cezalı / Belirsiz Oyuncular**\n*Galatasaray:*\n*   **Victor Osimhen:** Sakat (Diz ameliyatı, dönüş tarihi belirsiz) *(Kaynak: Haberton, 15 Aralık 2026)*\n*   **Rafael Leao:** Sakat (Kas sakatlığı) *(Kaynak: Fotomaç, 11 Aralık 2026)*\n*   **Davinson Sanchez:** Cezalı (Süper Lig'de sarı kart cezalısı) *(Kaynak: Fotomaç, 11 Aralık 2026)*\n*   **Barış Alper Yılmaz:** Cezalı (Şampiyonlar Ligi'nde kırmızı kart cezalısı) *(Kaynak: Habertürk, 8 Aralık 2026)*\n*   **Günay Güvenç:** Cezalı (Şampiyonlar Ligi'nde kırmızı kart cezalısı) *(Kaynak: Haberler, 8 Aralık 2026)*\n\n*Paris Saint-Germain (PSG):*\n*   **Khvicha Kvaratskhelia:** Sakat (Çapraz bağ) *(Kaynak: Tribuna / L'Alerte Foot, 15 Aralık 2026)*\n*   **Désiré Doué:** Sakat (Çapraz bağ) *(Kaynak: Tribuna / L'Alerte Foot, 15 Aralık 2026)*\n*   **Lucas Beraldo:** Sakat (Baldır) *(Kaynak: Canal Supporters, 12 Aralık 2026)*\n*   **Alessandro Longoni:** Sakat (Uyluk) *(Kaynak: L'Alerte Foot, 12 Aralık 2026)*\n*   **Senny Mayulu:** Cezalı (Ligue 1'de kırmızı kart cezalısı) *(Kaynak: L'Alerte Foot, 12 Aralık 2026)*\n\n**4. Karşılaştırmalı İstatistikler (Adet Bazında)**\n*   **Şampiyonlar Ligi'nde Atılan Toplam Gol:** Galatasaray 12, PSG 23 *(Kaynak: TNT Sports, Aralık 2026)*\n*   **Şampiyonlar Ligi'nde Yenilen Toplam Gol:** Galatasaray 12, PSG 8 *(Kaynak: TNT Sports, Aralık 2026)*\n*   **Kendi Liglerinde Atılan Toplam Gol:** Galatasaray 37, PSG 31 *(Kaynak: TFF / Ligue 1, 14 Aralık 2026)*\n*   **Kendi Liglerinde Yenilen Toplam Gol:** Galatasaray 19, PSG 12 *(Kaynak: TFF / Ligue 1, 14 Aralık 2026)*\n*   **Şampiyonlar Ligi'nde Alınan Galibiyet Sayısı:** Galatasaray 3, PSG 4 *(Kaynak: TNT Sports, Aralık 2026)*\n\n**5. İlginç Bilgiler**\n*   **Son Şampiyon Sahada:** PSG, 2025-26 sezonunda Şampiyonlar Ligi finalinde Arsenal'i yenerek kupayı kazanmış ve unvanını koruyan son şampiyon olarak bu turnuvada mücadele etmektedir. *(Kaynak: 101 Great Goals, 2 Aralık 2026)*\n*   **Olaylı Son Maç:** Galatasaray, Şampiyonlar Ligi'ndeki son maçında AEK deplasmanında 3-3 berabere kalırken, maçın 90+8. dakikasında yaşanan gerginlikler sonucu iki oyuncusu (Barış Alper Yılmaz ve Günay Güvenç) aynı dakikada kırmızı kart görmüştür. *(Kaynak: Habertürk, 8 Aralık 2026)*\n*   **Duran Top Savunması:** PSG, bu sezon Ligue 1'de şu ana kadar duran toptan (penaltılar hariç) kalesinde hiç gol görmeyen iki takımdan biridir. *(Kaynak: PSG.FR, 11 Aralık 2026)*\n\n**6. İki Takımın Birbirine Karşı Son Resmi Maçları (H2H)**\n*   11 Aralık 2019: PSG 5 - 0 Galatasaray *(UEFA Şampiyonlar Ligi)*\n*   1 Ekim 2019: Galatasaray 0 - 1 PSG *(UEFA Şampiyonlar Ligi)*\n*(Kaynak: UEFA.com / FootyStats)*",
+  "hava": {
+   "durum": "tahmin yok (maça 43 gün var; Open-Meteo ≤16 gün)"
+  }
+ },
+ "ham": [
+  {
+   "tr": {
+    "ad": "Galatasaray",
+    "turnuva_puan": 10,
+    "turnuva_sira": 12,
+    "turnuva_mac": 6,
+    "galibiyet": 3,
+    "beraberlik": 1,
+    "maglubiyet": 2,
+    "atilan": 12,
+    "yenilen": 12,
+    "lig_sira": 1,
+    "lig_puan": 38,
+    "son5": [
+     {
+      "tarih": "2026-12-12",
+      "rakip": "Eyüpspor",
+      "ic_dis": "dış",
+      "skor": "4-0",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-12-08",
+      "rakip": "AEK",
+      "ic_dis": "dış",
+      "skor": "3-3",
+      "turnuva": "UCL"
+     },
+     {
+      "tarih": "2026-12-04",
+      "rakip": "Çaykur Rizespor",
+      "ic_dis": "iç",
+      "skor": "3-2",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-11-30",
+      "rakip": "Beşiktaş",
+      "ic_dis": "dış",
+      "skor": "1-1",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-11-21",
+      "rakip": "Samsunspor",
+      "ic_dis": "iç",
+      "skor": "2-1",
+      "turnuva": "Süper Lig"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Victor Osimhen",
+      "neden": "sakat",
+      "not": "Diz ameliyatı, dönüş tarihi belirsiz"
+     },
+     {
+      "oyuncu": "Rafael Leao",
+      "neden": "sakat",
+      "not": "Kas sakatlığı"
+     },
+     {
+      "oyuncu": "Davinson Sanchez",
+      "neden": "cezalı",
+      "not": "Süper Lig'de sarı kart cezalısı"
+     },
+     {
+      "oyuncu": "Barış Alper Yılmaz",
+      "neden": "cezalı",
+      "not": "Şampiyonlar Ligi'nde kırmızı kart cezalısı"
+     },
+     {
+      "oyuncu": "Günay Güvenç",
+      "neden": "cezalı",
+      "not": "Şampiyonlar Ligi'nde kırmızı kart cezalısı"
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "rakip": {
+    "ad": "Paris Saint-Germain",
+    "turnuva_puan": 14,
+    "turnuva_sira": 3,
+    "turnuva_mac": 6,
+    "galibiyet": 4,
+    "beraberlik": 2,
+    "maglubiyet": 0,
+    "atilan": 23,
+    "yenilen": 8,
+    "lig_sira": 1,
+    "lig_puan": 35,
+    "son5": [
+     {
+      "tarih": "2026-12-12",
+      "rakip": "Paris FC",
+      "ic_dis": "iç",
+      "skor": "2-0",
+      "turnuva": "Ligue 1"
+     },
+     {
+      "tarih": "2026-12-08",
+      "rakip": "Aston Villa",
+      "ic_dis": "dış",
+      "skor": "1-1",
+      "turnuva": "UCL"
+     },
+     {
+      "tarih": "2026-12-04",
+      "rakip": "Toulouse",
+      "ic_dis": "dış",
+      "skor": "2-0",
+      "turnuva": "Ligue 1"
+     },
+     {
+      "tarih": "2026-11-25",
+      "rakip": "AS Roma",
+      "ic_dis": "iç",
+      "skor": "2-2",
+      "turnuva": "UCL"
+     },
+     {
+      "tarih": "2026-11-03",
+      "rakip": "Villarreal",
+      "ic_dis": "dış",
+      "skor": "6-0",
+      "turnuva": "UCL"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Khvicha Kvaratskhelia",
+      "neden": "sakat",
+      "not": "Çapraz bağ"
+     },
+     {
+      "oyuncu": "Désiré Doué",
+      "neden": "sakat",
+      "not": "Çapraz bağ"
+     },
+     {
+      "oyuncu": "Lucas Beraldo",
+      "neden": "sakat",
+      "not": "Baldır"
+     },
+     {
+      "oyuncu": "Alessandro Longoni",
+      "neden": "sakat",
+      "not": "Uyluk"
+     },
+     {
+      "oyuncu": "Senny Mayulu",
+      "neden": "cezalı",
+      "not": "Ligue 1'de kırmızı kart cezalısı"
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "istatistik": [
+    {
+     "baslik": "Şampiyonlar Ligi Atılan Gol",
+     "tr": 12,
+     "rakip": 23,
+     "birim": "gol",
+     "kapsam": "Şampiyonlar Ligi",
+     "kaynak": "TNT Sports"
+    },
+    {
+     "baslik": "Şampiyonlar Ligi Yenilen Gol",
+     "tr": 12,
+     "rakip": 8,
+     "birim": "gol",
+     "kapsam": "Şampiyonlar Ligi",
+     "kaynak": "TNT Sports"
+    },
+    {
+     "baslik": "Ligde Atılan Gol",
+     "tr": 37,
+     "rakip": 31,
+     "birim": "gol",
+     "kapsam": "Kendi Ligleri",
+     "kaynak": "TFF / Ligue 1"
+    },
+    {
+     "baslik": "Ligde Yenilen Gol",
+     "tr": 19,
+     "rakip": 12,
+     "birim": "gol",
+     "kapsam": "Kendi Ligleri",
+     "kaynak": "TFF / Ligue 1"
+    },
+    {
+     "baslik": "Şampiyonlar Ligi Galibiyet",
+     "tr": 3,
+     "rakip": 4,
+     "birim": "maç",
+     "kapsam": "Şampiyonlar Ligi",
+     "kaynak": "TNT Sports"
+    }
+   ],
+   "ilginc": [
+    {
+     "bilgi": "PSG, 2025-26 sezonunda Şampiyonlar Ligi finalinde Arsenal'i yenerek kupayı kazanmış ve unvanını koruyan son şampiyon olarak bu turnuvada mücadele etmektedir.",
+     "kaynak": "101 Great Goals"
+    },
+    {
+     "bilgi": "Galatasaray, Şampiyonlar Ligi'ndeki son maçında AEK deplasmanında 3-3 berabere kalırken, maçın 90+8. dakikasında yaşanan gerginlikler sonucu iki oyuncusu (Barış Alper Yılmaz ve Günay Güvenç) aynı dakikada kırmızı kart görmüştür.",
+     "kaynak": "Habertürk"
+    },
+    {
+     "bilgi": "PSG, bu sezon Ligue 1'de şu ana kadar duran toptan (penaltılar hariç) kalesinde hiç gol görmeyen iki takımdan biridir.",
+     "kaynak": "PSG.FR"
+    }
+   ],
+   "son_karsilasma": [
+    {
+     "tarih": "2019-12-11",
+     "skor": "5-0",
+     "turnuva": "UEFA Şampiyonlar Ligi"
+    },
+    {
+     "tarih": "2019-10-01",
+     "skor": "0-1",
+     "turnuva": "UEFA Şampiyonlar Ligi"
+    }
+   ],
+   "_model": "gemini-3.1-pro-preview",
+   "_aramalar": [
+    "\"Paris Saint-Germain\" match results November 2026",
+    "PSG Galatasaray aralarındaki maçlar",
+    "\"Galatasaray\" Champions League standings 2026-2027",
+    "Galatasaray sakat cezalı oyuncular Aralık 2026",
+    "Galatasaray maç sonuçları 2026 Aralık",
+    "PSG results December 2026",
+    "PSG blessés suspendus décembre 2026",
+    "\"Paris Saint-Germain\" Champions League standings 2026-2027",
+    "\"Galatasaray\" Süper Lig puan durumu Aralık 2026",
+    "\"Paris Saint-Germain\" Ligue 1 standings December 2026"
+   ],
+   "_not": "İstenen bilgileri 15 Aralık 2026 tarihindeki en güncel verilere dayanarak aşağıda sunuyorum:\n\n**1. Takımların Güncel Durumu (Şampiyonlar Ligi ve Kendi Ligleri)**\n*Galatasaray:*\n*   **Şampiyonlar Ligi (UCL):** 12. sıra, 10 puan. Oynanan maç: 6 (3 Galibiyet, 1 Beraberlik, 2 Mağlubiyet). Attığı gol: 12, Yediği gol: 12. *(Kaynak: TNT Sports / Futbol24, Aralık 2026)*\n*   **Süper Lig:** 1. sıra, 38 puan. Oynanan maç: 15 (12 Galibiyet, 2 Beraberlik, 1 Mağlubiyet). Attığı gol: 37, Yediği gol: 19. *(Kaynak: TFF / beIN Sports / Milliyet, 14 Aralık 2026)*\n\n*Paris Saint-Germain (PSG):*\n*   **Şampiyonlar Ligi (UCL):** 3. sıra, 14 puan. Oynanan maç: 6 (4 Galibiyet, 2 Beraberlik, 0 Mağlubiyet). Attığı gol: 23, Yediği gol: 8. *(Kaynak: Voetbal International / TNT Sports, Aralık 2026)*\n*   **Ligue 1:** 1. sıra, 35 puan. Oynanan maç: 14 (11 Galibiyet, 2 Beraberlik, 1 Mağlubiyet). Attığı gol: 31, Yediği gol: 12. *(Kaynak: Ligue 1 Resmi Sitesi / Goal.com, 13 Aralık 2026)*\n\n**2. Tüm Kulvarlarda Son 5 Maç (En Yeni Önce)**\n*Galatasaray:*\n*   Eyüpspor 0 - 4 Galatasaray *(Süper Lig, 12 Aralık 2026 - Kaynak: Haberci TV)*\n*   AEK 3 - 3 Galatasaray *(UCL, 8 Aralık 2026 - Kaynak: Habertürk)*\n*   Galatasaray 3 - 2 Çaykur Rizespor *(Süper Lig, 4 Aralık 2026 - Kaynak: beIN Sports)*\n*   Beşiktaş 1 - 1 Galatasaray *(Süper Lig, 30 Kasım 2026 - Kaynak: beIN Sports)*\n*   Galatasaray 2 - 1 Samsunspor *(Süper Lig, 21 Kasım 2026 - Kaynak: beIN Sports)*\n\n*Paris Saint-Germain (PSG):*\n*   PSG 2 - 0 Paris FC *(Ligue 1, 12 Aralık 2026 - Kaynak: PSG.FR / StatMuse)*\n*   Aston Villa 1 - 1 PSG *(UCL, 8 Aralık 2026 - Kaynak: PSG.FR)*\n*   Toulouse 0 - 2 PSG *(Ligue 1, 4 Aralık 2026 - Kaynak: PSG.FR)*\n*   PSG 2 - 2 AS Roma *(UCL, 25 Kasım 2026 - Kaynak: 365Scores)*\n*   Villarreal 0 - 6 PSG *(UCL, 3 Kasım 2026 - Kaynak: PSG.FR)*\n\n**3. Sakat / Cezalı / Belirsiz Oyuncular**\n*Galatasaray:*\n*   **Victor Osimhen:** Sakat (Diz ameliyatı, dönüş tarihi belirsiz) *(Kaynak: Haberton, 15 Aralık 2026)*\n*   **Rafael Leao:** Sakat (Kas sakatlığı) *(Kaynak: Fotomaç, 11 Aralık 2026)*\n*   **Davinson Sanchez:** Cezalı (Süper Lig'de sarı kart cezalısı) *(Kaynak: Fotomaç, 11 Aralık 2026)*\n*   **Barış Alper Yılmaz:** Cezalı (Şampiyonlar Ligi'nde kırmızı kart cezalısı) *(Kaynak: Habertürk, 8 Aralık 2026)*\n*   **Günay Güvenç:** Cezalı (Şampiyonlar Ligi'nde kırmızı kart cezalısı) *(Kaynak: Haberler, 8 Aralık 2026)*\n\n*Paris Saint-Germain (PSG):*\n*   **Khvicha Kvaratskhelia:** Sakat (Çapraz bağ) *(Kaynak: Tribuna / L'Alerte Foot, 15 Aralık 2026)*\n*   **Désiré Doué:** Sakat (Çapraz bağ) *(Kaynak: Tribuna / L'Alerte Foot, 15 Aralık 2026)*\n*   **Lucas Beraldo:** Sakat (Baldır) *(Kaynak: Canal Supporters, 12 Aralık 2026)*\n*   **Alessandro Longoni:** Sakat (Uyluk) *(Kaynak: L'Alerte Foot, 12 Aralık 2026)*\n*   **Senny Mayulu:** Cezalı (Ligue 1'de kırmızı kart cezalısı) *(Kaynak: L'Alerte Foot, 12 Aralık 2026)*\n\n**4. Karşılaştırmalı İstatistikler (Adet Bazında)**\n*   **Şampiyonlar Ligi'nde Atılan Toplam Gol:** Galatasaray 12, PSG 23 *(Kaynak: TNT Sports, Aralık 2026)*\n*   **Şampiyonlar Ligi'nde Yenilen Toplam Gol:** Galatasaray 12, PSG 8 *(Kaynak: TNT Sports, Aralık 2026)*\n*   **Kendi Liglerinde Atılan Toplam Gol:** Galatasaray 37, PSG 31 *(Kaynak: TFF / Ligue 1, 14 Aralık 2026)*\n*   **Kendi Liglerinde Yenilen Toplam Gol:** Galatasaray 19, PSG 12 *(Kaynak: TFF / Ligue 1, 14 Aralık 2026)*\n*   **Şampiyonlar Ligi'nde Alınan Galibiyet Sayısı:** Galatasaray 3, PSG 4 *(Kaynak: TNT Sports, Aralık 2026)*\n\n**5. İlginç Bilgiler**\n*   **Son Şampiyon Sahada:** PSG, 2025-26 sezonunda Şampiyonlar Ligi finalinde Arsenal'i yenerek kupayı kazanmış ve unvanını koruyan son şampiyon olarak bu turnuvada mücadele etmektedir. *(Kaynak: 101 Great Goals, 2 Aralık 2026)*\n*   **Olaylı Son Maç:** Galatasaray, Şampiyonlar Ligi'ndeki son maçında AEK deplasmanında 3-3 berabere kalırken, maçın 90+8. dakikasında yaşanan gerginlikler sonucu iki oyuncusu (Barış Alper Yılmaz ve Günay Güvenç) aynı dakikada kırmızı kart görmüştür. *(Kaynak: Habertürk, 8 Aralık 2026)*\n*   **Duran Top Savunması:** PSG, bu sezon Ligue 1'de şu ana kadar duran toptan (penaltılar hariç) kalesinde hiç gol görmeyen iki takımdan biridir. *(Kaynak: PSG.FR, 11 Aralık 2026)*\n\n**6. İki Takımın Birbirine Karşı Son Resmi Maçları (H2H)**\n*   11 Aralık 2019: PSG 5 - 0 Galatasaray *(UEFA Şampiyonlar Ligi)*\n*   1 Ekim 2019: Galatasaray 0 - 1 PSG *(UEFA Şampiyonlar Ligi)*\n*(Kaynak: UEFA.com / FootyStats)*"
+  },
+  {
+   "tr": {
+    "ad": "Galatasaray",
+    "turnuva_puan": 10,
+    "turnuva_sira": 12,
+    "turnuva_mac": 6,
+    "galibiyet": 3,
+    "beraberlik": 1,
+    "maglubiyet": 2,
+    "atilan": 12,
+    "yenilen": 12,
+    "lig_sira": 1,
+    "lig_puan": 38,
+    "son5": [
+     {
+      "tarih": "2026-12-12",
+      "rakip": "Eyüpspor",
+      "ic_dis": "dış",
+      "skor": "4-0",
+      "turnuva": "Trendyol Süper Lig"
+     },
+     {
+      "tarih": "2026-12-08",
+      "rakip": "AEK Atina",
+      "ic_dis": "dış",
+      "skor": "3-3",
+      "turnuva": "UEFA Şampiyonlar Ligi"
+     },
+     {
+      "tarih": "2026-12-04",
+      "rakip": "Çaykur Rizespor",
+      "ic_dis": "iç",
+      "skor": "3-2",
+      "turnuva": "Trendyol Süper Lig"
+     },
+     {
+      "tarih": "2026-11-30",
+      "rakip": "Beşiktaş",
+      "ic_dis": "dış",
+      "skor": "1-1",
+      "turnuva": "Trendyol Süper Lig"
+     },
+     {
+      "tarih": "2026-11-24",
+      "rakip": "Aston Villa",
+      "ic_dis": "iç",
+      "skor": "1-0",
+      "turnuva": "UEFA Şampiyonlar Ligi"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Victor Osimhen",
+      "neden": "sakat",
+      "not": "3 Kasım Stuttgart maçında sol dizinden sakatlandı, ameliyat edildi; rehabilitasyon süreci sürüyor, kesin dönüş tarihi belirsiz"
+     },
+     {
+      "oyuncu": "Rafael Leão",
+      "neden": "sakat",
+      "not": "Kas sakatlığı nedeniyle son lig maçının kadrosunda yer almadı, tedavisi sürüyor"
+     },
+     {
+      "oyuncu": "Barış Alper Yılmaz",
+      "neden": "cezalı",
+      "not": "8 Aralık'taki AEK maçının uzatma dakikalarında doğrudan kırmızı kart gördü; UEFA Disiplin Kurulu'ndan en az 2 maç ceza alması bekleniyor, itiraz süreci yürütülüyor"
+     },
+     {
+      "oyuncu": "Davinson Sánchez",
+      "neden": "belirsiz",
+      "not": "Omuz bölgesindeki hafif ağrı/şüphe nedeniyle takip ediliyor (Süper Lig'deki sarı kart cezasını Eyüpspor maçında tamamladı)"
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "rakip": {
+    "ad": "Paris Saint-Germain",
+    "turnuva_puan": 14,
+    "turnuva_sira": 3,
+    "turnuva_mac": 6,
+    "galibiyet": 4,
+    "beraberlik": 2,
+    "maglubiyet": 0,
+    "atilan": 23,
+    "yenilen": 8,
+    "lig_sira": 1,
+    "lig_puan": 35,
+    "son5": [
+     {
+      "tarih": "2026-12-12",
+      "rakip": "Paris FC",
+      "ic_dis": "iç",
+      "skor": "2-0",
+      "turnuva": "Ligue 1"
+     },
+     {
+      "tarih": "2026-12-08",
+      "rakip": "Aston Villa",
+      "ic_dis": "dış",
+      "skor": "1-1",
+      "turnuva": "UEFA Şampiyonlar Ligi"
+     },
+     {
+      "tarih": "2026-12-04",
+      "rakip": "Toulouse",
+      "ic_dis": "dış",
+      "skor": "2-0",
+      "turnuva": "Ligue 1"
+     },
+     {
+      "tarih": "2026-11-28",
+      "rakip": "FC Lorient",
+      "ic_dis": "iç",
+      "skor": "2-0",
+      "turnuva": "Ligue 1"
+     },
+     {
+      "tarih": "2026-11-25",
+      "rakip": "AS Roma",
+      "ic_dis": "iç",
+      "skor": "2-2",
+      "turnuva": "UEFA Şampiyonlar Ligi"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Désiré Doué",
+      "neden": "sakat",
+      "not": "21 Kasım Nice maçında sağ diz ön çapraz bağı koptu - ACL; ameliyat oldu ve sezonu kapattı"
+     },
+     {
+      "oyuncu": "Khvicha Kvaratskhelia",
+      "neden": "sakat",
+      "not": "20 Ekim Barcelona maçında diz ön çapraz bağ yırtığı yaşadı, uzun süreli sakat"
+     },
+     {
+      "oyuncu": "Lucas Beraldo",
+      "neden": "sakat",
+      "not": "Baldır sakatlığı; son maçlarda kadroda yer almadı"
+     },
+     {
+      "oyuncu": "Fabián Ruiz",
+      "neden": "belirsiz",
+      "not": "Uyluk ezilmesi / darbe nedeniyle dinlendirildi"
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "istatistik": [
+    {
+     "baslik": "Turnuvada Atılan Gol Sayısı",
+     "tr": 12,
+     "rakip": 23,
+     "birim": "gol",
+     "kapsam": "UEFA Şampiyonlar Ligi Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com"
+    },
+    {
+     "baslik": "Turnuvada Kalesini Gole Kapatma Sayısı",
+     "tr": 2,
+     "rakip": 1,
+     "birim": "maç",
+     "kapsam": "UEFA Şampiyonlar Ligi Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com / beIN SPORTS"
+    },
+    {
+     "baslik": "En Skorer Oyuncunun Gol Sayısı",
+     "tr": 4,
+     "rakip": 4,
+     "birim": "gol",
+     "kapsam": "UEFA Şampiyonlar Ligi",
+     "kaynak": "UEFA.com"
+    },
+    {
+     "baslik": "Turnuvadaki Toplam Mağlubiyet Sayısı",
+     "tr": 2,
+     "rakip": 0,
+     "birim": "maç",
+     "kapsam": "UEFA Şampiyonlar Ligi Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com"
+    }
+   ],
+   "ilginc": [
+    {
+     "bilgi": "Galatasaray'ın 21 yaşındaki Rus yıldızı Aleksey Batrakov, VfB Stuttgart maçında ilk 15 dakikada attığı iki golle Galatasaray tarihinde bir Şampiyonlar Ligi karşılaşmasında duble yapan en genç oyuncu oldu (21 yaş 147 gün) ve turnuvada 4 gole ulaştı.",
+     "kaynak": "Uşak Haber Gazetesi / Haberport"
+    },
+    {
+     "bilgi": "2024-25 ve 2025-26 sezonlarında üst üste iki kez Şampiyonlar Ligi zaferi yaşayan son şampiyon Paris Saint-Germain, Real Madrid'in 2016-2018 döneminden bu yana turnuvada üst üste 3 kez şampiyon olan ilk takım olmak için yarışıyor.",
+     "kaynak": "NBC Sports"
+    },
+    {
+     "bilgi": "AEK - Galatasaray maçının uzatma dakikalarında Lazaros Rota ile Okan Buruk arasındaki temas sonrası yaşanan kavgada doğrudan kırmızı kart gören Barış Alper Yılmaz'ın 'Maçın Adamı' ödülü ihraç sonrası UEFA tarafından iptal edildi.",
+     "kaynak": "Goal.com / Haberler.com"
+    }
+   ],
+   "son_karsilasma": [
+    {
+     "tarih": "2019-12-11",
+     "skor": "5-0",
+     "turnuva": "UEFA Şampiyonlar Ligi"
+    },
+    {
+     "tarih": "2019-10-01",
+     "skor": "0-1",
+     "turnuva": "UEFA Şampiyonlar Ligi"
+    },
+    {
+     "tarih": "2001-03-13",
+     "skor": "2-0",
+     "turnuva": "UEFA Şampiyonlar Ligi"
+    },
+    {
+     "tarih": "2000-12-06",
+     "skor": "1-0",
+     "turnuva": "UEFA Şampiyonlar Ligi"
+    }
+   ],
+   "_model": "gemini-3.8-flash",
+   "_aramalar": [
+    "\"Barış Alper Yılmaz\" \"kırmızı kart\" AEK 2026",
+    "\"Galatasaray\" standings \"Champions League\" \"10 points\" 2026",
+    "\"Galatasaray\" \"puan durumu\" \"Şampiyonlar Ligi\" 2026 2027 \"10\"",
+    "site:uefa.com/uefachampionsleague/ \"Paris\" \"Galatasaray\" top scorers 2026",
+    "\"AEK - Galatasaray\" \"3-3\"",
+    "\"Paris Saint-Germain\" \"Ligue 1\" \"12 December 2026\" OR \"Paris FC\"",
+    "\"Aleksey Batrakov\" \"Galatasaray\" \"Şampiyonlar Ligi\" gol sayısı 2026",
+    "\"Ferran Torres\" PSG goals \"Champions League\" 2026",
+    "\"Paris Saint-Germain\" last 5 matches 2026 FotMob",
+    "PSG Galatasaray 2024 2025",
+    "\"PSG\" \"Ligue 1\" \"2026-27\" OR \"2026/27\" standings OR table points",
+    "Galatasaray son 5 maç \"2026\" \"Süper Lig\"",
+    "PSG Galatasaray match",
+    "PSG injuries suspensions December 2026",
+    "\"Paris Saint-Germain\" \"Champions League\" \"2026/2027\" standings OR table",
+    "Galatasaray fikstur uefa sampiyonlar ligi",
+    "PSG Champions League 2026/27 results OR fixtures",
+    "\"Galatasaray\" sakat cezalı aralık 2026",
+    "PSG injury news \"Désiré Doué\" December 2026",
+    "Galatasaray Paris Saint Germain Champions League"
+   ],
+   "_not": "### 1. Takımların Turnuva ve Ligdeki Güncel Durumu\n\n* **Galatasaray:**\n  * **UEFA Şampiyonlar Ligi Lig Aşaması:** 12. sırada, 10 puan. Oynanan maç: 6 (3 galibiyet, 1 beraberlik, 2 mağlubiyet). Attığı gol: 12, yediği gol: 12 (Averaj: 0). *(Kaynak: beIN SPORTS / Goal.com Türkçe / UEFA.com – 9-10 Aralık 2026)*\n  * **Trendyol Süper Lig:** 1. sırada (Lider), 38 puan. Oynanan maç: 15 (12 galibiyet, 2 beraberlik, 1 mağlubiyet; 37 gol attı, 19 gol yedi). *(Kaynak: TFF / Goal.com – 12-14 Aralık 2026)*\n* **Paris Saint-Germain:**\n  * **UEFA Şampiyonlar Ligi Lig Aşaması:** 3. sırada, 14 puan. Oynanan maç: 6 (4 galibiyet, 2 beraberlik, 0 mağlubiyet). Attığı gol: 23, yediği gol: 8 (Averaj: +15). *(Kaynak: TNT Sports / UEFA.com / beIN SPORTS – 9 Aralık 2026)*\n  * **Ligue 1:** 1. sırada (Lider), 35 puan. Oynanan maç: 14 (11 galibiyet, 2 beraberlik, 1 mağlubiyet; 31 gol attı, 12 gol yedi). *(Kaynak: Anadolu Ajansı / beIN SPORTS USA – 12 Aralık 2026)*\n\n---\n\n### 2. Tüm Kulvarlarda Son 5 Maç (Yeniden Eskiye)\n\n* **Galatasaray:**\n  1. **Eyüpspor 0 – 4 Galatasaray** | 12 Aralık 2026 | Trendyol Süper Lig (Galibiyet) *(Kaynak: Fanatik / FotMob – 12-14 Aralık 2026)*\n  2. **AEK Atina 3 – 3 Galatasaray** | 8 Aralık 2026 | UEFA Şampiyonlar Ligi (Beraberlik) *(Kaynak: DHA / Goal.com – 8-9 Aralık 2026)*\n  3. **Galatasaray 3 – 2 Çaykur Rizespor** | 4 Aralık 2026 | Trendyol Süper Lig (Galibiyet) *(Kaynak: FotMob – 4 Aralık 2026)*\n  4. **Beşiktaş 1 – 1 Galatasaray** | 30 Kasım 2026 | Trendyol Süper Lig (Beraberlik) *(Kaynak: FotMob – 30 Kasım 2026)*\n  5. **Galatasaray 1 – 0 Aston Villa** | 24 Kasım 2026 | UEFA Şampiyonlar Ligi (Galibiyet) *(Kaynak: FotMob / UEFA.com – 24 Kasım 2026)*\n\n* **Paris Saint-Germain:**\n  1. **Paris Saint-Germain 2 – 0 Paris FC** | 12 Aralık 2026 | Ligue 1 (Galibiyet) *(Kaynak: PSG.fr / beIN SPORTS USA – 12 Aralık 2026)*\n  2. **Aston Villa 1 – 1 Paris Saint-Germain** | 8 Aralık 2026 | UEFA Şampiyonlar Ligi (Beraberlik) *(Kaynak: UEFA.com – 8 Aralık 2026)*\n  3. **Toulouse 0 – 2 Paris Saint-Germain** | 4 Aralık 2026 | Ligue 1 (Galibiyet) *(Kaynak: beIN SPORTS USA / FotMob – 4 Aralık 2026)*\n  4. **Paris Saint-Germain 2 – 0 FC Lorient** | 28 Kasım 2026 | Ligue 1 (Galibiyet) *(Kaynak: FotMob / playmakerstats – 28 Kasım 2026)*\n  5. **Paris Saint-Germain 2 – 2 AS Roma** | 25 Kasım 2026 | UEFA Şampiyonlar Ligi (Beraberlik) *(Kaynak: UEFA.com – 25 Kasım 2026)*\n\n---\n\n### 3. Sakat / Cezalı / Belirsiz Oyuncular\n\n* **Galatasaray:**\n  * **Victor Osimhen:** Sakat (3 Kasım Stuttgart maçında sol dizinden sakatlandı, ameliyat edildi; rehabilitasyon süreci sürüyor, kesin dönüş tarihi belirsiz) *(Kaynak: Haberton – 15 Aralık 2026; Yeni Şafak – 11 Aralık 2026)*.\n  * **Rafael Leão:** Sakat (Kas sakatlığı nedeniyle son lig maçının kadrosunda yer almadı, tedavisi sürüyor) *(Kaynak: Yeni Şafak – 11 Aralık 2026; Ajansspor – 14 Aralık 2026)*.\n  * **Barış Alper Yılmaz:** Cezalı (8 Aralık'taki AEK maçının uzatma dakikalarında doğrudan kırmızı kart gördü; UEFA Disiplin Kurulu'ndan en az 2 maç ceza alması bekleniyor, itiraz süreci yürütülüyor) *(Kaynak: Hürriyet / Goal.com – 9-11 Aralık 2026)*.\n  * **Davinson Sánchez:** Omuz bölgesindeki hafif ağrı/şüphe nedeniyle takip ediliyor (Süper Lig'deki sarı kart cezasını Eyüpspor maçında tamamladı) *(Kaynak: Fotomaç – 11 Aralık 2026; Ajansspor – 14 Aralık 2026)*.\n\n* **Paris Saint-Germain:**\n  * **Désiré Doué:** Sakat (21 Kasım Nice maçında sağ diz ön çapraz bağı koptu - ACL; ameliyat oldu ve sezonu kapattı) *(Kaynak: The Washington Post – 22 Kasım 2026; Bolavip – 8 Aralık 2026)*.\n  * **Khvicha Kvaratskhelia:** Sakat (20 Ekim Barcelona maçında diz ön çapraz bağ yırtığı yaşadı, uzun süreli sakat) *(Kaynak: The Washington Post / Sportsdunia – Kasım-Aralık 2026)*.\n  * **Lucas Beraldo:** Sakat (Baldır sakatlığı; son maçlarda kadroda yer almadı) *(Kaynak: Sportsdunia – 12 Aralık 2026; Tips.GG – 15 Aralık 2026)*.\n  * **Fabián Ruiz:** Belirsiz / Hafif sakat (Uyluk ezilmesi / darbe nedeniyle dinlendirildi) *(Kaynak: Sportsdunia / WhoScored – 9-12 Aralık 2026)*.\n\n---\n\n### 4. Maça Özgü Karşılaştırmalı İstatistikler (Sadece Sayım / Adet)\n\n* **Turnuvada Atılan Gol Sayısı:**\n  * PSG: **23 gol**\n  * Galatasaray: **12 gol**\n  *(Kaynak: UEFA.com – 9 Aralık 2026)*\n* **Turnuvada Kalesini Gole Kapatma Sayısı (Clean Sheet):**\n  * PSG: **1 maç** (Villarreal 0-6 PSG)\n  * Galatasaray: **2 maç** (Galatasaray 2-0 Stuttgart, Galatasaray 1-0 Aston Villa)\n  *(Kaynak: UEFA.com / beIN SPORTS – 9 Aralık 2026)*\n* **İç Saha vs. Deplasman Karnesi (Lig Aşaması):**\n  * PSG İç Sahada: **2 galibiyet, 1 beraberlik, 0 mağlubiyet** (3 maçta 12 gol attı, 5 gol yedi)\n  * Galatasaray Deplasmanda: **1 galibiyet, 1 beraberlik, 1 mağlubiyet** (3 maçta 8 gol attı, 8 gol yedi)\n  *(Kaynak: UEFA.com – 9 Aralık 2026)*\n* **En Skorer Oyuncunun Gol Sayısı (Turnuva Geneli):**\n  * PSG: **4 gol** (Ousmane Dembélé ve Fabián Ruiz dörder gole sahip)\n  * Galatasaray: **4 gol** (Aleksey Batrakov)\n  *(Kaynak: UEFA.com – 9 Aralık 2026)*\n* **Turnuvadaki Toplam Mağlubiyet Sayısı:**\n  * PSG: **0 mağlubiyet** (6 maçta namağlup)\n  * Galatasaray: **2 mağlubiyet**\n  *(Kaynak: UEFA.com – 9 Aralık 2026)*\n\n---\n\n### 5. İlginç Bilgiler\n\n1. **Aleksey Batrakov Kulüp Tarihine Geçti:** Galatasaray'ın 21 yaşındaki Rus yıldızı Aleksey Batrakov, 4. haftadaki VfB Stuttgart maçında (2-0) ilk 15 dakikada attığı iki golle Galatasaray tarihinde bir Şampiyonlar Ligi karşılaşmasında duble yapan en genç oyuncu oldu (21 yaş 147 gün) ve turnuvada 4 gole ulaştı *(Kaynak: Uşak Haber Gazetesi / Haberport – 3-6 Kasım 2026)*.\n2. **PSG'nin Tarihi \"Üçleme\" (Three-Peat) Kovalamacası:** 2024-25 ve 2025-26 sezonlarında üst üste iki kez Şampiyonlar Ligi zaferi yaşayan son şampiyon Paris Saint-Germain, Real Madrid'in 2016-2018 döneminden bu yana turnuvada üst üste 3 kez şampiyon olan ilk takım olmak için yarışıyor *(Kaynak: NBC Sports – 9 Aralık 2026)*.\n3. **AEK Maçında Yaşanan Olay ve İptal Olan Ödül:** Lig aşamasının 6. haftasında Atina'da oynanan AEK - Galatasaray maçının (3-3) uzatma dakikalarında Lazaros Rota ile Okan Buruk arasında taç çizgisinde başlayan temas ve itişme büyük bir kavgaya dönüştü. Sahada iki gol atan Barış Alper Yılmaz doğrudan kırmızı kart görürken, 86. dakikada kendisine verilmesi kararlaştırılan \"Maçın Adamı\" (Player of the Match) ödülü ihraç sonrası UEFA tarafından iptal edildi *(Kaynak: Goal.com / Haberler.com – 8-10 Aralık 2026)*.\n\n---\n\n### 6. İki Takımın Birbirine Karşı Son Resmi Maçları\n\n* **11 Aralık 2019** | UEFA Şampiyonlar Ligi Grup Aşaması (A Grubu, 6. Hafta):\n  * **Paris Saint-Germain 5 – 0 Galatasaray** (Parc des Princes)\n  *(Goller: Mauro Icardi 32', Pablo Sarabia 35', Neymar 46', Kylian Mbappé 63', Edinson Cavani 84' pen.)* *(Kaynak: UEFA.com / LALIGA – 11 Aralık 2019)*\n* **1 Ekim 2019** | UEFA Şampiyonlar Ligi Grup Aşaması (A Grubu, 2. Hafta):\n  * **Galatasaray 0 – 1 Paris Saint-Germain** (Ali Sami Yen Spor Kompleksi)\n  *(Gol: Mauro Icardi 52')* *(Kaynak: UEFA.com – 1 Ekim 2019)*\n* **13 Mart 2001** | UEFA Şampiyonlar Ligi 2. Grup Aşaması (B Grubu):\n  * **Paris Saint-Germain 2 – 0 Galatasaray** (Parc des Princes)\n  *(Goller: Christian 3', 27')* *(Kaynak: UEFA.com)*\n* **6 Aralık 2000** | UEFA Şampiyonlar Ligi 2. Grup Aşaması (B Grubu):\n  * **Galatasaray 1 – 0 Paris Saint-Germain** (Ali Sami Yen Stadyumu)\n  *(Gol: Ümit Davala 51' pen.)* *(Kaynak: UEFA.com)*"
+  }
+ ],
+ "onay": "2026-12-15 19:21"
+}

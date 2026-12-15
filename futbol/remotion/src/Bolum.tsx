@@ -334,7 +334,41 @@ const Outro = ({ D, S, ep, V }) => {
   </AbsoluteFill>);
 };
 
-const MAP = { hook: Hook, stakes: Stakes, rival: Rival, wow: Wow, players: Players, crowd: Crowd, fav: Fav, outro: Outro };
+
+// Rakamlar: iki takım karşı karşıya; her satır, söylendiği kelimede açılır. İyi olan değer altın yanar (az: true → küçük olan iyi).
+const Stats = ({ D, S, V }) => {
+  const T = useT(S.t0), tr = D.home, rk = D.away, W = V ? 960 : 1300, x0 = V ? 60 : 310, y0 = V ? 640 : 320, gap = V ? 190 : 132;
+  const rows = S.rows.slice(0, 4), half = W / 2 - (V ? 170 : 150);
+  const pTop = V ? 400 : 180, pBot = y0 + rows.length * gap + (S.note ? (V ? 110 : 90) : 10) + (S.src ? 34 : 0), po = eOut(win(T, S.t0, S.t0 + .4));
+  return (<AbsoluteFill><Glow c1={tr.c1} c2={rk.c1} T={T} />
+    <div style={{ position: 'absolute', left: x0 - (V ? 30 : 70), width: W + (V ? 60 : 140), top: pTop, height: pBot - pTop, opacity: po, background: 'rgba(7,11,20,.92)',
+      borderTop: `6px solid ${GOLD}`, boxShadow: '0 30px 80px rgba(0,0,0,.55)', transform: `translateY(${(1 - po) * 30}px)` }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: V ? 300 : 110, textAlign: 'center' }}><Chip T={T} at={S.t0 + .1} text={S.kick || 'RAKAMLAR NE DİYOR?'} big /></div>
+    {[[tr, x0, 'flex-start'], [rk, x0 + W, 'flex-end']].map(([t, x, al]: any, i) => { const o = eOut(win(T, S.t0 + .2 + i * .15, S.t0 + .6 + i * .15));
+      return <div key={i} style={{ position: 'absolute', left: i ? undefined : x, right: i ? (V ? 1080 : 1920) - x : undefined, top: (V ? 430 : 200) + (1 - o) * 20, opacity: o,
+        display: 'flex', flexDirection: 'column', alignItems: al }}>
+        <div style={{ background: (t.kit && t.kit.c1) || t.c1, color: '#fff', fontFamily: SERIF, fontWeight: 900, fontSize: V ? 54 : 58, padding: '6px 22px', transform: 'skewX(-9deg)' }}>{t.short}</div></div>; })}
+    {rows.map((r, i) => { const at = r.s != null ? wT(D, r.s, r.key) - .15 : S.t0 + .8 + i * .6, o = eOut(win(T, at, at + .45)), y = y0 + i * gap;
+      const mx = Math.max(r.a, r.b, 1), ga = r.az ? r.a < r.b : r.a > r.b, gb = r.az ? r.b < r.a : r.b > r.a;
+      const na = Math.round(interpolate(T, [at, at + .7], [0, r.a], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
+      const nb = Math.round(interpolate(T, [at, at + .7], [0, r.b], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
+      const bar = (v, good, side) => <div style={{ position: 'absolute', top: V ? 70 : 62, height: V ? 26 : 22, [side]: W / 2 + 8, width: half * (v / mx) * o,
+        background: good ? GOLD : 'rgba(244,239,230,.38)', borderRadius: 4, boxShadow: good ? `0 0 24px ${GOLD}` : 'none' }} />;
+      return <div key={i} style={{ position: 'absolute', left: x0, top: y + (1 - o) * 24, width: W, height: gap - 20, opacity: o }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 0, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: V ? 30 : 28, letterSpacing: 5, color: IVORY }}>{r.l}</div>
+        {r.alt && <div style={{ position: 'absolute', left: 0, right: 0, top: V ? 108 : 94, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 20, letterSpacing: 3, color: MUTE }}>{r.alt}</div>}
+        <div style={{ position: 'absolute', left: 0, top: V ? 28 : 30, fontFamily: SERIF, fontWeight: 900, fontSize: V ? 84 : 76, lineHeight: 1, color: ga ? GOLD : IVORY }}>{na}</div>
+        <div style={{ position: 'absolute', right: 0, top: V ? 28 : 30, fontFamily: SERIF, fontWeight: 900, fontSize: V ? 84 : 76, lineHeight: 1, color: gb ? GOLD : IVORY }}>{nb}</div>
+        {bar(r.a, ga, 'right')}{bar(r.b, gb, 'left')}
+        <div style={{ position: 'absolute', left: W / 2 - 2, top: V ? 62 : 54, width: 4, height: V ? 42 : 38, background: FAINT }} />
+      </div>; })}
+    {S.note && <div style={{ position: 'absolute', left: 0, right: 0, top: y0 + rows.length * gap + (V ? 10 : 0), textAlign: 'center' }}>
+      <Chip T={T} at={wT(D, S.noteS ?? S.seg[1], S.noteKey) - .1} text={S.note} c={GOLD} big /></div>}
+    {S.src && <div style={{ position: 'absolute', right: (V ? 1080 : 1920) - x0 - W - (V ? 20 : 60), top: pBot - 34, fontFamily: MONO, fontWeight: 700, fontSize: 18, letterSpacing: 3, color: MUTE, opacity: eOut(win(T, S.t0 + 1, S.t0 + 1.5)) }}>{S.src}</div>}
+  </AbsoluteFill>);
+};
+
+const MAP = { hook: Hook, stats: Stats, stakes: Stakes, rival: Rival, wow: Wow, players: Players, crowd: Crowd, fav: Fav, outro: Outro };
 
 export const Bolum: React.FC<{ ep: string; data: any; vertical: boolean; look?: string }> = ({ ep, data: D, vertical: V, look }) => {
   const f = useCurrentFrame(), T = f / FPS;

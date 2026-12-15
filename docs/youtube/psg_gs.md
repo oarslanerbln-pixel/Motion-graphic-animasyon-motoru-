@@ -1,14 +1,16 @@
 # YouTube yükleme paketi — PSG × Galatasaray (KIRK SEKİZ v2 · yayın grafiği + 3D taktik)
 
 Maç: 27 Ocak 2027 Çarşamba, 23:00 TSİ, Parc des Princes, Paris · UEFA Şampiyonlar Ligi lig aşaması 8. (son) hafta.
-**Hazırlık 15.12.2026. Bu bölüm 19 Ocak'taki Galatasaray–Feyenoord maçından ÖNCE yazıldı. Yayından önce (24–25 Ocak) kontrol et:**
-- Seg 2–4 ve "Neden önemli?" kartı: 6 maçta 10 puan / 12. sıra, Feyenoord sonucuna göre değişir (7 maç, yeni puan ve sıra).
-- Seg 11: "altı maçta on iki gol" Feyenoord maçından sonra değişir.
-- Sakatlar ve cezalılar: Barış Alper (ceza), Osimhen (sakatlık). Muhtemel 11 bir ön tahmin.
-- PSG: 6. haftada Aston Villa 1-1 doğrulandı. Sıralamayı ("ilk sıralarda") UEFA.com'dan teyit et.
-- Hava (seg 22): maç haftası güncellenecek.
+**Hazırlık 15.12.2026; sayılar ve eksikler artık şablon (futbol/data/psg_gs_guncel.json). Feyenoord maçından (19 Ocak) sonra, 24–25 Ocak'ta:**
+```bash
+python3 futbol/guncel.py --ep psg_gs
+```
+`out/psg_gs/guncel_rapor.md`'yi oku. Ayrıca şunları kontrol et:
+- **SENARYO ÇAKIŞMASI:** 15.12'de Davinson Sánchez cezalı görünüyor (iki kaynak). Ceza PSG maçına da uzanıyorsa "uzun eşitlik" 3D oyunundaki `h:SÁNCHEZ` ve muhtemel 11 değişmeli.
+- Rafael Leão (GS, sakat) iki kaynakta geçti; kulüp sitesinden teyit et.
+- Muhtemel 11 hâlâ elle girilen bir ön tahmin.
 
-Değişen cümleleri `tts_gemini.py --only <n>` ile yeniden üret, sonra mix, srt ve render adımlarını tekrarla.
+Rapor doğruysa `--onayla`, ardından raporun verdiği `tts_gemini.py --only …` komutu, sonra mix, srt ve `out/psg_gs/rr.sh`. Süre değişirse rr.sh'teki kesit sınırlarını `public/psg_gs/ep.json` bölüm başlangıçlarına göre güncelle. Hava, maça 16 gün kala otomatik gelir (seg 22 + tribün kartı).
 
 ## Yayın planı
 | Ne | Dosya | Planlanan yayın (TSİ) |

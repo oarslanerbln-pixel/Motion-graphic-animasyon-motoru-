@@ -173,3 +173,15 @@ Kurallar:
   - Metin heyecanlı ama taraf tutmayan bir soru ya da durum olur: "YENİLMEZ / KARTAL'IN İNİNDE!", "SERİ BURADA BİTER Mİ?".
   - Örnek: `node futbol/brand/thumb.mjs --team bjk --style vurus --img <görsel> --l4 "PERŞEMBE 20:45 · DOLMABAHÇE" --l1 "YENİLMEZ" --b1 "#F6C700" --l2 "KARTAL'IN İNİNDE!" --b2 "#0A0A0A" --f2 "#FFFFFF" --bd1 "6 MAÇ" --bd2 "YENİLGİSİZ" --l3 "BEŞİKTAŞ × UNION SG" --hc "#F2F2F2" --ac "#F6C700"`
 - **Bölümde:** kulüp simgesi tribün sahnesinde tezahürat anında (`crowd.img2`) ve kapanış tezahüratında (`outro.img`) görünür.
+
+## 6e. Maç öncesi güncelleme ve maça özgü istatistik (15.12.2026)
+- **Neden:** bölümler maçtan haftalar önce hazırlanıyor; puan, sıra, gol ve eksikler eskiyor. Ayrıca "plan" anlatımı her maça uyacak kadar genel kalıyordu, somut sayı gerekiyordu.
+- **Şablon:** değişken cümleler veri dosyasında template literal: `` `Galatasaray ${sz(tr.turnuva_mac)} maçta ${sz(tr.turnuva_puan)} puan topladı.` ``. Değerler `futbol/data/<ep>_guncel.json` (`degerler`), sayı yazımı `futbol/tr_sayi.js` (`TR.sz`, `TR.sira`, `TR.eksik`). Bütün araçlar veriyi tek yükleyiciden okur: `futbol/ep.mjs` (Python: `futbol/eplib.py`).
+- **Toplama:** `python3 futbol/guncel.py --ep <ep>`. Veri dosyasında `mac` bloğu gerekir (tarih, saat, utc, şehir, lat/lon, turnuva, tr, rakip).
+  - Gemini + Google Arama, iki model (`gemini-3.1-pro-preview`, `gemini-3.8-flash`). Önce serbest metin araştırma yapılır; arama yapılmadıysa sonuç reddedilir (uzun JSON istemiyle modeller aramayı atlayıp ezberden yanıt veriyordu). Sonra araçsız bir çağrı yalnız o metni JSON'a çevirir.
+  - Sayılar iki model arasında karşılaştırılır. Eksik oyuncular "iki kaynak / TEK KAYNAK" diye işaretlenir; seslendirmeye yalnız iki kaynakta teyitli olanlar girer.
+  - Hava: Open-Meteo, maça ≤16 gün kala.
+  - Çıktı: `out/<ep>/guncel_taslak.json` + `guncel_rapor.md` (durum tablosu, son 5 maç, eksikler, istatistik ve ilginç bilgi adayları, senaryo çakışması, değişecek replikler ve yeniden seslendirme komutu).
+  - **Onay insanda:** `--onayla` ile taslak `<ep>_guncel.json` olur. Sonra `--only` ile yeniden seslendirme → mix → srt → render.
+- **Ekranda:** `stats` v2 bölümü. İki takımın sayıları karşılıklı çubuklarla gösterilir; iyi olan değer altın yanar (`az: true` → küçük olan iyi). Her satır söylendiği kelimede açılır (`s`, `key`). Altta eksikler şeridi (`note`) ve kaynak/tarih satırı var. Yalnız sayım kullanılır; yüzde ve oran yok.
+- **Kural:** kaynaksız sayı yok. "İlginç bilgi" adayları rapordan seçilir ve elle doğrulanır.
