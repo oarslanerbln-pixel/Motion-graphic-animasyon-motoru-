@@ -37,7 +37,8 @@ for (const [name, parts] of Object.entries(D.t3)) {
     const frames = Math.round((te - ts) * 30), f = path.join(tmp, `${name}_${i}.mp4`), pf = path.join(tmp, `${name}_${i}.json`);
     fs.writeFileSync(pf, JSON.stringify({ ep, play: pl, frames, bar: P.bar ? { ...P.bar, logo: false } : undefined }));
     console.log(`${name}[${i}] ${ts.toFixed(2)}→${te.toFixed(2)} (${frames} kare) lead ${pl.lead}`);
-    if (!process.argv.includes('--dry')) execFileSync('npx', ['remotion', 'render', 'src/index.ts', 'Taktik3D', f, '--gl=swangle', '--concurrency=2', `--props=${pf}`, '--log=error'], { cwd: RM, stdio: 'inherit' });
+    const done = process.argv.includes('--resume') && fs.existsSync(f) && fs.existsSync(f + '.ok');
+    if (!process.argv.includes('--dry') && !done) { execFileSync('npx', ['remotion', 'render', 'src/index.ts', 'Taktik3D', f, '--gl=swangle', '--concurrency=2', `--props=${pf}`, '--log=error'], { cwd: RM, stdio: 'inherit' }); fs.writeFileSync(f + '.ok', ''); }
     files.push(f);
   }
   if (process.argv.includes('--dry')) continue;
