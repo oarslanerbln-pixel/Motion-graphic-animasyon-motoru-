@@ -32,12 +32,13 @@ Alternatif: `Üst üste iki kez Avrupa şampiyonu PSG'den puan nasıl çıkar? |
 
 00:00 Giriş ve neden önemli?
 00:25 Rakibi tanı: PSG
-00:43 Asıl ilginç kısım
-00:54 Plan: Paris'ten puan nasıl çıkar?
-01:14 3 kilit isim
-01:31 Tribün
-01:43 Denge ve kim nasıl oynarsa
-02:06 Kapanış
+00:34 Rakamlar ne diyor?
+00:46 Asıl ilginç kısım
+00:57 Plan: Paris'ten puan nasıl çıkar?
+01:16 3 kilit isim
+01:33 Tribün
+01:46 Denge ve kim nasıl oynarsa
+02:09 Kapanış
 
 📌 Skor tahminini yorumlara yaz; maçtan sonra birlikte bakalım.
 
