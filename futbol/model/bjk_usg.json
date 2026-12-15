@@ -1,0 +1,17 @@
+{
+  "mac": "Beşiktaş – Union Saint-Gilloise · UEFA Avrupa Ligi 7. hafta · 21.01.2027 · Tüpraş Stadyumu, İstanbul",
+  "ev": "Beşiktaş", "dep": "Union Saint-Gilloise",
+  "elo_ev": {"ort": 1720, "ss": 45, "kaynak": "VARSAYIM: doğrulanmış ClubElo değeri yok; Süper Lig üst sıra, ligde 6-2 Samsunspor ve 3-1 Gaziantep (beIN)"},
+  "elo_dep": {"ort": 1700, "ss": 45, "kaynak": "VARSAYIM: Belçika üst sıra; UEL'de 6 maç yenilgisiz (3G 3B), 12 puan, 7. sıra"},
+  "ev_avantaji_elo": {"min": 60, "max": 90, "not": "Tüpraş: UEL'de İstanbul'da yenilgisiz (4-1 Marsilya, 2-2 Crystal Palace)"},
+  "lig_ort_gol_takim": 1.45, "toplam_gol_onsel": 2.9,
+  "form": {
+    "ev":  {"mac": 6, "atilan": 13, "yenilen": 13, "kaynak": "4-1 Marsilya, 3-2 Hoffenheim (d), 2-2 Crystal Palace, 2-3 Celtic (d), 2-1 Hapoel Beer Sheva (Batum), 0-4 Leverkusen (d)"},
+    "dep": {"mac": 6, "atilan": 10, "yenilen": 6, "kaynak": "3G 3B; gol sayıları VARSAYIM (doğrulanmadı); 6. hafta Lyon 2-2"}
+  },
+  "form_agirligi": 0.25,
+  "eksik_etkisi": {"ev_gol_carpani": 0.95, "not": "Trossard sakat; Vlahović/Murillo/Agbadou durumu maç haftası belli olacak"},
+  "hava": {"not": "Ocak sonu İstanbul, ≈6–8°C (mevsim tahmini): nötr"},
+  "oyun_durumu": {"geride_atak": 1.15, "onde_atak": 1.05, "ikinci_yari_payi": 0.55},
+  "sim": 100000, "tohum": 48
+}
