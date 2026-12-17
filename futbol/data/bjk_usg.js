@@ -3,6 +3,13 @@
 // Kaynaklar: Mackolik/Milli Gazete/Sofascore (6. hafta: BJK 10 puan 11.; Union SG 12 puan 7., yenilgisiz 3G 3B, Lyon 2-2),
 // Livescore/Bundesliga.com/Posta (Leverkusen 4-0: Moreira 18', Kofane 55', Quansah 86', 90+1; Vlahović yok, Trossard sakatlandı; ileri uçta Oh, sağda Poku; Taylan ve Djalo ilk 11),
 // beIN Sports (ligde Beşiktaş 6-2 Samsunspor, Gaziantep FK 1-3 Beşiktaş). Sonuçlar: 4-1 Marsilya, 3-2 Hoffenheim (d), 2-2 Crystal Palace, 2-3 Celtic (d), 2-1 Hapoel Beer Sheva (Batum), 0-4 Leverkusen (d).
+// Şablon: G = futbol/data/bjk_usg_guncel.json (guncel.py --onayla). Maç haftası (18–19 Ocak) yeniden çalıştırılır.
+const G = window.G; if (!G) throw new Error('bjk_usg_guncel.json yok: python3 futbol/guncel.py --ep bjk_usg, sonra --onayla');
+const { sz, sira } = window.TR, tr = G.tr, rk = G.rakip;
+const KISA = { 'Leandro Trossard': 'Trossard', 'Dušan Vlahović': 'Vlahović', 'Dusan Vlahovic': 'Vlahović' };
+const EKS = window.TR.eksik(tr.eksikler, KISA, 3);
+const HAVA = G.hava && G.hava.durum === 'tahmin' ? G.hava : null;
+const FARK = rk.turnuva_puan - tr.turnuva_puan;
 window.EP = {
   id: 'bjk_usg',
   single: true,
@@ -13,18 +20,20 @@ window.EP = {
   home: { name: 'BEŞİKTAŞ', short: 'BJK', c1: '#1B1B1B', c2: '#F2F2F2', ring: '#BFBFBF', kit: { c1: '#232323', c2: '#EDEDED' } },
   away: { name: 'UNION SG', lines: ['UNION', 'SAINT-GILLOISE'], short: 'USG', c1: '#F6C700', c2: '#1D3F94', ring: '#FFD84A', kit: { c1: '#FFD21F', c2: '#1D3F94' } },
   spk: { A: { name: 'ANALİST', col: '#7FE3FF' }, T: { name: 'TRİBÜN', col: '#F4C653' } },
+  mac: { tarih: '2027-01-21', saat: '20:45', utc: 3, sehir: 'İstanbul', lat: 41.0391, lon: 29.0027,
+    turnuva: 'UEFA Avrupa Ligi 2026-27 lig aşaması, 7. hafta', tr: 'Beşiktaş', rakip: 'Union Saint-Gilloise (Royale Union Saint-Gilloise)' },
   rate: 5.6, gap: 0.3, lead: 0.6, tail: 2.0,
 
   segs: [
     { spk: 'T', text: 'Leverkusen\'de dört gol yedi. Üç gün sonra Gaziantep\'te üç attı. Kartal yeniden kalkıyor mu?' },
     { spk: 'A', text: 'Perşembe akşamı, Dolmabahçe. Rakip Belçika\'dan Union Saint-Gilloise. Saat yirmi kırk beş.' },
-    { spk: 'A', text: 'Beşiktaş altı maçta on puan topladı. Şu an on birinci sırada.' },
-    { spk: 'A', text: 'Kazanırsa puanı on üç olur. Rakibini geçer, ilk sekizin kapısını çalar.' },
-    { spk: 'A', text: 'Berabere kalırsa on bir puan. Play-off yolu açık, ama ilk sekiz uzaklaşır.' },
+    { spk: 'A', text: `Beşiktaş ${sz(tr.turnuva_mac)} maçta ${sz(tr.turnuva_puan)} puan topladı. Şu an ${sira(tr.turnuva_sira)} sırada.` },
+    { spk: 'A', text: `Kazanırsa puanı ${sz(tr.turnuva_puan + 3)} olur. ${FARK < 3 ? 'Rakibini geçer, i' : 'İ'}lk sekizin kapısını çalar.` },
+    { spk: 'A', text: `Berabere kalırsa ${sz(tr.turnuva_puan + 1)} puan. Play-off yolu açık, ama ilk sekiz uzaklaşır.` },
     { spk: 'A', text: 'Peki Union Saint-Gilloise kim? Brüksel\'in köklü mahalle kulübü. Sarı-mavili bir sürpriz.' },
-    { spk: 'A', text: 'On iki puanla yedinci sıradalar. Beşiktaş\'tan iki puan öndeler.' },
-    { spk: 'A', text: 'Son maçta Lyon\'la iki iki berabere kaldılar. Kolay pes eden bir takım değiller.' },
-    { spk: 'A', text: 'Beşiktaş\'ta ise eksikler var. Trossard sakat, Vlahović\'in durumu maç haftası netleşecek.' },
+    { spk: 'A', text: `${sz(rk.turnuva_puan)} puanla ${sira(rk.turnuva_sira)} sıradalar. ${FARK > 0 ? `Beşiktaş'tan ${sz(FARK)} puan öndeler.` : FARK < 0 ? `Beşiktaş'ın ${sz(-FARK)} puan gerisindeler.` : 'Puanlar eşit.'} Kolay pes eden bir takım değiller.` },
+    { spk: 'A', text: `Rakamlara bakalım: Beşiktaş ${sz(tr.atilan)} gol attı, ${sz(tr.yenilen)} gol yedi. Union ${sz(rk.yenilen)} gol yedi.` },
+    { spk: 'A', text: EKS.n ? `Beşiktaş'ta ise eksikler var: ${EKS.ses}.` : 'Beşiktaş\'ta ise kadroda önemli bir eksik yok.' },
     { spk: 'A', text: 'Şimdi asıl ilginç kısım. Union bu Avrupa Ligi\'nde altı maç oynadı ve hiç kaybetmedi.' },
     { spk: 'T', text: 'Üç galibiyet, üç beraberlik. Bu seri Dolmabahçe\'de biter mi?' },
     { spk: 'A', text: 'Çünkü Beşiktaş da İstanbul\'da kaybetmedi. Marsilya\'yı dört birle geçti, Palace\'la iki iki kaldı.' },
@@ -38,7 +47,7 @@ window.EP = {
     { spk: 'A', text: 'Alexander Nübel: Avrupa gecelerinde kalenin sigortası. Leverkusen gecesini unutturmak istiyor.' },
     { spk: 'A', text: 'Ve Dolmabahçe. Avrupa gecelerinde bu tribünler Boğaz\'ı inletir.' },
     { spk: 'T', text: 'Haydi Kara Kartal, tarihinden al gücünü!' },
-    { spk: 'A', text: 'Ocak sonunda İstanbul soğuk olur. Hava tahminini maç haftası güncelleyeceğiz.' },
+    { spk: 'A', text: HAVA ? `Maç saatinde İstanbul'da hava ${HAVA.ozet.replace(', ', ' ve ')}, ${sz(HAVA.sicaklik)} derece bekleniyor.` : 'Ocak sonunda İstanbul soğuk olur. Hava tahminini maç haftası güncelleyeceğiz.' },
     { spk: 'A', text: 'Kâğıt üstünde iki takım başa baş. İlk golü atan büyük avantaj alır.' },
     { spk: 'T', text: 'Peki kim nasıl oynarsa avantajı alır?' },
     { spk: 'A', text: 'Beşiktaş ilk golü erken bulursa, Union öne çıkmak zorunda kalır ve arkada boşluk verir.' },
@@ -119,15 +128,20 @@ window.EP = {
 
   v2: [
     { k: 'hook',   seg: [0, 1], big: ['KARTAL', 'KALKIYOR MU?'], bigKeys: ['kartal', 'kalkıyor'], sub: 'DOLMABAHÇE · PERŞEMBE 20:45', clip: 'cold', img: 'istanbul.jpg' },
-    { k: 'stakes', seg: [2, 4], pts: 10, rank: 11, win: 13, draw: 11, games: 6 },
-    { k: 'rival',  seg: [5, 8], img: 'usg.jpg', imgs: [[5, 'usg.jpg'], [7, 'rakip_oyuncu.jpg']], name: 'UNION SG', key: 'union', facts: ['6 MAÇ · 12 PUAN', '7. SIRADA · 2 PUAN ÖNDE', 'SON MAÇ: LYON 2-2', 'TROSSARD SAKAT'] },
+    { k: 'stakes', seg: [2, 4], pts: tr.turnuva_puan, rank: tr.turnuva_sira, win: tr.turnuva_puan + 3, draw: tr.turnuva_puan + 1, games: tr.turnuva_mac },
+    { k: 'rival',  seg: [5, 6], img: 'usg.jpg', imgs: [[5, 'usg.jpg'], [6, 'rakip_oyuncu.jpg']], name: 'UNION SG', key: 'union', facts: ['BRÜKSEL · SARI-MAVİ', `${rk.turnuva_mac} MAÇ · ${rk.turnuva_puan} PUAN · ${rk.turnuva_sira}.`] },
+    { k: 'stats',  seg: [7, 8], kick: 'RAKAMLAR NE DİYOR? · AVRUPA LİGİ', src: 'KAYNAK: UEFA · ' + G._toplandi.slice(0, 10).split('-').reverse().join('.'),
+      rows: [ { l: 'PUAN', a: tr.turnuva_puan, b: rk.turnuva_puan, s: 7, key: 'rakamlara' },
+              { l: 'ATTIĞI GOL', a: tr.atilan, b: rk.atilan, s: 7, key: 'attı' },
+              { l: 'YEDİĞİ GOL', a: tr.yenilen, b: rk.yenilen, s: 7, key: 'yedi', az: true } ],
+      note: EKS.n ? 'BEŞİKTAŞ · ' + EKS.ekran : null, noteS: 8, noteKey: 'eksikler' },
     { k: 'wow',    seg: [9, 10], nums: [{ v: 6, u: '', s: 'MAÇ · HİÇ YENİLGİ YOK', key: 'kaybetmedi' }, { v: 0, u: '', s: 'ÜÇ GALİBİYET · ÜÇ BERABERLİK', pre: '3G 3B' }] },
     { k: 'clip',   seg: [11, 15], title: 'İSTANBUL\'DA YENİLGİ YOK', steps: [[13, 'ORKUN'], [14, 'KANATLAR'], [15, 'CEZA SAHASI']] },
     { k: 'players', seg: [16, 19], cards: [
       { s: 17, nm: 'ORKUN', img: 'oyuncu1.jpg', stat: 'OYUN KURUCU', line: 'Top onda, Beşiktaş nefes alır' },
       { s: 18, nm: 'VLAHOVİĆ', img: 'oyuncu2.jpg', stat: 'LİGİN GOL KRALI', line: 'Tek pozisyon yeter' },
       { s: 19, nm: 'NÜBEL', img: 'oyuncu3.jpg', stat: 'KALENİN SİGORTASI', line: 'Leverkusen gecesini unutturmak' } ] },
-    { k: 'crowd',  seg: [20, 22], img: 'tribun.jpg', img2: 'kartal2.jpg', kick: 'DOLMABAHÇE · TRİBÜN', chant: ['KARA', 'KARTAL'], chantKeys: ['kara', 'kartal'], wx: 'OCAK · SOĞUK · MAÇ HAFTASI GÜNCELLENECEK' },
+    { k: 'crowd',  seg: [20, 22], img: 'tribun.jpg', img2: 'kartal2.jpg', kick: 'DOLMABAHÇE · TRİBÜN', chant: ['KARA', 'KARTAL'], chantKeys: ['kara', 'kartal'], wx: HAVA ? `MAÇ SAATİ · ${HAVA.sicaklik}°C · ${HAVA.ozet.toLocaleUpperCase('tr-TR')}` : 'OCAK · SOĞUK · MAÇ HAFTASI GÜNCELLENECEK' },
     { k: 'fav',    seg: [23, 23], fav: 'BAŞA BAŞ', but: 'İLK GOLÜ ATAN AVANTAJI ALIR' },
     { k: 'clip',   seg: [24, 27], title: 'KİM NASIL OYNARSA', steps: [[25, 'ERKEN GOL'], [26, 'UNION SABRI'], [27, 'UZUN EŞİTLİK']] },
     { k: 'outro',  seg: [28, 30], img: 'kartal.jpg', next: 'SONRAKİ DURAK · LİG AŞAMASI SON HAFTA', chant: ['HAYDİ', 'BEŞİKTAŞ'] },

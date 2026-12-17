@@ -132,12 +132,12 @@ def karsilastir(a, b):
     return out, kontrol
 
 
-def segs_with(ep, G):
-    """Verilen değerlerle şablon cümleleri çöz (geçici guncel dosyası ile)."""
+def with_G(ep, G, fn):
+    """Verilen değerlerle bölümü yükle (geçici guncel dosyası ile)."""
     p = ROOT / 'futbol' / 'data' / f'{ep}_guncel.json'; eski = p.read_text() if p.exists() else None
     try:
         p.write_text(json.dumps({'degerler': G, 'toplandi': dt.datetime.now().isoformat(timespec='minutes'), 'durum': 'taslak'}, ensure_ascii=False))
-        return eplib.load_segs(ep)
+        return fn(ep)
     finally:
         p.write_text(eski) if eski is not None else p.unlink()
 
@@ -187,7 +187,10 @@ def main():
         T = json.loads(taslak.read_text()); T['durum'] = 'onaylı'; T['onay'] = f'{dt.datetime.now():%Y-%m-%d %H:%M}'
         (ROOT / 'futbol' / 'data' / f'{a.ep}_guncel.json').write_text(json.dumps(T, ensure_ascii=False, indent=1))
         print('onaylandı →', f'futbol/data/{a.ep}_guncel.json'); return
-    EP = eplib.load_ep(a.ep); mac = EP.get('mac')
+    takim = {'turnuva_mac': 0, 'turnuva_puan': 0, 'turnuva_sira': 0, 'atilan': 0, 'yenilen': 0, 'eksikler': []}
+    try: EP = eplib.load_ep(a.ep)
+    except Exception: EP = with_G(a.ep, {'tr': dict(takim), 'rakip': dict(takim), 'hava': None}, eplib.load_ep)  # ilk çalıştırma
+    mac = EP.get('mac')
     if not mac: sys.exit('veri dosyasında `mac` bloğu yok')
     p = PROMPT.format(bugun=dt.date.today().isoformat(), schema=SCHEMA, **mac)
     runs, kaynaklar = [], set()
@@ -199,7 +202,12 @@ def main():
     G, kontrol = karsilastir(runs[0], runs[1] if len(runs) > 1 else {})
     if len(runs) < 2: kontrol = ['yalnız TEK arama çalıştı: tüm sayılar ve eksikler elle doğrulanmalı']
     hv = hava(mac); G['hava'] = hv
-    eski = eplib.load_segs(a.ep); yeni = segs_with(a.ep, G)
+    taslak.write_text(json.dumps({'durum': 'taslak', 'toplandi': dt.datetime.now().isoformat(timespec='minutes'),
+                                  'kontrol': kontrol, 'kaynaklar': sorted(kaynaklar), 'degerler': G, 'ham': runs}, ensure_ascii=False, indent=1))
+    try: eski = eplib.load_segs(a.ep)
+    except Exception:  # ilk çalıştırma: sıfır değerli şablonla karşılaştır → şablonlu tüm replikler listelenir
+        eski = with_G(a.ep, {'tr': dict(takim), 'rakip': dict(takim), 'hava': None}, eplib.load_segs)
+    yeni = with_G(a.ep, G, eplib.load_segs); EP = with_G(a.ep, G, eplib.load_ep)
     md, deg = rapor(a.ep, G, kontrol, sorted(kaynaklar), hv, eski, yeni, EP)
     taslak.write_text(json.dumps({'durum': 'taslak', 'toplandi': dt.datetime.now().isoformat(timespec='minutes'),
                                   'kontrol': kontrol, 'kaynaklar': sorted(kaynaklar), 'degerler': G, 'ham': runs}, ensure_ascii=False, indent=1))

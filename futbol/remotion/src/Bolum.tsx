@@ -12,7 +12,7 @@ function setLook(look: string, D) {
   LOOK = look || 'gece'; C1 = D.home.c1; C2 = D.home.c2;
   NAVY = '#0B1324'; IVORY = '#F4EFE6'; GOLD = '#D4AF5A'; MUTE = 'rgba(244,239,230,.62)'; FAINT = 'rgba(244,239,230,.14)'; SHADE = '11,19,36';
   SERIF = "'Playfair Display'"; SANS = 'Manrope'; MONO = "'JetBrains Mono'";
-  if (LOOK === 'yayin') { NAVY = '#070B14'; GOLD = '#FFD23F'; SERIF = "'Unbounded'"; }
+  if (LOOK === 'yayin') { NAVY = '#1A2742'; SHADE = '16,24,42'; GOLD = '#FFD23F'; SERIF = "'Unbounded'"; }
   if (LOOK === 'kolaj') { NAVY = '#EDE6D6'; IVORY = '#17150F'; GOLD = D.home.c1; MUTE = 'rgba(23,21,15,.62)'; FAINT = 'rgba(23,21,15,.12)'; SHADE = '237,230,214'; }
 }
 const isY = () => LOOK === 'yayin', isK = () => LOOK === 'kolaj';
@@ -51,7 +51,7 @@ const Grain: React.FC = () => {
       <rect width="100%" height="100%" filter="url(#g)" /></svg></AbsoluteFill>);
 };
 const Vignette: React.FC = () => <AbsoluteFill style={{ background: isK() ? 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(90,60,20,.22) 100%)'
-  : 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 65%, rgba(0,0,0,.2) 100%)', pointerEvents: 'none' }} />;
+  : isY() ? 'none' : 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 65%, rgba(0,0,0,.2) 100%)', pointerEvents: 'none' }} />;
 
 const Brand: React.FC<{ V: boolean }> = ({ V }) => (
   <div style={{ position: 'absolute', left: V ? 60 : 64, top: V ? 70 : 48, display: 'flex', alignItems: 'center', gap: 14, opacity: .92 }}>
@@ -109,9 +109,9 @@ const Photo: React.FC<{ src: string; T: number; t0: number; t1: number; move?: s
   if (isK()) return (<AbsoluteFill><Bg T={T} /><Card k={Math.round(t0)} V={V}>{img('grayscale(1) contrast(1.35) brightness(1.08)')}
       <AbsoluteFill style={{ backgroundImage: 'radial-gradient(rgba(20,16,8,.55) 1.1px, transparent 1.6px)', backgroundSize: '6px 6px', mixBlendMode: 'multiply', opacity: .55 }} />
       <AbsoluteFill style={{ background: C1, mixBlendMode: 'screen', opacity: .22 }} /></Card></AbsoluteFill>);
-  if (isY()) return (<AbsoluteFill style={{ overflow: 'hidden' }}>{img('contrast(1.1) saturate(1.2) brightness(1.14)')}
-    <AbsoluteFill style={{ background: `linear-gradient(100deg, rgba(7,11,20,.72) 0%, rgba(7,11,20,.4) 32%, ${C1}26 52%, rgba(7,11,20,0) 70%)` }} />
-    <AbsoluteFill style={{ background: 'linear-gradient(0deg, rgba(7,11,20,.62) 0%, rgba(7,11,20,0) 30%)' }} />
+  if (isY()) return (<AbsoluteFill style={{ overflow: 'hidden' }}>{img('contrast(1.06) saturate(1.2) brightness(1.24)')}
+    <AbsoluteFill style={{ background: `linear-gradient(100deg, rgba(16,24,42,.5) 0%, rgba(16,24,42,.24) 30%, ${C1}1A 50%, rgba(16,24,42,0) 64%)` }} />
+    <AbsoluteFill style={{ background: 'linear-gradient(0deg, rgba(16,24,42,.42) 0%, rgba(16,24,42,0) 26%)' }} />
     <AbsoluteFill style={{ backgroundImage: 'repeating-linear-gradient(115deg, rgba(255,255,255,.02) 0 2px, transparent 2px 14px)' }} /></AbsoluteFill>);
   return (<AbsoluteFill style={{ overflow: 'hidden' }}>{img()}
     <AbsoluteFill style={{ background: `linear-gradient(90deg, rgba(11,19,36,${dim + .4}) 0%, rgba(11,19,36,${dim}) 45%, rgba(11,19,36,${dim * .3}) 100%)` }} />
@@ -133,7 +133,7 @@ const Bg: React.FC<{ T: number; c1?: string; c2?: string }> = ({ T, c1, c2 }) =>
     const bw = lum(c1) < .15 && lum(c2) > .8;
     const mk = bw || !vv ? 'linear-gradient(180deg, #000 55%, transparent 78%)' : 'linear-gradient(180deg, #000 72%, transparent)';   // çubuklar altyazı bandına inmesin
     const fade = { WebkitMaskImage: mk, maskImage: mk };   // yatayda da: sarı çubuk beyaz altyazının altına girmesin
-    return (<AbsoluteFill style={{ background: '#070B14', overflow: 'hidden' }}>
+    return (<AbsoluteFill style={{ background: `radial-gradient(circle at 28% 38%, #34507F 0%, #22355A 45%, #1A2742 100%)`, overflow: 'hidden' }}>
       <div style={{ ...fade, position: 'absolute', right: -200 + dx, top: -100, width: 900, height: hh, background: bw ? 'repeating-linear-gradient(90deg, #0B0B0B 0 64px, #EDEDED 64px 128px)' : (c1 || C1), transform: 'skewX(-18deg)', opacity: bw ? .5 : .85 }} />
       <div style={{ ...fade, position: 'absolute', right: 520 + dx, top: -100, width: 90, height: hh, background: c2 || C2, transform: 'skewX(-18deg)', opacity: .9 }} />
       <div style={{ ...fade, position: 'absolute', right: 640 + dx, top: -100, width: 26, height: hh, background: bw ? '#8C8C8C' : GOLD, transform: 'skewX(-18deg)' }} />
@@ -160,7 +160,7 @@ const Captions: React.FC<{ D: any; T: number; V: boolean }> = ({ D, T, V }) => {
   const li = Math.max(0, lines.findIndex(l => l.includes(wi))), page = lines.slice(li - (li % 2), li - (li % 2) + 2);
   const a = win(T, s.t0 - .15, s.t0) * (1 - win(T, s.t1 + .1, s.t1 + .3));
   return (<div style={{ position: 'absolute', left: 0, right: 0, bottom: V ? 300 : 70, textAlign: 'center', opacity: a }}>
-    {!isK() && <div style={{ position: 'absolute', left: 0, right: 0, top: -60, bottom: -70, background: `linear-gradient(180deg, rgba(${SHADE},0), rgba(${SHADE},.75) 45%, rgba(${SHADE},.85))`, zIndex: -1 }} />}
+    {!isK() && <div style={{ position: 'absolute', left: 0, right: 0, top: -60, bottom: -70, background: `linear-gradient(180deg, rgba(${SHADE},0), rgba(${SHADE},${isY() ? .42 : .75}) 45%, rgba(${SHADE},${isY() ? .5 : .85}))`, zIndex: -1 }} />}
     {page.map((l, k) => (<div key={k} style={{ fontFamily: SANS, fontWeight: 800, fontSize: V ? 64 : 54, lineHeight: 1.22 }}>
       <span style={isK() ? { background: '#FBF8F1', padding: '2px 18px', boxShadow: '3px 6px 12px rgba(60,40,10,.2)', display: 'inline-block', transform: `rotate(${k ? .6 : -.5}deg)` } : {}}>
       {l.map(i => { const w = s.words[i], on = T >= w.t0 && T < w.t1 + .05, past = T >= w.t1;
@@ -195,7 +195,7 @@ const Hook = ({ D, S, ep, V }) => {
   return (<AbsoluteFill style={{ background: NAVY }}>
     {T < s1 + .6 && (cold ? <Sequence from={0}><AbsoluteFill style={{ opacity: 1 - win(T, s1, s1 + .5) }}>
         <Vid src={staticFile(`${ep}/${cold.file}`)} startFrom={Math.max(0, Math.round((S.t0 - cold.t0) * FPS))} V={V} />
-        {!isK() && <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(11,19,36,.85), rgba(11,19,36,.25))' }} />}</AbsoluteFill></Sequence>
+        {!isK() && <AbsoluteFill style={{ background: isY() ? 'linear-gradient(90deg, rgba(16,24,42,.42), rgba(16,24,42,0) 60%)' : 'linear-gradient(90deg, rgba(11,19,36,.85), rgba(11,19,36,.25))' }} />}</AbsoluteFill></Sequence>
       : <Photo V={V} src={staticFile(`${ep}/${S.img}`)} T={T} t0={S.t0} t1={s1} />)}
     {T < s1 + .4 && <div style={{ opacity: 1 - win(T, s1, s1 + .3) }}>
       <Big T={T} items={[{ t: S.big[0], at: wT(D, S.seg[0], (S.bigKeys || ['bir'])[0]) }, { t: S.big[1], at: wT(D, S.seg[0], (S.bigKeys || ['', 'galibiyet'])[1]), c: GOLD }]} size={V ? 170 : 190} y={V ? 520 : 250} /></div>}
@@ -217,7 +217,7 @@ const Stakes = ({ D, S, V }) => {
     <Big T={T} items={[{ t: 'NEDEN', at: S.t0 + .15 }, { t: 'ÖNEMLİ?', at: S.t0 + .35, c: GOLD }]} size={V ? 120 : 110} y={V ? 260 : 140} />
     <div style={{ position: 'absolute', right: V ? 60 : 150, top: V ? 560 : 170, textAlign: 'right', opacity: eOut(win(T, D.segs[a].t0, D.segs[a].t0 + .4)) }}>
       {(() => { const dr = tdr != null && T >= tdr, lab = dr ? 'BERABERLİKTE' : T >= win12 ? 'KAZANIRSA' : 'ŞU AN', val = dr ? S.draw : cnt, col = dr ? IVORY : T >= win12 ? GOLD : IVORY;
-        return (<div style={isY() ? { background: '#070B14', padding: '18px 34px 22px', transform: 'skewX(-9deg)', boxShadow: '0 14px 40px rgba(0,0,0,.5)' } : {}}>
+        return (<div style={isY() ? { background: parseInt(C1.slice(1, 3), 16) + parseInt(C1.slice(3, 5), 16) + parseInt(C1.slice(5, 7), 16) < 120 ? '#34507F' : C1, padding: '18px 34px 22px', transform: 'skewX(-9deg)', boxShadow: '0 10px 28px rgba(0,0,0,.25)' } : {}}>
           <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 5, color: dr ? MUTE : T >= win12 ? GOLD : MUTE }}>{lab}</div>
           <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: isY() ? 170 : 210, lineHeight: 1, color: col }}>{val}{dr ? <span style={{ fontSize: 60, marginLeft: 12 }}>?</span> : null}<span style={{ fontSize: 60, marginLeft: 16 }}>PUAN</span></div></div>); })()}
       <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 34, color: IVORY }}>{S.rank}. SIRA · {S.games || 4} MAÇ</div>
@@ -271,7 +271,7 @@ const Clip = ({ D, S, ep, V, name }) => {
   return (<AbsoluteFill style={{ background: NAVY }}>
     {c ? <Vid src={staticFile(`${ep}/${c.file}`)} startFrom={Math.max(0, Math.round((S.t0 - c.t0) * FPS))} V={V} />
       : <Glow c1={D.home.c1} T={T} />}
-    {!isK() && <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(11,19,36,.55) 0%, rgba(11,19,36,0) 24%)' }} />}
+    {!isK() && <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(${SHADE},${isY() ? .28 : .55}) 0%, rgba(${SHADE},0) 22%)` }} />}
     <Big T={T} items={[{ t: S.title, at: S.t0 + .15 }]} size={V ? 80 : 74} y={V ? 190 : 120} x={V ? 60 : 110} />
     <div style={{ position: 'absolute', left: V ? 60 : 110, top: V ? 310 : 225, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
       {S.steps.map(([si, lab], i) => <Chip key={i} T={T} at={D.segs[si].t0 - .1} text={`${i + 1} · ${lab}`} c={i === cur ? GOLD : MUTE} />)}
@@ -342,7 +342,7 @@ const Stats = ({ D, S, V }) => {
   const rows = S.rows.slice(0, 4), half = W / 2 - (V ? 170 : 150);
   const pTop = V ? 400 : 180, pBot = y0 + rows.length * gap + (S.note ? (V ? 110 : 90) : 10) + (S.src ? 34 : 0), po = eOut(win(T, S.t0, S.t0 + .4));
   return (<AbsoluteFill><Glow c1={tr.c1} c2={rk.c1} T={T} />
-    <div style={{ position: 'absolute', left: x0 - (V ? 30 : 70), width: W + (V ? 60 : 140), top: pTop, height: pBot - pTop, opacity: po, background: 'rgba(7,11,20,.92)',
+    <div style={{ position: 'absolute', left: x0 - (V ? 30 : 70), width: W + (V ? 60 : 140), top: pTop, height: pBot - pTop, opacity: po, background: isY() ? 'rgba(20,30,52,.9)' : 'rgba(7,11,20,.92)',
       borderTop: `6px solid ${GOLD}`, boxShadow: '0 30px 80px rgba(0,0,0,.55)', transform: `translateY(${(1 - po) * 30}px)` }} />
     <div style={{ position: 'absolute', left: 0, right: 0, top: V ? 300 : 110, textAlign: 'center' }}><Chip T={T} at={S.t0 + .1} text={S.kick || 'RAKAMLAR NE DİYOR?'} big /></div>
     {[[tr, x0, 'flex-start'], [rk, x0 + W, 'flex-end']].map(([t, x, al]: any, i) => { const o = eOut(win(T, S.t0 + .2 + i * .15, S.t0 + .6 + i * .15));

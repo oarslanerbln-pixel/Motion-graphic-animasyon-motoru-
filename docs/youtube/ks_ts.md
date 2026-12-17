@@ -5,10 +5,10 @@ Maç: 17 Aralık 2026 Perşembe, 23:00 TSİ, Rajko Mitić (Marakana), Belgrad ·
 ## Yayın planı
 | Ne | Dosya | Planlanan yayın (TSİ) |
 |---|---|---|
-| Uzun video | `kirksekiz_ks-ts_yayin_1920x1080.mp4` (2:31) | **15 Aralık Salı 21:00** |
-| Short 1 · Son maç, son düdük | `kirksekiz_ks-ts_kesit1_1080x1920.mp4` | 16 Aralık 12:00 |
-| Short 2 · Üst üste 90+ gol | `kirksekiz_ks-ts_kesit2_1080x1920.mp4` | 16 Aralık 19:00 |
-| Short 3 · 3 kilit isim + Marakana | `kirksekiz_ks-ts_kesit3_1080x1920.mp4` | 17 Aralık 12:00 |
+| Uzun video | `kirksekiz_ks-ts_yayin_1920x1080.mp4` (2:31) | **17 Aralık, hazır olur olmaz (≈21:30)** |
+| Short 1 · Son maç, son düdük | `kirksekiz_ks-ts_kesit1_1080x1920.mp4` | 17 Aralık, uzun videodan hemen sonra |
+| Short 2 · Üst üste 90+ gol | `kirksekiz_ks-ts_kesit2_1080x1920.mp4` | 17 Aralık 22:00 |
+| Short 3 · 3 kilit isim + Marakana | `kirksekiz_ks-ts_kesit3_1080x1920.mp4` | 17 Aralık 22:40 |
 
 Küçük resim: `out/ks_ts/thumbnail_1280x720.jpg` · Altyazı: `out/ks_ts/ks_ts.tr.srt`
 
