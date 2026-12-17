@@ -11,7 +11,7 @@
   const load=(src,opt)=>new Promise(r=>{const s=document.createElement('script');s.src=src;
     s.onload=()=>r(true);s.onerror=()=>{if(!opt)console.error('yüklenemedi: '+src);r(false)};document.head.appendChild(s)});
   // _tl.js = TTS sonrası gerçek zamanlar (opsiyonel). Yoksa hece hızına göre tahmini zaman kullanılır.
-  window.__boot=load('data/'+ep+'.js').then(()=>load('data/'+ep+'_tl.js',true)).then(()=>load(js+'.js'));
+  window.__boot=load('tr_sayi.js').then(()=>fetch('data/'+ep+'_guncel.json').then(r=>r.ok?r.json():null).catch(()=>null)).then(j=>{if(j)window.G=Object.assign({},j.degerler,{_toplandi:j.toplandi,_durum:j.durum});}).then(()=>load('data/'+ep+'.js')).then(()=>load('data/'+ep+'_tl.js',true)).then(()=>load(js+'.js'));
 })();
 </script>
 </body></html>
