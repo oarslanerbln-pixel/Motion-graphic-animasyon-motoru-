@@ -28,13 +28,14 @@ Alternatif: `6 maçtır yenilmeyen Union SG Dolmabahçe'de: Beşiktaş nasıl ka
 Avrupa Ligi 7. hafta: Beşiktaş perşembe 20:45'te Dolmabahçe'de Union Saint-Gilloise'ı ağırlıyor. Beşiktaş 10 puanla 11. sırada; Belçika ekibi 12 puanla 7. sırada ve bu Avrupa Ligi'nde hiç kaybetmedi. Leverkusen'de dört gol yiyen, üç gün sonra Gaziantep'te üç atan Kartal yeniden kalkıyor mu? Neden önemli, rakip kim, plan ne, kilit isimler kimler? Hepsi 2,5 dakikada.
 
 00:00 Giriş ve neden önemli?
-00:27 Rakibi tanı: Union SG
-00:46 Asıl ilginç kısım
-00:56 Plan: yenilmez takım nasıl aşılır?
-01:19 3 kilit isim
-01:37 Tribün
-01:50 Denge ve kim nasıl oynarsa
-02:13 Tahmin ligi
+00:26 Rakibi tanı: Union SG
+00:39 Rakamlar ve eksikler
+00:50 Asıl ilginç kısım
+01:00 Plan: yenilmez takım nasıl aşılır?
+01:24 3 kilit isim
+01:41 Tribün
+01:54 Denge ve kim nasıl oynarsa
+02:17 Tahmin ligi
 
 📌 Skor tahminini yorumlara yaz; maçtan sonra birlikte bakalım.
 
