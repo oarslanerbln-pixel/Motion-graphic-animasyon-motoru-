@@ -69,10 +69,11 @@ function playEval(ep: EP, pl: Play, T: number) {
 // ---------- saha dokusu (canvas: şeritler + gürültü + çizgiler) ----------
 const pitchTex = () => {
   const S = 28, M = 6, c = document.createElement('canvas'); c.width = (PW + 2 * M) * S; c.height = (PH + 2 * M) * S; const g = c.getContext('2d')!;
-  for (let i = 0; i < Math.ceil((PW + 2 * M) / 5.25); i++) { g.fillStyle = i % 2 ? '#277A38' : '#2E8840'; g.fillRect(i * 5.25 * S, 0, 5.25 * S + 1, c.height); }
+  for (let i = 0; i < Math.ceil((PW + 2 * M) / 5.25); i++) { g.fillStyle = i % 2 ? '#23803A' : '#3BA753'; g.fillRect(i * 5.25 * S, 0, 5.25 * S + 1, c.height); }
+  for (let j = 0; j < Math.ceil((PH + 2 * M) / 6.8); j++) if (j % 2) { g.fillStyle = 'rgba(255,255,255,.035)'; g.fillRect(0, j * 6.8 * S, c.width, 6.8 * S + 1); }
   let a = 9; const r = () => (a = (a * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 90000; i++) { const x = r() * c.width, y = r() * c.height, l = .3 + r() * .8; g.fillStyle = `rgba(${r() < .5 ? '0,0,0' : '160,220,150'},${.04 + r() * .05})`; g.fillRect(x, y, 1.2, l * S * .25); }
-  const grd = g.createRadialGradient(c.width / 2, c.height / 2, 0, c.width / 2, c.height / 2, c.width * .6); grd.addColorStop(0, 'rgba(255,255,255,0)'); grd.addColorStop(1, 'rgba(0,0,0,.1)'); g.fillStyle = grd; g.fillRect(0, 0, c.width, c.height);
+  const grd = g.createRadialGradient(c.width / 2, c.height / 2, 0, c.width / 2, c.height / 2, c.width * .6); grd.addColorStop(0, 'rgba(255,250,225,.08)'); grd.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = grd; g.fillRect(0, 0, c.width, c.height);
   g.strokeStyle = 'rgba(245,248,240,.92)'; g.lineWidth = .13 * S; const m = (v: number) => (v + M) * S;
   g.strokeRect(m(0), m(0), PW * S, PH * S); g.beginPath(); g.moveTo(m(PW / 2), m(0)); g.lineTo(m(PW / 2), m(PH)); g.stroke();
   g.beginPath(); g.arc(m(PW / 2), m(PH / 2), 9.15 * S, 0, 7); g.stroke(); g.fillStyle = 'rgba(245,248,240,.92)';
@@ -153,14 +154,14 @@ const Scene: React.FC<{ ep: EP; play: Play; gltf: any; title?: string; steps?: [
 
   const gold = '#D4AF5A';
   return (<>
-    <color attach="background" args={['#1B2638']} />
-    <hemisphereLight args={['#DCE6FF', '#2A3A24', 1.0]} />
+    <color attach="background" args={['#5F7FA8']} />
+    <hemisphereLight args={['#E6EEFF', '#3C5A34', 1.1]} />
     <directionalLight position={[-30, 70, 40]} intensity={2.5} castShadow shadow-mapSize={[4096, 4096]} shadow-bias={-.0004}
       shadow-camera-left={-70} shadow-camera-right={70} shadow-camera-top={50} shadow-camera-bottom={-50} shadow-camera-near={10} shadow-camera-far={200} shadow-radius={3} />
     <directionalLight position={[40, 25, -60]} intensity={1.4} color={'#CFE0FF'} />
     <spotLight position={[60, 55, -50]} angle={.6} penumbra={.8} intensity={1800} distance={0} decay={1.4} color={'#FFF1DA'} />
     {/* zemin + saha */}
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -.02, 0]} receiveShadow><planeGeometry args={[400, 300]} /><meshStandardMaterial color={'#1A2330'} roughness={1} /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -.02, 0]} receiveShadow><planeGeometry args={[400, 300]} /><meshStandardMaterial color={'#25713A'} roughness={1} /></mesh>
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[PW + 12, PH + 12]} /><meshStandardMaterial map={tex} roughness={.82} /></mesh>
     {/* kaleler */}
     {[-1, 1].map(s => (<group key={s} position={[s * PW / 2, 0, 0]}>
@@ -237,8 +238,8 @@ export const Taktik3D: React.FC<{ ep: EP; play: Play; title?: string; kick?: str
     Promise.all([new GLTFLoader().loadAsync(staticFile('models/Xbot.glb')), fonts])
     .then(([g]) => { setG(g); continueRender(h); }).catch(e => { console.error(e); continueRender(h); }); }, [h]);
   const tIn = interpolate(f, [8, 26], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-  return (<AbsoluteFill style={{ background: '#1B2638' }}>
-    <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.2 }}>
+  return (<AbsoluteFill style={{ background: '#5F7FA8' }}>
+    <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.18 }}>
       {gltf && <Scene ep={ep} play={play} gltf={gltf} />}
     </ThreeCanvas>
     {bar && (() => { const v = Math.max(0, f / fps - (play.lead ?? .6)), RV = remap(play, v), secs = Math.floor((bar.min || 0) * 60 + RV.tp), mm = Math.floor(secs / 60), ss = String(secs % 60).padStart(2, '0');
