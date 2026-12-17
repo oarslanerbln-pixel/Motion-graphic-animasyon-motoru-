@@ -1,0 +1,791 @@
+{
+ "durum": "onaylı",
+ "toplandi": "2026-12-17T17:45",
+ "kontrol": [
+  "tr.turnuva_sira: 7 ≠ 11",
+  "tr.eksikler: \"amir murillo\" yalnız bir kaynakta",
+  "tr.eksikler: \"dusan vlahovic\" yalnız bir kaynakta",
+  "tr.eksikler: \"taylan bulut\" yalnız bir kaynakta",
+  "rakip.lig_puan: 35 ≠ 38",
+  "rakip.eksikler: \"m. biondic\" yalnız bir kaynakta",
+  "rakip.eksikler: \"massire sylla\" yalnız bir kaynakta",
+  "rakip.eksikler: \"nikki havenaar\" yalnız bir kaynakta",
+  "rakip.eksikler: \"ross sykes\" yalnız bir kaynakta",
+  "rakip.eksikler: \"vic chambaere\" yalnız bir kaynakta",
+  "ÇÖZÜLDÜ: tr.turnuva_sira = 11 (USG 12 puanla 7.; BJK 10 puanla 7. olamaz; 15.12 kaynakları 11. diyor)",
+  "ÇÖZÜLDÜ: Trossard = sakat (TRT Spor/ensonhaber: Leverkusen maçında adale; \"cezalı\" Gaziantep lig maçı içindi)"
+ ],
+ "kaynaklar": [
+  "365scores.com",
+  "aiscore.com",
+  "ajansspor.com",
+  "aspor.com.tr",
+  "beinsports.com",
+  "beinsports.com.tr",
+  "besoccer.com",
+  "betballers.com",
+  "birgun.net",
+  "bolgegazetesivan.com",
+  "dha.com.tr",
+  "dongqiudi.com",
+  "duhuliye.com",
+  "flashscore.com",
+  "forebet.com",
+  "fotmob.com",
+  "fotomac.com.tr",
+  "foxsports.com",
+  "futbol24.com",
+  "goal.com",
+  "gundembesiktas.com",
+  "haberler.com",
+  "kartalhaber.com",
+  "kickoffscore.com",
+  "match-analytix.com",
+  "ntv.com.tr",
+  "onikinciadam.net",
+  "premierleague.com",
+  "rusg.brussels",
+  "skysports.com",
+  "sofascore.com",
+  "sportpress.international",
+  "sportsgambler.com",
+  "sportsmole.co.uk",
+  "sportstats365.com",
+  "standings.nz",
+  "statz.ai",
+  "substack.com",
+  "thefishy.co.uk",
+  "thescore.com",
+  "tntsports.co.uk",
+  "tufutbolero.com",
+  "turkiyetoday.com",
+  "uefa.com",
+  "vavel.com",
+  "voetbalgokken.nl",
+  "whoscored.com",
+  "wikipedia.org",
+  "youtube.com"
+ ],
+ "degerler": {
+  "tr": {
+   "ad": "Beşiktaş",
+   "turnuva_puan": 10,
+   "turnuva_sira": 11,
+   "turnuva_mac": 6,
+   "galibiyet": 3,
+   "beraberlik": 1,
+   "maglubiyet": 2,
+   "atilan": 13,
+   "yenilen": 13,
+   "lig_sira": 3,
+   "lig_puan": 32,
+   "son5": [
+    {
+     "tarih": "2026-12-10",
+     "rakip": "Bayer Leverkusen",
+     "ic_dis": "dış",
+     "skor": "0-4",
+     "turnuva": "UEL"
+    },
+    {
+     "tarih": "2026-12-06",
+     "rakip": "Samsunspor",
+     "ic_dis": "iç",
+     "skor": "6-2",
+     "turnuva": "Süper Lig"
+    },
+    {
+     "tarih": "2026-11-30",
+     "rakip": "Galatasaray",
+     "ic_dis": "iç",
+     "skor": "1-1",
+     "turnuva": "Süper Lig"
+    },
+    {
+     "tarih": "2026-11-26",
+     "rakip": "Hapoel Be'er Sheva",
+     "ic_dis": "iç",
+     "skor": "2-1",
+     "turnuva": "UEL"
+    },
+    {
+     "tarih": "2026-11-22",
+     "rakip": "Konyaspor",
+     "ic_dis": "dış",
+     "skor": "4-2",
+     "turnuva": "Süper Lig"
+    }
+   ],
+   "eksikler": [
+    {
+     "oyuncu": "Emmanuel Agbadou",
+     "neden": "sakat",
+     "not": "ayak bileği/diz",
+     "teyit": "iki kaynak"
+    },
+    {
+     "oyuncu": "Leandro Trossard",
+     "neden": "sakat",
+     "not": "Leverkusen maçında arka adale (25. dk); Gaziantep cezası yalnız ligde. USG maçına yetişmesi belirsiz.",
+     "teyit": "iki kaynak"
+    },
+    {
+     "oyuncu": "Wilfred Ndidi",
+     "neden": "sakat",
+     "not": "kas/uyluk",
+     "teyit": "iki kaynak"
+    },
+    {
+     "oyuncu": "Dušan Vlahović",
+     "neden": "belirsiz",
+     "not": "Hafif sakatlık sonrası takıma katıldılar, maç gününe kadar takip edilecekler.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Amir Murillo",
+     "neden": "belirsiz",
+     "not": "Hafif sakatlık sonrası takıma katıldılar, maç gününe kadar takip edilecekler.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Taylan Bulut",
+     "neden": "belirsiz",
+     "not": "Hastalık",
+     "teyit": "TEK KAYNAK"
+    }
+   ],
+   "teknik_direktor": "Vincenzo Italiano"
+  },
+  "rakip": {
+   "ad": "Union Saint-Gilloise",
+   "turnuva_puan": 12,
+   "turnuva_sira": 7,
+   "turnuva_mac": 6,
+   "galibiyet": 3,
+   "beraberlik": 3,
+   "maglubiyet": 0,
+   "atilan": 14,
+   "yenilen": 6,
+   "lig_sira": 1,
+   "lig_puan": 35,
+   "son5": [
+    {
+     "tarih": "2026-12-13",
+     "rakip": "KV Mechelen",
+     "ic_dis": "dış",
+     "skor": "4-0",
+     "turnuva": "Pro League"
+    },
+    {
+     "tarih": "2026-12-10",
+     "rakip": "Lyon",
+     "ic_dis": "dış",
+     "skor": "2-2",
+     "turnuva": "UEL"
+    },
+    {
+     "tarih": "2026-12-04",
+     "rakip": "Westerlo",
+     "ic_dis": "iç",
+     "skor": "3-2",
+     "turnuva": "Belçika Kupası"
+    },
+    {
+     "tarih": "2026-11-29",
+     "rakip": "KAA Gent",
+     "ic_dis": "iç",
+     "skor": "3-1",
+     "turnuva": "Pro League"
+    },
+    {
+     "tarih": "2026-11-26",
+     "rakip": "Lech Poznań",
+     "ic_dis": "iç",
+     "skor": "2-2",
+     "turnuva": "UEL"
+    }
+   ],
+   "eksikler": [
+    {
+     "oyuncu": "Kevin Mac Allister",
+     "neden": "sakat",
+     "not": "Çapraz bağ sakatlığı - Haziran 2027'ye kadar yok",
+     "teyit": "iki kaynak"
+    },
+    {
+     "oyuncu": "Ross Sykes",
+     "neden": "sakat",
+     "not": "Kas yaralanması nedeniyle tedavi görüyor.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Nikki Havenaar",
+     "neden": "sakat",
+     "not": "Kas sakatlığı.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "M. Biondic",
+     "neden": "sakat",
+     "not": "Ayak bileği sakatlığı.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Massiré Sylla",
+     "neden": "cezalı",
+     "not": "Cezalı",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Vic Chambaere",
+     "neden": "sakat",
+     "not": "Sakat",
+     "teyit": "TEK KAYNAK"
+    }
+   ],
+   "teknik_direktor": null
+  },
+  "istatistik": [
+   {
+    "baslik": "Avrupa Ligi'nde Atılan Gol",
+    "tr": 13,
+    "rakip": 14,
+    "birim": "gol",
+    "kapsam": "Avrupa Ligi",
+    "kaynak": "TNT Sports / Statz AI",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Avrupa Ligi'nde Yenilen Gol",
+    "tr": 13,
+    "rakip": 6,
+    "birim": "gol",
+    "kapsam": "Avrupa Ligi",
+    "kaynak": "TNT Sports / Statz AI",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Avrupa Ligi'nde Galibiyet Sayısı",
+    "tr": 3,
+    "rakip": 3,
+    "birim": "maç",
+    "kapsam": "Avrupa Ligi",
+    "kaynak": "TNT Sports / Statz AI",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "En Golcü Oyuncunun Toplam Golü",
+    "tr": 14,
+    "rakip": 10,
+    "birim": "gol",
+    "kapsam": "Tüm Kulvarlar",
+    "kaynak": "FotMob / Wikipedia",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Ligde Kalesini Gole Kapatma Sayısı",
+    "tr": 4,
+    "rakip": 8,
+    "birim": "maç",
+    "kapsam": "Lig",
+    "kaynak": "Statz AI / FotMob",
+    "dogrulama": "tek kaynak"
+   }
+  ],
+  "ilginc": [
+   {
+    "bilgi": "Beşiktaş, İtalyan teknik direktör Vincenzo Italiano yönetiminde 2026-27 sezonuna tarihi bir savunma performansıyla girdi; takım sezonun ilk 5 resmi maçında kalesini tamamen gole kapatarak son 5 sezonun en iyi başlangıcına imza attı.",
+    "kaynak": "Türkiye Today"
+   },
+   {
+    "bilgi": "Beşiktaş'ın kadrosuna kattığı dünyaca ünlü Sırp golcü Dusan Vlahovic, bu sezon siyah-beyazlı formayla çıktığı maçlarda 14 gol atarak takımın açık ara en büyük hücum silahı konumuna geldi.",
+    "kaynak": "FotMob / Statz AI"
+   },
+   {
+    "bilgi": "Union Saint-Gilloise, Belçika Pro League'de bu sezon oynadığı 13 maçta 11 galibiyet ve 2 beraberlik alarak henüz hiçbir takıma boyun eğmedi ve namağlup unvanını koruyor.",
+    "kaynak": "Futbol24"
+   }
+  ],
+  "son_karsilasma": [],
+  "_model": "gemini-3.1-pro-preview",
+  "_aramalar": [
+   "Union Saint-Gilloise injuries suspensions December 2026",
+   "Union Saint-Gilloise Belgian Pro League standings 2026-2027",
+   "\"Union Saint-Gilloise\" Europa League 2026-2027 standings",
+   "\"Besiktas\" Europa League 2026-2027 standings",
+   "Besiktas Super Lig standings 2026-2027",
+   "Union Saint-Gilloise last 5 matches results December 2026",
+   "Besiktas last 5 matches results December 2026",
+   "Besiktas injuries suspensions December 2026",
+   "Besiktas top scorer 2026-2027",
+   "Union Saint-Gilloise top scorer 2026-2027",
+   "Besiktas clean sheets 2026-2027",
+   "Union Saint-Gilloise clean sheets 2026-2027",
+   "Besiktas vs Union Saint-Gilloise head to head"
+  ],
+  "_not": "İstenen bilgileri 17 Aralık 2026 tarihi itibarıyla güncel web aramalarına dayanarak aşağıda sunuyorum:\n\n**1. Takımların Güncel Durumu (Avrupa Ligi ve Kendi Ligleri)**\n*   **Beşiktaş:**\n    *   **UEFA Avrupa Ligi:** 7. sıra. Puan: 10. Oynanan Maç: 6 (3 Galibiyet, 1 Beraberlik, 2 Mağlubiyet). Atılan Gol: 13, Yenilen Gol: 13. *(Kaynak: TNT Sports / The Fishy, Aralık 2026)*\n    *   **Süper Lig:** 3. sıra. Puan: 32 (15 maçta 10G, 2B, 3M). *(Kaynak: Sports Mole / Goal.com, Aralık 2026)*\n*   **Union Saint-Gilloise:**\n    *   **UEFA Avrupa Ligi:** 7. sıra (Averajla 7-8. sıra bandında). Puan: 12. Oynanan Maç: 6 (3 Galibiyet, 3 Beraberlik, 0 Mağlubiyet). Atılan Gol: 14, Yenilen Gol: 6. *(Kaynak: Statz AI / TNT Sports, Aralık 2026)*\n    *   **Belçika Pro League:** 1. sıra. Puan: 35 (13 maçta 11G, 2B, 0M). *(Kaynak: Futbol24 / VAVEL, Aralık 2026)*\n\n**2. Her İki Takımın Tüm Kulvarlarda Son 5 Maçı (En Yeni Önce)**\n*   **Beşiktaş:**\n    *   10 Aralık 2026: Bayer Leverkusen 4 - 0 Beşiktaş (Mağlubiyet - UEL)\n    *   6 Aralık 2026: Beşiktaş 6 - 2 Samsunspor (Galibiyet - Süper Lig)\n    *   30 Kasım 2026: Beşiktaş 1 - 1 Galatasaray (Beraberlik - Süper Lig)\n    *   26 Kasım 2026: Beşiktaş 2 - 1 Hapoel Be'er Sheva (Galibiyet - UEL)\n    *   22 Kasım 2026: Konyaspor 2 - 4 Beşiktaş (Galibiyet - Süper Lig)\n    *(Kaynak: VAVEL / Futbol24, 10 Aralık 2026)*\n*   **Union Saint-Gilloise:**\n    *   13 Aralık 2026: KV Mechelen 0 - 4 Union Saint-Gilloise (Galibiyet - Pro League)\n    *   10 Aralık 2026: Lyon 2 - 2 Union Saint-Gilloise (Beraberlik - UEL)\n    *   4 Aralık 2026: Union Saint-Gilloise 3 - 2 Westerlo (Galibiyet - Belçika Kupası)\n    *   29 Kasım 2026: Union Saint-Gilloise 3 - 1 KAA Gent (Galibiyet - Pro League)\n    *   26 Kasım 2026: Union Saint-Gilloise 2 - 2 Lech Poznań (Beraberlik - UEL)\n    *(Kaynak: AiScore / Futbol24, 13 Aralık 2026)*\n\n**3. Sakat / Cezalı / Belirsiz Oyuncular (Son Haberler)**\n*   **Beşiktaş:** Leandro Trossard (Sarı kart cezalısı), Wilfred Ndidi (Sakat - kas/uyluk), Emmanuel Agbadou (Sakat - ayak bileği/diz) ve Taylan Bulut (Hastalık) kadroda yer almıyor. Sakatlıklarını atlatan Dusan Vlahovic ve Amir Murillo ise takıma geri döndü. *(Kaynak: All Football / Haberler.com, 13 Aralık 2026)*\n*   **Union Saint-Gilloise:** Massiré Sylla (Cezalı), Kevin Mac Allister (Çapraz bağ sakatlığı - Haziran 2027'ye kadar yok) ve Vic Chambaere (Sakat) eksik oyuncular. Ross Sykes, Rob Schoofs ve Raul Florucz ise sakatlıklarını atlatarak takıma yeni katıldı. *(Kaynak: TuFutbolero / FotMob, 13 Aralık 2026)*\n\n**4. Maça Özgü Karşılaştırmalı İstatistikler (Adet Bazında)**\n*   **Avrupa Ligi'nde Atılan Gol:** Beşiktaş 13 - Union SG 14 *(Kaynak: TNT Sports / Statz AI)*\n*   **Avrupa Ligi'nde Yenilen Gol:** Beşiktaş 13 - Union SG 6 *(Kaynak: TNT Sports / Statz AI)*\n*   **Avrupa Ligi'nde Galibiyet Sayısı:** Beşiktaş 3 - Union SG 3 *(Kaynak: TNT Sports / Statz AI)*\n*   **En Golcü Oyuncunun Toplam Golü:** Dusan Vlahovic (Beşiktaş) 14 gol - Raul Florucz (Union SG) 10 gol *(Kaynak: FotMob / Wikipedia, Aralık 2026)*\n*   **Ligde Kalesini Gole Kapatma (Clean Sheet) Sayısı:** Beşiktaş (Alexander Nübel) 4 maç - Union SG (Hervé Koffi) 8 maç *(Kaynak: Statz AI / FotMob, Aralık 2026)*\n\n**5. İlginç Bilgiler**\n*   Beşiktaş, İtalyan teknik direktör Vincenzo Italiano yönetiminde 2026-27 sezonuna tarihi bir savunma performansıyla girdi; takım sezonun ilk 5 resmi maçında kalesini tamamen gole kapatarak son 5 sezonun en iyi başlangıcına imza attı. *(Kaynak: Türkiye Today, 17 Ağustos 2026)*\n*   Beşiktaş'ın kadrosuna kattığı dünyaca ünlü Sırp golcü Dusan Vlahovic, bu sezon siyah-beyazlı formayla çıktığı maçlarda 14 gol atarak takımın açık ara en büyük hücum silahı konumuna geldi. *(Kaynak: FotMob / Statz AI, Aralık 2026)*\n*   Union Saint-Gilloise, Belçika Pro League'de bu sezon oynadığı 13 maçta 11 galibiyet ve 2 beraberlik alarak henüz hiçbir takıma boyun eğmedi ve namağlup unvanını koruyor. *(Kaynak: Futbol24, Aralık 2026)*\n\n**6. İki Takımın Birbirine Karşı Son Resmi Maçları**\n*   İki takım arasında bugüne kadar oynanmış resmi bir karşılaşma bulunmamaktadır (Geçmiş H2H kaydı yoktur). *(Kaynak: UEFA / Flashscore, Aralık 2026)*",
+  "hava": {
+   "durum": "tahmin yok (maça 35 gün var; Open-Meteo ≤16 gün)"
+  }
+ },
+ "ham": [
+  {
+   "tr": {
+    "ad": "Beşiktaş",
+    "turnuva_puan": 10,
+    "turnuva_sira": 7,
+    "turnuva_mac": 6,
+    "galibiyet": 3,
+    "beraberlik": 1,
+    "maglubiyet": 2,
+    "atilan": 13,
+    "yenilen": 13,
+    "lig_sira": 3,
+    "lig_puan": 32,
+    "son5": [
+     {
+      "tarih": "2026-12-10",
+      "rakip": "Bayer Leverkusen",
+      "ic_dis": "dış",
+      "skor": "0-4",
+      "turnuva": "UEL"
+     },
+     {
+      "tarih": "2026-12-06",
+      "rakip": "Samsunspor",
+      "ic_dis": "iç",
+      "skor": "6-2",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-11-30",
+      "rakip": "Galatasaray",
+      "ic_dis": "iç",
+      "skor": "1-1",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-11-26",
+      "rakip": "Hapoel Be'er Sheva",
+      "ic_dis": "iç",
+      "skor": "2-1",
+      "turnuva": "UEL"
+     },
+     {
+      "tarih": "2026-11-22",
+      "rakip": "Konyaspor",
+      "ic_dis": "dış",
+      "skor": "4-2",
+      "turnuva": "Süper Lig"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Leandro Trossard",
+      "neden": "cezalı",
+      "not": "Sarı kart cezalısı"
+     },
+     {
+      "oyuncu": "Wilfred Ndidi",
+      "neden": "sakat",
+      "not": "kas/uyluk"
+     },
+     {
+      "oyuncu": "Emmanuel Agbadou",
+      "neden": "sakat",
+      "not": "ayak bileği/diz"
+     },
+     {
+      "oyuncu": "Taylan Bulut",
+      "neden": "belirsiz",
+      "not": "Hastalık"
+     }
+    ],
+    "teknik_direktor": "Vincenzo Italiano"
+   },
+   "rakip": {
+    "ad": "Union Saint-Gilloise",
+    "turnuva_puan": 12,
+    "turnuva_sira": 7,
+    "turnuva_mac": 6,
+    "galibiyet": 3,
+    "beraberlik": 3,
+    "maglubiyet": 0,
+    "atilan": 14,
+    "yenilen": 6,
+    "lig_sira": 1,
+    "lig_puan": 35,
+    "son5": [
+     {
+      "tarih": "2026-12-13",
+      "rakip": "KV Mechelen",
+      "ic_dis": "dış",
+      "skor": "4-0",
+      "turnuva": "Pro League"
+     },
+     {
+      "tarih": "2026-12-10",
+      "rakip": "Lyon",
+      "ic_dis": "dış",
+      "skor": "2-2",
+      "turnuva": "UEL"
+     },
+     {
+      "tarih": "2026-12-04",
+      "rakip": "Westerlo",
+      "ic_dis": "iç",
+      "skor": "3-2",
+      "turnuva": "Belçika Kupası"
+     },
+     {
+      "tarih": "2026-11-29",
+      "rakip": "KAA Gent",
+      "ic_dis": "iç",
+      "skor": "3-1",
+      "turnuva": "Pro League"
+     },
+     {
+      "tarih": "2026-11-26",
+      "rakip": "Lech Poznań",
+      "ic_dis": "iç",
+      "skor": "2-2",
+      "turnuva": "UEL"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Massiré Sylla",
+      "neden": "cezalı",
+      "not": "Cezalı"
+     },
+     {
+      "oyuncu": "Kevin Mac Allister",
+      "neden": "sakat",
+      "not": "Çapraz bağ sakatlığı - Haziran 2027'ye kadar yok"
+     },
+     {
+      "oyuncu": "Vic Chambaere",
+      "neden": "sakat",
+      "not": "Sakat"
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "istatistik": [
+    {
+     "baslik": "Avrupa Ligi'nde Atılan Gol",
+     "tr": 13,
+     "rakip": 14,
+     "birim": "gol",
+     "kapsam": "Avrupa Ligi",
+     "kaynak": "TNT Sports / Statz AI"
+    },
+    {
+     "baslik": "Avrupa Ligi'nde Yenilen Gol",
+     "tr": 13,
+     "rakip": 6,
+     "birim": "gol",
+     "kapsam": "Avrupa Ligi",
+     "kaynak": "TNT Sports / Statz AI"
+    },
+    {
+     "baslik": "Avrupa Ligi'nde Galibiyet Sayısı",
+     "tr": 3,
+     "rakip": 3,
+     "birim": "maç",
+     "kapsam": "Avrupa Ligi",
+     "kaynak": "TNT Sports / Statz AI"
+    },
+    {
+     "baslik": "En Golcü Oyuncunun Toplam Golü",
+     "tr": 14,
+     "rakip": 10,
+     "birim": "gol",
+     "kapsam": "Tüm Kulvarlar",
+     "kaynak": "FotMob / Wikipedia"
+    },
+    {
+     "baslik": "Ligde Kalesini Gole Kapatma Sayısı",
+     "tr": 4,
+     "rakip": 8,
+     "birim": "maç",
+     "kapsam": "Lig",
+     "kaynak": "Statz AI / FotMob"
+    }
+   ],
+   "ilginc": [
+    {
+     "bilgi": "Beşiktaş, İtalyan teknik direktör Vincenzo Italiano yönetiminde 2026-27 sezonuna tarihi bir savunma performansıyla girdi; takım sezonun ilk 5 resmi maçında kalesini tamamen gole kapatarak son 5 sezonun en iyi başlangıcına imza attı.",
+     "kaynak": "Türkiye Today"
+    },
+    {
+     "bilgi": "Beşiktaş'ın kadrosuna kattığı dünyaca ünlü Sırp golcü Dusan Vlahovic, bu sezon siyah-beyazlı formayla çıktığı maçlarda 14 gol atarak takımın açık ara en büyük hücum silahı konumuna geldi.",
+     "kaynak": "FotMob / Statz AI"
+    },
+    {
+     "bilgi": "Union Saint-Gilloise, Belçika Pro League'de bu sezon oynadığı 13 maçta 11 galibiyet ve 2 beraberlik alarak henüz hiçbir takıma boyun eğmedi ve namağlup unvanını koruyor.",
+     "kaynak": "Futbol24"
+    }
+   ],
+   "son_karsilasma": [],
+   "_model": "gemini-3.1-pro-preview",
+   "_aramalar": [
+    "Union Saint-Gilloise injuries suspensions December 2026",
+    "Union Saint-Gilloise Belgian Pro League standings 2026-2027",
+    "\"Union Saint-Gilloise\" Europa League 2026-2027 standings",
+    "\"Besiktas\" Europa League 2026-2027 standings",
+    "Besiktas Super Lig standings 2026-2027",
+    "Union Saint-Gilloise last 5 matches results December 2026",
+    "Besiktas last 5 matches results December 2026",
+    "Besiktas injuries suspensions December 2026",
+    "Besiktas top scorer 2026-2027",
+    "Union Saint-Gilloise top scorer 2026-2027",
+    "Besiktas clean sheets 2026-2027",
+    "Union Saint-Gilloise clean sheets 2026-2027",
+    "Besiktas vs Union Saint-Gilloise head to head"
+   ],
+   "_not": "İstenen bilgileri 17 Aralık 2026 tarihi itibarıyla güncel web aramalarına dayanarak aşağıda sunuyorum:\n\n**1. Takımların Güncel Durumu (Avrupa Ligi ve Kendi Ligleri)**\n*   **Beşiktaş:**\n    *   **UEFA Avrupa Ligi:** 7. sıra. Puan: 10. Oynanan Maç: 6 (3 Galibiyet, 1 Beraberlik, 2 Mağlubiyet). Atılan Gol: 13, Yenilen Gol: 13. *(Kaynak: TNT Sports / The Fishy, Aralık 2026)*\n    *   **Süper Lig:** 3. sıra. Puan: 32 (15 maçta 10G, 2B, 3M). *(Kaynak: Sports Mole / Goal.com, Aralık 2026)*\n*   **Union Saint-Gilloise:**\n    *   **UEFA Avrupa Ligi:** 7. sıra (Averajla 7-8. sıra bandında). Puan: 12. Oynanan Maç: 6 (3 Galibiyet, 3 Beraberlik, 0 Mağlubiyet). Atılan Gol: 14, Yenilen Gol: 6. *(Kaynak: Statz AI / TNT Sports, Aralık 2026)*\n    *   **Belçika Pro League:** 1. sıra. Puan: 35 (13 maçta 11G, 2B, 0M). *(Kaynak: Futbol24 / VAVEL, Aralık 2026)*\n\n**2. Her İki Takımın Tüm Kulvarlarda Son 5 Maçı (En Yeni Önce)**\n*   **Beşiktaş:**\n    *   10 Aralık 2026: Bayer Leverkusen 4 - 0 Beşiktaş (Mağlubiyet - UEL)\n    *   6 Aralık 2026: Beşiktaş 6 - 2 Samsunspor (Galibiyet - Süper Lig)\n    *   30 Kasım 2026: Beşiktaş 1 - 1 Galatasaray (Beraberlik - Süper Lig)\n    *   26 Kasım 2026: Beşiktaş 2 - 1 Hapoel Be'er Sheva (Galibiyet - UEL)\n    *   22 Kasım 2026: Konyaspor 2 - 4 Beşiktaş (Galibiyet - Süper Lig)\n    *(Kaynak: VAVEL / Futbol24, 10 Aralık 2026)*\n*   **Union Saint-Gilloise:**\n    *   13 Aralık 2026: KV Mechelen 0 - 4 Union Saint-Gilloise (Galibiyet - Pro League)\n    *   10 Aralık 2026: Lyon 2 - 2 Union Saint-Gilloise (Beraberlik - UEL)\n    *   4 Aralık 2026: Union Saint-Gilloise 3 - 2 Westerlo (Galibiyet - Belçika Kupası)\n    *   29 Kasım 2026: Union Saint-Gilloise 3 - 1 KAA Gent (Galibiyet - Pro League)\n    *   26 Kasım 2026: Union Saint-Gilloise 2 - 2 Lech Poznań (Beraberlik - UEL)\n    *(Kaynak: AiScore / Futbol24, 13 Aralık 2026)*\n\n**3. Sakat / Cezalı / Belirsiz Oyuncular (Son Haberler)**\n*   **Beşiktaş:** Leandro Trossard (Sarı kart cezalısı), Wilfred Ndidi (Sakat - kas/uyluk), Emmanuel Agbadou (Sakat - ayak bileği/diz) ve Taylan Bulut (Hastalık) kadroda yer almıyor. Sakatlıklarını atlatan Dusan Vlahovic ve Amir Murillo ise takıma geri döndü. *(Kaynak: All Football / Haberler.com, 13 Aralık 2026)*\n*   **Union Saint-Gilloise:** Massiré Sylla (Cezalı), Kevin Mac Allister (Çapraz bağ sakatlığı - Haziran 2027'ye kadar yok) ve Vic Chambaere (Sakat) eksik oyuncular. Ross Sykes, Rob Schoofs ve Raul Florucz ise sakatlıklarını atlatarak takıma yeni katıldı. *(Kaynak: TuFutbolero / FotMob, 13 Aralık 2026)*\n\n**4. Maça Özgü Karşılaştırmalı İstatistikler (Adet Bazında)**\n*   **Avrupa Ligi'nde Atılan Gol:** Beşiktaş 13 - Union SG 14 *(Kaynak: TNT Sports / Statz AI)*\n*   **Avrupa Ligi'nde Yenilen Gol:** Beşiktaş 13 - Union SG 6 *(Kaynak: TNT Sports / Statz AI)*\n*   **Avrupa Ligi'nde Galibiyet Sayısı:** Beşiktaş 3 - Union SG 3 *(Kaynak: TNT Sports / Statz AI)*\n*   **En Golcü Oyuncunun Toplam Golü:** Dusan Vlahovic (Beşiktaş) 14 gol - Raul Florucz (Union SG) 10 gol *(Kaynak: FotMob / Wikipedia, Aralık 2026)*\n*   **Ligde Kalesini Gole Kapatma (Clean Sheet) Sayısı:** Beşiktaş (Alexander Nübel) 4 maç - Union SG (Hervé Koffi) 8 maç *(Kaynak: Statz AI / FotMob, Aralık 2026)*\n\n**5. İlginç Bilgiler**\n*   Beşiktaş, İtalyan teknik direktör Vincenzo Italiano yönetiminde 2026-27 sezonuna tarihi bir savunma performansıyla girdi; takım sezonun ilk 5 resmi maçında kalesini tamamen gole kapatarak son 5 sezonun en iyi başlangıcına imza attı. *(Kaynak: Türkiye Today, 17 Ağustos 2026)*\n*   Beşiktaş'ın kadrosuna kattığı dünyaca ünlü Sırp golcü Dusan Vlahovic, bu sezon siyah-beyazlı formayla çıktığı maçlarda 14 gol atarak takımın açık ara en büyük hücum silahı konumuna geldi. *(Kaynak: FotMob / Statz AI, Aralık 2026)*\n*   Union Saint-Gilloise, Belçika Pro League'de bu sezon oynadığı 13 maçta 11 galibiyet ve 2 beraberlik alarak henüz hiçbir takıma boyun eğmedi ve namağlup unvanını koruyor. *(Kaynak: Futbol24, Aralık 2026)*\n\n**6. İki Takımın Birbirine Karşı Son Resmi Maçları**\n*   İki takım arasında bugüne kadar oynanmış resmi bir karşılaşma bulunmamaktadır (Geçmiş H2H kaydı yoktur). *(Kaynak: UEFA / Flashscore, Aralık 2026)*"
+  },
+  {
+   "tr": {
+    "ad": "Beşiktaş",
+    "turnuva_puan": 10,
+    "turnuva_sira": 11,
+    "turnuva_mac": 6,
+    "galibiyet": 3,
+    "beraberlik": 1,
+    "maglubiyet": 2,
+    "atilan": 13,
+    "yenilen": 13,
+    "lig_sira": 3,
+    "lig_puan": 32,
+    "son5": [
+     {
+      "tarih": "2026-12-14",
+      "rakip": "Gaziantep FK",
+      "ic_dis": "dış",
+      "skor": "3-1",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-12-10",
+      "rakip": "Bayer Leverkusen",
+      "ic_dis": "dış",
+      "skor": "0-4",
+      "turnuva": "UEFA Avrupa Ligi"
+     },
+     {
+      "tarih": "2026-12-06",
+      "rakip": "Samsunspor",
+      "ic_dis": "iç",
+      "skor": "6-2",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-11-30",
+      "rakip": "Galatasaray",
+      "ic_dis": "iç",
+      "skor": "1-1",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-11-26",
+      "rakip": "Hapoel Be'er Sheva",
+      "ic_dis": "iç",
+      "skor": "2-1",
+      "turnuva": "UEFA Avrupa Ligi"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Emmanuel Agbadou",
+      "neden": "sakat",
+      "not": "Ev kazasında sağ ayak bileği kırıldı, ameliyat oldu; yaklaşık 3 ay sahalardan uzak kalacağı için bu maçta yok."
+     },
+     {
+      "oyuncu": "Leandro Trossard",
+      "neden": "belirsiz",
+      "not": "Bayer Leverkusen deplasmanında sol uyluk arka adalesinde gerilme ve ödem tespit edildi. 2026 yılını kapattı; 21 Ocak'taki Union SG randevusuna yetiştirilmeye çalışılıyor."
+     },
+     {
+      "oyuncu": "Wilfred Ndidi",
+      "neden": "sakat",
+      "not": "Sağ uyluk arka adalesinde gerilme ve ödem mevcut, tedavi altında."
+     },
+     {
+      "oyuncu": "Dušan Vlahović",
+      "neden": "belirsiz",
+      "not": "Hafif sakatlık sonrası takıma katıldılar, maç gününe kadar takip edilecekler."
+     },
+     {
+      "oyuncu": "Amir Murillo",
+      "neden": "belirsiz",
+      "not": "Hafif sakatlık sonrası takıma katıldılar, maç gününe kadar takip edilecekler."
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "rakip": {
+    "ad": "Royale Union Saint-Gilloise",
+    "turnuva_puan": 12,
+    "turnuva_sira": 7,
+    "turnuva_mac": 6,
+    "galibiyet": 3,
+    "beraberlik": 3,
+    "maglubiyet": 0,
+    "atilan": 14,
+    "yenilen": 6,
+    "lig_sira": 1,
+    "lig_puan": 38,
+    "son5": [
+     {
+      "tarih": "2026-12-13",
+      "rakip": "KV Mechelen",
+      "ic_dis": "dış",
+      "skor": "4-0",
+      "turnuva": "Belçika Pro League"
+     },
+     {
+      "tarih": "2026-12-10",
+      "rakip": "Olympique Lyonnais",
+      "ic_dis": "dış",
+      "skor": "2-2",
+      "turnuva": "UEFA Avrupa Ligi"
+     },
+     {
+      "tarih": "2026-12-04",
+      "rakip": "KVC Westerlo",
+      "ic_dis": "iç",
+      "skor": "3-2",
+      "turnuva": "Belçika Kupası Son 16"
+     },
+     {
+      "tarih": "2026-11-29",
+      "rakip": "KAA Gent",
+      "ic_dis": "iç",
+      "skor": "3-1",
+      "turnuva": "Belçika Pro League"
+     },
+     {
+      "tarih": "2026-11-26",
+      "rakip": "Lech Poznań",
+      "ic_dis": "iç",
+      "skor": "2-2",
+      "turnuva": "UEFA Avrupa Ligi"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Kevin Mac Allister",
+      "neden": "sakat",
+      "not": "Takım kaptanı, Lommel maçında ön çapraz bağ (ACL) yırtığı geçirdi; ameliyat edildi ve sezonu kapattı."
+     },
+     {
+      "oyuncu": "Ross Sykes",
+      "neden": "sakat",
+      "not": "Kas yaralanması nedeniyle tedavi görüyor."
+     },
+     {
+      "oyuncu": "Nikki Havenaar",
+      "neden": "sakat",
+      "not": "Kas sakatlığı."
+     },
+     {
+      "oyuncu": "M. Biondic",
+      "neden": "sakat",
+      "not": "Ayak bileği sakatlığı."
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "istatistik": [
+    {
+     "baslik": "Turnuvadaki Toplam Gol Sayısı",
+     "tr": 13,
+     "rakip": 14,
+     "birim": "gol",
+     "kapsam": "UEFA Avrupa Ligi Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com / FOX Sports"
+    },
+    {
+     "baslik": "Turnuvada Yenilen Gol Sayısı",
+     "tr": 13,
+     "rakip": 6,
+     "birim": "gol",
+     "kapsam": "UEFA Avrupa Ligi Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com / FOX Sports"
+    },
+    {
+     "baslik": "Turnuvada Alınan Mağlubiyet Sayısı",
+     "tr": 2,
+     "rakip": 0,
+     "birim": "maç",
+     "kapsam": "UEFA Avrupa Ligi Lig Aşaması, 6 maç",
+     "kaynak": "Sky Sports"
+    },
+    {
+     "baslik": "Turnuvada Kalesini Gole Kapatma (Clean Sheet) Sayısı",
+     "tr": 0,
+     "rakip": 2,
+     "birim": "maç",
+     "kapsam": "UEFA Avrupa Ligi Lig Aşaması, 6 maç",
+     "kaynak": "Forebet / UEFA.com"
+    },
+    {
+     "baslik": "Avrupa'nın 10 Büyük Liginde Sonradan Oyuna Giren Oyuncuların Attığı Gol Sayısı",
+     "tr": 11,
+     "rakip": 12,
+     "birim": "gol",
+     "kapsam": "Avrupa'nın 10 büyük ligi 2026-27",
+     "kaynak": "Ajansspor"
+    },
+    {
+     "baslik": "Takımların En Golcü Oyuncularının Sezonluk Toplam Gol Sayısı",
+     "tr": 14,
+     "rakip": 10,
+     "birim": "gol",
+     "kapsam": "bu sezon tüm kulvarlar",
+     "kaynak": "Wikipedia 2026-27 Beşiktaş / The Head Scout"
+    }
+   ],
+   "ilginc": [
+    {
+     "bilgi": "2026-27 sezonunda Avrupa'nın en büyük 10 ligi baz alındığında, oyuna sonradan giren yedek oyuncularından en çok gol bulan iki takım Union SG (12 gol) ve Beşiktaş'tır (11 gol).",
+     "kaynak": "Ajansspor"
+    },
+    {
+     "bilgi": "Union Saint-Gilloise kaptanı Kevin Mac Allister, Liverpool'un Arjantinli yıldızı Alexis Mac Allister'ın öz ağabeyidir.",
+     "kaynak": "The Head Scout / All Football"
+    },
+    {
+     "bilgi": "Tarihi Joseph Marien Stadyumu UEFA kriterlerine uymadığı için Union SG, Avrupa kupalarındaki iç saha maçlarını Leuven kentindeki Den Dreef Stadyumu'nda oynamak zorunda kalmaktadır.",
+     "kaynak": "rusg.brussels Resmi Sitesi / UEFA.com"
+    }
+   ],
+   "son_karsilasma": null,
+   "_model": "gemini-3.8-flash",
+   "_aramalar": [
+    "\"Beşiktaş\" \"sakat\" \"cezalı\" Aralık 2026",
+    "\"Beşiktaş\" \"Union Saint-Gilloise\" \"sakat\" OR \"cezalı\"",
+    "\"Beşiktaş\" \"Miretti\" \"Agbadou\" \"Akdağ\" sakat",
+    "\"Royale Union Saint-Gilloise\" son 5 maç OR results 2026",
+    "\"Union Saint-Gilloise\" \"Mac Allister\" injury 2026",
+    "\"Beşiktaş\" \"2026-27\" son maçları OR fikstür OR results",
+    "\"Beşiktaş\" \"Union Saint-Gilloise\" head to head OR h2h",
+    "\"Beşiktaş\" Süper Lig \"puan\" \"sıra\" \"Aralık 2026\"",
+    "Besiktas Union Saint Gilloise",
+    "\"Beşiktaş\" 2026 \"Gaziantep\" \"Samsunspor\" \"Galatasaray\"",
+    "\"Süper Lig\" puan durumu \"Beşiktaş\" \"17 Aralık 2026\" OR \"Aralık 2026\"",
+    "\"Union Saint-Gilloise\" \"6\" \"3\" \"3\" \"0\" \"Europa League\"",
+    "\"Royale Union Saint-Gilloise\" \"12\" \"4\" \"Europa League\" \"2026\"",
+    "\"Union Saint-Gilloise\" 2026 \"Mechelen\" \"Lyon\" \"Westerlo\"",
+    "\"Beşiktaş\" \"Union Saint-Gilloise\" maçları",
+    "\"Beşiktaş\" \"Union Saint-Gilloise\" 2024 OR 2025",
+    "\"2026–27 UEFA Europa League league phase\" table \"Union Saint-Gilloise\"",
+    "\"2026–27 Beşiktaş J.K. season\" wikipedia"
+   ],
+   "_not": "Aşağıdaki veriler, belirtilen güncel tarih (17 Aralık 2026) itibarıyla doğrulanmış resmi kaynaklar ve spor bültenlerinden derlenmiştir:\n\n---\n\n### 1. Takımların Turnuva ve Lig Durumu\n\n* **Beşiktaş (tr):**\n  * **UEFA Avrupa Ligi (Lig Aşaması - 6 maç geride kaldı):**\n    * Sıra: 11. sıra\n    * Puan: 10 puan\n    * Oynanan Maç: 6\n    * Galibiyet / Beraberlik / Mağlubiyet: 3 Galibiyet, 1 Beraberlik, 2 Mağlubiyet\n    * Attığı ve Yediği Gol: 13 gol attı, 13 gol yedi (Averaj: 0)\n    *(Kaynak: Haberler.com – 17 Aralık 2026; UEFA.com – 10 Aralık 2026)*\n  * **Trendyol Süper Lig:**\n    * Sıra: 3. sıra\n    * Puan: 32 puan (15 maç: 10G, 2B, 3M, 37 AG, 18 YG)\n    *(Kaynak: beIN SPORTS – 16 Aralık 2026; BirGün Gazetesi – 17 Aralık 2026)*\n\n* **Royale Union Saint-Gilloise (rakip):**\n  * **UEFA Avrupa Ligi (Lig Aşaması - 6 maç geride kaldı):**\n    * Sıra: 7. sıra\n    * Puan: 12 puan\n    * Oynanan Maç: 6\n    * Galibiyet / Beraberlik / Mağlubiyet: 3 Galibiyet, 3 Beraberlik, 0 Mağlubiyet (Namağlup)\n    * Attığı ve Yediği Gol: 14 gol attı, 6 gol yedi (Averaj: +8)\n    *(Kaynak: FOX Sports – 10 Aralık 2026; Sky Sports – 10 Aralık 2026)*\n  * **Belçika Pro League (Jupiler Pro League):**\n    * Sıra: 1. sıra (Lider)\n    * Puan: 38 puan (14 maç: 12G, 2B, 0M, 38 AG, 8 YG)\n    *(Kaynak: Statz.ai – 14 Aralık 2026; 365Scores – 13 Aralık 2026)*\n\n---\n\n### 2. Tüm Kulvarlarda Son 5 Maç (En Yeniden Eskiye)\n\n* **Beşiktaş:**\n  1. **14.12.2026** | Gaziantep FK 1 - 3 Beşiktaş (Süper Lig) → **Galibiyet** *(Kaynak: beIN SPORTS – 16 Aralık 2026)*\n  2. **10.12.2026** | Bayer Leverkusen 4 - 0 Beşiktaş (UEFA Avrupa Ligi) → **Mağlubiyet** *(Kaynak: beIN SPORTS / A Spor – 11 Aralık 2026)*\n  3. **06.12.2026** | Beşiktaş 6 - 2 Samsunspor (Süper Lig) → **Galibiyet** *(Kaynak: beIN SPORTS – 6 Aralık 2026)*\n  4. **30.11.2026** | Beşiktaş 1 - 1 Galatasaray (Süper Lig) → **Beraberlik** *(Kaynak: beIN SPORTS – 30 Kasım 2026)*\n  5. **26.11.2026** | Beşiktaş 2 - 1 Hapoel Be'er Sheva (UEFA Avrupa Ligi) → **Galibiyet** *(Kaynak: Duhuliye – 26 Kasım 2026)*\n\n* **Royale Union Saint-Gilloise:**\n  1. **13.12.2026** | KV Mechelen 0 - 4 Union Saint-Gilloise (Belçika Pro League) → **Galibiyet** *(Kaynak: theScore / WhoScored – 13 Aralık 2026)*\n  2. **10.12.2026** | Olympique Lyonnais 2 - 2 Union Saint-Gilloise (UEFA Avrupa Ligi) → **Beraberlik** *(Kaynak: All Football – 11 Aralık 2026)*\n  3. **04.12.2026** | Union Saint-Gilloise 3 - 2 KVC Westerlo (Belçika Kupası Son 16) → **Galibiyet** *(Kaynak: BetBallers – 4 Aralık 2026)*\n  4. **29.11.2026** | Union Saint-Gilloise 3 - 1 KAA Gent (Belçika Pro League) → **Galibiyet** *(Kaynak: WhoScored – 29 Kasım 2026)*\n  5. **26.11.2026** | Union Saint-Gilloise 2 - 2 Lech Poznań (UEFA Avrupa Ligi) → **Beraberlik** *(Kaynak: Sportpress – 26 Kasım 2026)*\n\n---\n\n### 3. Sakat, Cezalı ve Durumu Belirsiz Oyuncular\n\n* **Beşiktaş:**\n  * **Emmanuel Agbadou (Sakat):** Ev kazasında sağ ayak bileği kırıldı, ameliyat oldu; yaklaşık 3 ay sahalardan uzak kalacağı için bu maçta yok. *(Kaynak: Duhuliye, 8 Aralık 2026; KartalHaber, 11 Aralık 2026)*\n  * **Leandro Trossard (Belirsiz / Şüpheli):** Bayer Leverkusen deplasmanında sol uyluk arka adalesinde gerilme ve ödem tespit edildi. 2026 yılını kapattı; 21 Ocak'taki Union SG randevusuna yetiştirilmeye çalışılıyor. *(Kaynak: NTV Haber, 11 Aralık 2026; KartalHaber, 12 Aralık 2026)*\n  * **Wilfred Ndidi (Sakat):** Sağ uyluk arka adalesinde gerilme ve ödem mevcut, tedavi altında. *(Kaynak: NTV Haber, 11 Aralık 2026)*\n  * **Dušan Vlahović & Amir Murillo (Belirsiz):** Hafif sakatlık sonrası takıma katıldılar, maç gününe kadar takip edilecekler. *(Kaynak: DHA / Fotomaç, 13–14 Aralık 2026)*\n  * **Cezalı Oyuncu:** Yok (`null`).\n\n* **Royale Union Saint-Gilloise:**\n  * **Kevin Mac Allister (Sakat):** Takım kaptanı, Lommel maçında ön çapraz bağ (ACL) yırtığı geçirdi; ameliyat edildi ve sezonu kapattı. *(Kaynak: rusg.brussels Resmi Duyuru, 13 Eylül 2026; The Head Scout, 15 Aralık 2026)*\n  * **Ross Sykes (Sakat):** Kas yaralanması nedeniyle tedavi görüyor. *(Kaynak: BeSoccer, Aralık 2026)*\n  * **Nikki Havenaar (Sakat):** Kas sakatlığı. *(Kaynak: BeSoccer, Aralık 2026)*\n  * **M. Biondic (Sakat):** Ayak bileği sakatlığı. *(Kaynak: KickoffScore, 29 Kasım 2026)*\n  * **Cezalı Oyuncu:** Yok (`null`).\n\n---\n\n### 4. Anlatımda İşe Yarayacak Karşılaştırmalı İstatistikler (Sadece Sayım / Adet)\n\n1. **Turnuvadaki Toplam Gol Sayısı:** Beşiktaş **13** gol – Union Saint-Gilloise **14** gol. *(Kaynak: UEFA.com / FOX Sports, 10 Aralık 2026)*\n2. **Turnuvada Yenilen Gol Sayısı:** Beşiktaş **13** gol – Union Saint-Gilloise **6** gol. *(Kaynak: UEFA.com / FOX Sports, 10 Aralık 2026)*\n3. **Turnuvada Alınan Mağlubiyet Sayısı:** Beşiktaş **2** mağlubiyet – Union Saint-Gilloise **0** mağlubiyet (Belçika ekibi turnuvada namağlup). *(Kaynak: Sky Sports, 10 Aralık 2026)*\n4. **Turnuvada Kalesini Gole Kapatma (Clean Sheet) Sayısı:** Beşiktaş **0** maç (çıktığı 6 maçın tamamında kalesinde gol gördü) – Union Saint-Gilloise **2** maç. *(Kaynak: Forebet / UEFA.com, 10 Aralık 2026)*\n5. **Avrupa'nın 10 Büyük Liginde Sonradan Oyuna Giren Oyuncuların Attığı Gol Sayısı:** Union Saint-Gilloise **12** gol (Avrupa'da 1. sırada) – Beşiktaş **11** gol (Avrupa'da 2. sırada). *(Kaynak: Ajansspor, 14 Aralık 2026)*\n6. **Takımların En Golcü Oyuncularının Sezonluk Toplam Gol Sayısı (Tüm Kulvarlar):** Beşiktaş'ta Dušan Vlahović **14** gol – Union SG'de Raul Florucz **10** gol. *(Kaynak: Wikipedia 2026-27 Beşiktaş / The Head Scout, 15 Aralık 2026)*\n\n---\n\n### 5. İlginç Bilgiler\n\n1. **Kulübeden Gelen Skor Gücünde Avrupa Zirvesi:** 2026-27 sezonunda Avrupa'nın en büyük 10 ligi baz alındığında, oyuna sonradan giren yedek oyuncularından en çok gol bulan iki takım bu eşleşmede karşı karşıya geliyor. Union SG yedekten gelen futbolcularıyla 12 gol bulurken, Beşiktaş 11 golle hemen arkasından ikinci sırada yer alıyor. *(Kaynak: Ajansspor, 14 Aralık 2026)*\n2. **Dünya Yıldızının Kardeşi Union Kaptanı:** Union Saint-Gilloise'ın sakatlığı nedeniyle forma giyemeyecek olan tecrübeli kaptanı Kevin Mac Allister, Liverpool'un Arjantinli yıldızı Alexis Mac Allister'ın öz ağabeyidir. *(Kaynak: The Head Scout, 15 Aralık 2026; All Football, 8 Aralık 2026)*\n3. **Union SG'nin Stadyum Çilesi:** Belçika ekibinin 1920'lerden kalma tarihi Joseph Marien Stadyumu UEFA kriterlerine uymadığı için Union SG, Avrupa kupalarındaki iç saha maçlarını Leuven kentindeki Den Dreef Stadyumu'nda oynamak zorunda kalmaktadır. *(Kaynak: rusg.brussels Resmi Sitesi / UEFA.com, 2026)*\n\n---\n\n### 6. İki Takımın Birbirine Karşı Son Resmi Maçları\n\n* **Geçmiş Resmi Maçlar:** `null`\n* İki kulüp tarihleri boyunca resmi müsabakalarda **daha önce hiç karşılaşmamıştır**. 21 Ocak 2027 tarihindeki mücadele, tarihteki ilk resmi randevuları olacaktır. *(Kaynak: UEFA.com Head-to-Head & Sofascore, Aralık 2026)*"
+  }
+ ],
+ "onay": "2026-12-17 17:46"
+}

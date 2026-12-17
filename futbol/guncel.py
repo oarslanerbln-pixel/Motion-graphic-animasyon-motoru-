@@ -198,6 +198,10 @@ def main():
         print('arama:', m, flush=True)
         try: d, src = gemini(m, p); runs.append(d); kaynaklar |= set(src)
         except Exception as e: print('  hata:', e)
+    if len(runs) == 1:  # bir model aramayı reddetti → ikinci bağımsız arama, çalışan modelle
+        print('arama (ikinci örnek):', MODELS[-1], flush=True)
+        try: d, src = gemini(MODELS[-1], p); runs.append(d); kaynaklar |= set(src)
+        except Exception as e: print('  hata:', e)
     if not runs: sys.exit('hiçbir arama sonuç vermedi')
     G, kontrol = karsilastir(runs[0], runs[1] if len(runs) > 1 else {})
     if len(runs) < 2: kontrol = ['yalnız TEK arama çalıştı: tüm sayılar ve eksikler elle doğrulanmalı']

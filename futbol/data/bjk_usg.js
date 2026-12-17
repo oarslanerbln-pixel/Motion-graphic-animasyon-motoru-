@@ -31,7 +31,7 @@ window.EP = {
     { spk: 'A', text: `Kazanırsa puanı ${sz(tr.turnuva_puan + 3)} olur. ${FARK < 3 ? 'Rakibini geçer, i' : 'İ'}lk sekizin kapısını çalar.` },
     { spk: 'A', text: `Berabere kalırsa ${sz(tr.turnuva_puan + 1)} puan. Play-off yolu açık, ama ilk sekiz uzaklaşır.` },
     { spk: 'A', text: 'Peki Union Saint-Gilloise kim? Brüksel\'in köklü mahalle kulübü. Sarı-mavili bir sürpriz.' },
-    { spk: 'A', text: `${sz(rk.turnuva_puan)} puanla ${sira(rk.turnuva_sira)} sıradalar. ${FARK > 0 ? `Beşiktaş'tan ${sz(FARK)} puan öndeler.` : FARK < 0 ? `Beşiktaş'ın ${sz(-FARK)} puan gerisindeler.` : 'Puanlar eşit.'} Kolay pes eden bir takım değiller.` },
+    { spk: 'A', text: `Union ${sz(rk.turnuva_puan)} puanla ${sira(rk.turnuva_sira)} sıradalar. ${FARK > 0 ? `Beşiktaş'tan ${sz(FARK)} puan öndeler.` : FARK < 0 ? `Beşiktaş'ın ${sz(-FARK)} puan gerisindeler.` : 'Puanlar eşit.'} Kolay pes eden bir takım değiller.` },
     { spk: 'A', text: `Rakamlara bakalım: Beşiktaş ${sz(tr.atilan)} gol attı, ${sz(tr.yenilen)} gol yedi. Union ${sz(rk.yenilen)} gol yedi.` },
     { spk: 'A', text: EKS.n ? `Beşiktaş'ta ise eksikler var: ${EKS.ses}.` : 'Beşiktaş\'ta ise kadroda önemli bir eksik yok.' },
     { spk: 'A', text: 'Şimdi asıl ilginç kısım. Union bu Avrupa Ligi\'nde altı maç oynadı ve hiç kaybetmedi.' },
