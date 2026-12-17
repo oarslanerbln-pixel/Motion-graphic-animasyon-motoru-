@@ -2,6 +2,13 @@
 // KIRK SEKİZ v2 · stil: yayin · ses: gemini-3.8-flash-tts Charon (talimatsız). Hazırlık 14.12.2026 — maç haftası (16–17 Ocak) kadro/sakatlık/hava güncellenecek.
 // Kaynaklar: Akşam/Milli Gazete (tarih, saat, stat), Sporx/Yeniçağ (6. hafta puan durumu: GS 10 puan, 12. sıra), Cumhuriyet/Haberler (Feyenoord: 3 puan, Viking deplasmanı yenilgisi, van Bronckhorst),
 // Haber Kenti/Sporkolik (AEK 3-3: Torreira 41', Barış Alper 49' 69'; ilk 11), Süper Haber/Sahadan (Barış Alper kırmızı kart: Feyenoord ve PSG'de yok), Osimhen sakat.
+// Şablon: G = futbol/data/gs_fey_guncel.json (guncel.py --onayla). Maç haftası yeniden çalıştırılır.
+const G = window.G; if (!G) throw new Error('gs_fey_guncel.json yok: python3 futbol/guncel.py --ep gs_fey, sonra --onayla');
+const { sz, sira } = window.TR, tr = G.tr, rk = G.rakip;
+const KISA = { 'Victor Osimhen': 'Osimhen', 'Barış Alper Yılmaz': 'Barış Alper', 'Rafael Leao': 'Leão', 'Rafael Leão': 'Leão' };
+const EKS = window.TR.eksik(tr.eksikler, KISA, 3), REKS = window.TR.eksik(rk.eksikler, KISA, 2);
+const HAVA = G.hava && G.hava.durum === 'tahmin' ? G.hava : null;
+const FARK = rk.turnuva_puan - tr.turnuva_puan;
 window.EP = {
   id: 'gs_fey',
   single: true,
@@ -12,32 +19,34 @@ window.EP = {
   home: { name: 'GALATASARAY', short: 'GS', c1: '#A90432', c2: '#FDB912', ring: '#FDB912' },
   away: { name: 'FEYENOORD', lines: ['FEYENOORD'], short: 'FEY', c1: '#E2001A', c2: '#FFFFFF', ring: '#FF5A66' },
   spk: { A: { name: 'ANALİST', col: '#7FE3FF' }, T: { name: 'TRİBÜN', col: '#F4C653' } },
+  mac: { tarih: '2027-01-19', saat: '20:45', utc: 3, sehir: 'İstanbul', lat: 41.1034, lon: 28.9906,
+    turnuva: 'UEFA Şampiyonlar Ligi 2026-27 lig aşaması, 7. hafta', tr: 'Galatasaray', rakip: 'Feyenoord' },
   rate: 5.6, gap: 0.3, lead: 0.6, tail: 2.0,
 
   segs: [
     { spk: 'T', text: 'Golcüler yok. Galatasaray, Feyenoord karşısında golü nereden bulacak?' },
     { spk: 'A', text: 'Salı akşamı, RAMS Park. Rakip Hollanda\'dan Feyenoord. Saat yirmi kırk beş.' },
-    { spk: 'A', text: 'Galatasaray altı maçta on puan topladı. Şu an on ikinci sırada.' },
-    { spk: 'A', text: 'Kazanırsa puanı on üç olur ve ilk sekiz kapısı aralanır. Son maç Paris\'te!' },
+    { spk: 'A', text: `Galatasaray ${sz(tr.turnuva_mac)} maçta ${sz(tr.turnuva_puan)} puan topladı. Şu an ${sira(tr.turnuva_sira)} sırada.` },
+    { spk: 'A', text: `Kazanırsa puanı ${sz(tr.turnuva_puan + 3)} olur ve ilk sekiz kapısı aralanır. Son maç Paris'te!` },
     { spk: 'A', text: 'Berabere kalırsa? İlk sekiz zorlaşır, ama play-off yine de çok yakın.' },
     { spk: 'A', text: 'Peki Feyenoord ne durumda? Hollanda\'nın köklü devi, ama bu sezon Avrupa\'da zor günlerde.' },
-    { spk: 'A', text: 'Altı maçta sadece üç puan. Beş yenilgi, tek galibiyet.' },
-    { spk: 'A', text: 'Teknik direktörleri tanıdık bir isim: Beşiktaş\'ı da çalıştıran Giovanni van Bronckhorst.' },
+    { spk: 'A', text: `${sz(rk.turnuva_mac)} maçta ${rk.turnuva_puan <= 6 ? 'sadece ' : ''}${sz(rk.turnuva_puan)} puan. Hocaları tanıdık: Beşiktaş'ı da çalıştıran van Bronckhorst.`.replace(/^./, c => c.toLocaleUpperCase('tr-TR')) },
+    { spk: 'A', text: `Rakamlara bakalım: Feyenoord ${sz(rk.atilan)} gol attı, ${sz(rk.yenilen)} gol yedi.` },
     { spk: 'T', text: 'Ama dikkat! Kaybedecek bir şeyi olmayan takım, en tehlikeli takımdır.' },
     { spk: 'A', text: 'Şimdi asıl ilginç kısım. Galatasaray bu Şampiyonlar Ligi\'nde on iki gol attı, on iki gol yedi.' },
     { spk: 'T', text: 'Yani Galatasaray maçlarında ortalama dört gol var. Bu takımla sıkılmak imkânsız!' },
-    { spk: 'A', text: 'Ama bu maçın büyük sorunu belli: Barış Alper cezalı, Osimhen sakat.' },
+    { spk: 'A', text: EKS.n ? `Ama bu maçın büyük sorunu belli: ${EKS.ses}.` : 'İyi haber: kadroda önemli bir eksik yok.' },
     { spk: 'A', text: 'Peki goller nereden gelecek? Üç adımda bakalım.' },
-    { spk: 'A', text: 'Bir: Torreira ve Lemina ortada topu kazanacak, oyunun temposunu tutacak.' },
-    { spk: 'A', text: 'İki: Yunus ve Sallai kanatlardan hız katacak, Batrakov arkalarına pası atacak.' },
-    { spk: 'A', text: 'Üç: ceza sahasında Deniz Gül. Aston Villa\'yı yıkan golü hatırlayın.' },
+    { spk: 'A', text: 'Birinci adım, Torreira ve Lemina ortada topu kazanacak, oyunun temposunu tutacak.' },
+    { spk: 'A', text: 'İkinci adım, Yunus ve Sallai kanatlardan hız katacak, Batrakov arkalarına pası atacak.' },
+    { spk: 'A', text: 'Üçüncü adım, ceza sahasında Deniz Gül. Aston Villa\'yı yıkan golü hatırlayın.' },
     { spk: 'A', text: 'Şimdi bu gecenin üç kilit ismine bakalım.' },
     { spk: 'A', text: 'Yunus Akgün: Barış Alper\'in yokluğunda hücumun yükü onun omuzlarında.' },
     { spk: 'A', text: 'Lucas Torreira: Atina\'da attığı golle gösterdi, sadece savunma yapmıyor.' },
     { spk: 'A', text: 'Deniz Gül: Aston Villa maçının kahramanı. Bu gece sahne yine onun olabilir.' },
     { spk: 'A', text: 'Ve RAMS Park. Avrupa gecelerinde bu stat, rakibe nefes aldırmıyor.' },
     { spk: 'T', text: 'Haydi Cimbom, Aslan bu gece kendi evinde kükresin!' },
-    { spk: 'A', text: 'Ocak ortasında İstanbul soğuk olur. Hava tahminini maç haftası güncelleyeceğiz.' },
+    { spk: 'A', text: HAVA ? `Maç saatinde İstanbul'da hava ${HAVA.ozet.replace(', ', ' ve ')}, ${sz(HAVA.sicaklik)} derece bekleniyor.` : 'Ocak ortasında İstanbul soğuk olur. Hava tahminini maç haftası güncelleyeceğiz.' },
     { spk: 'A', text: 'Kâğıt üstünde favori belli: Galatasaray. Ama eksikler bu farkı daraltıyor.' },
     { spk: 'T', text: 'Peki kim nasıl oynarsa avantajı alır?' },
     { spk: 'A', text: 'Galatasaray erken golü bulursa, Feyenoord dağılabilir ve gol yağmuru gelebilir.' },
@@ -98,15 +107,20 @@ window.EP = {
 
   v2: [
     { k: 'hook',   seg: [0, 1], big: ['GOLCÜLER', 'YOK'], bigKeys: ['golcüler', 'yok'], sub: 'RAMS PARK · SALI 20:45', clip: 'cold', img: 'istanbul.jpg' },
-    { k: 'stakes', seg: [2, 4], pts: 10, rank: 12, win: 13, draw: 11, games: 6 },
-    { k: 'rival',  seg: [5, 8], img: 'rotterdam.jpg', imgs: [[5, 'rotterdam.jpg'], [6, 'rakip_oyuncu.jpg'], [8, 'rotterdam.jpg']], name: 'FEYENOORD', key: 'feyenoord', facts: ['6 MAÇ · 3 PUAN', '1G · 5M', 'HOCA: VAN BRONCKHORST', 'KAYBEDECEK ŞEYİ YOK'] },
+    { k: 'stakes', seg: [2, 4], pts: tr.turnuva_puan, rank: tr.turnuva_sira, win: tr.turnuva_puan + 3, draw: tr.turnuva_puan + 1, games: tr.turnuva_mac },
+    { k: 'rival',  seg: [5, 6], img: 'rotterdam.jpg', imgs: [[5, 'rotterdam.jpg'], [6, 'rakip_oyuncu.jpg']], name: 'FEYENOORD', key: 'feyenoord', facts: [`${rk.turnuva_mac} MAÇ · ${rk.turnuva_puan} PUAN · ${rk.turnuva_sira}.`, 'HOCA: VAN BRONCKHORST'] },
+    { k: 'stats',  seg: [7, 8], kick: 'RAKAMLAR NE DİYOR? · ŞAMPİYONLAR LİGİ', src: 'KAYNAK: UEFA · ' + G._toplandi.slice(0, 10).split('-').reverse().join('.'),
+      rows: [ { l: 'PUAN', a: tr.turnuva_puan, b: rk.turnuva_puan, s: 7, key: 'rakamlara' },
+              { l: 'ATTIĞI GOL', a: tr.atilan, b: rk.atilan, s: 7, key: 'attı' },
+              { l: 'YEDİĞİ GOL', a: tr.yenilen, b: rk.yenilen, s: 7, key: 'yedi', az: true } ],
+      note: REKS.n ? 'FEYENOORD · ' + REKS.ekran : null, noteS: 8, noteKey: 'kaybedecek' },
     { k: 'wow',    seg: [9, 10], nums: [{ v: 12, u: 'GOL', s: 'ATTI · 12 DE YEDİ', key: 'on' }, { v: 4, u: ' GOL', s: 'MAÇ BAŞI ORTALAMA', pre: '4' }] },
-    { k: 'clip',   seg: [11, 15], title: 'BARIŞ CEZALI · OSİMHEN SAKAT', steps: [[13, 'ORTA SAHA'], [14, 'KANATLAR'], [15, 'DENİZ GÜL']] },
+    { k: 'clip',   seg: [11, 15], title: EKS.n ? EKS.ekran : 'GOLLER NEREDEN GELECEK?', steps: [[13, 'ORTA SAHA'], [14, 'KANATLAR'], [15, 'DENİZ GÜL']] },
     { k: 'players', seg: [16, 19], cards: [
       { s: 17, nm: 'YUNUS', img: 'oyuncu1.jpg', stat: 'HÜCUMUN YÜKÜ ONDA', line: 'Barış\'ın yokluğunda sahne onun' },
       { s: 18, nm: 'TORREIRA', img: 'oyuncu2.jpg', stat: "ATİNA'DA 41' GOL", line: 'Sadece savunma yapmıyor' },
       { s: 19, nm: 'DENİZ GÜL', img: 'oyuncu3.jpg', stat: 'VİLLA MAÇININ KAHRAMANI', line: 'Sahne yine onun olabilir' } ] },
-    { k: 'crowd',  seg: [20, 22], img: 'tribun.jpg', kick: 'RAMS PARK · TRİBÜN', chant: ['ASLAN', 'KÜKRESİN'], chantKeys: ['aslan', 'kükresin'], wx: 'OCAK · SOĞUK · MAÇ HAFTASI GÜNCELLENECEK' },
+    { k: 'crowd',  seg: [20, 22], img: 'tribun.jpg', kick: 'RAMS PARK · TRİBÜN', chant: ['ASLAN', 'KÜKRESİN'], chantKeys: ['aslan', 'kükresin'], wx: HAVA ? `MAÇ SAATİ · ${HAVA.sicaklik}°C · ${HAVA.ozet.toLocaleUpperCase('tr-TR')}` : 'OCAK · SOĞUK · MAÇ HAFTASI GÜNCELLENECEK' },
     { k: 'fav',    seg: [23, 23], fav: 'GALATASARAY', but: 'AMA EKSİKLER FARKI DARALTIYOR' },
     { k: 'clip',   seg: [24, 27], title: 'KİM NASIL OYNARSA', steps: [[25, 'ERKEN GOL'], [26, 'FEYENOORD KONTRASI'], [27, 'UZUN EŞİTLİK']] },
     { k: 'outro',  seg: [28, 30], next: 'SONRAKİ DURAK · PARİS · 27 OCAK', chant: ['HAYDİ', 'CİMBOM'] },

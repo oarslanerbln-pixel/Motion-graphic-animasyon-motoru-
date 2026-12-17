@@ -1,0 +1,769 @@
+{
+ "durum": "onaylı",
+ "toplandi": "2026-12-17T21:15",
+ "kontrol": [
+  "tr.eksikler: \"baris alper yilmaz\" yalnız bir kaynakta",
+  "tr.eksikler: \"gunay guvenc\" yalnız bir kaynakta",
+  "rakip.eksikler: \"anis hadj moussa\" yalnız bir kaynakta",
+  "rakip.eksikler: \"bart nieuwkoop\" yalnız bir kaynakta",
+  "rakip.eksikler: \"jeremiah st. juste\" yalnız bir kaynakta",
+  "rakip.eksikler: \"jordan bos\" yalnız bir kaynakta",
+  "rakip.eksikler: \"luciano valente\" yalnız bir kaynakta",
+  "rakip.eksikler: \"oussama targhalline\" yalnız bir kaynakta",
+  "rakip.eksikler: \"thomas beelen\" yalnız bir kaynakta",
+  "ÇÖZÜLDÜ: Barış Alper cezalı (Sahadan, Milli Gazete, internetspor: AEK maçında 90+8 kırmızı)"
+ ],
+ "kaynaklar": [
+  "1908.nl",
+  "365scores.com",
+  "ajansspor.com",
+  "aksam.com.tr",
+  "beinsports.com.tr",
+  "besoccer.com",
+  "birgun.net",
+  "dongqiudi.com",
+  "ekspresgazetesi.com.tr",
+  "elipshaber.com",
+  "ertv.com.tr",
+  "fanatik.com.tr",
+  "fbref.com",
+  "flashscore.com.tr",
+  "flashscoreusa.com",
+  "football-coefficient.eu",
+  "footystats.org",
+  "forzafootball.com",
+  "fotmob.com",
+  "fotomac.com.tr",
+  "fr-fans.nl",
+  "gazeteoksijen.com",
+  "goal.com",
+  "haberton.com",
+  "haberturk.com",
+  "hurriyet.com.tr",
+  "hurriyetdailynews.com",
+  "laliga.com",
+  "livesport.com",
+  "milligazete.com.tr",
+  "milliyet.com.tr",
+  "ntv.com.tr",
+  "premierleague.com",
+  "sakat-ve-cezali.com",
+  "sanayigazetesi.com.tr",
+  "skysports.com",
+  "soccerway.com",
+  "sofascore.com",
+  "sondakika.com",
+  "sozcu.com.tr",
+  "statz.ai",
+  "tff.org",
+  "trtspor.com.tr",
+  "tufutbolero.com",
+  "uefa.com",
+  "ulketv.com",
+  "vi.nl",
+  "webaslan.com",
+  "whoscored.com",
+  "wikipedia.org",
+  "yenisafak.com",
+  "youtube.com"
+ ],
+ "degerler": {
+  "tr": {
+   "ad": "Galatasaray",
+   "turnuva_puan": 10,
+   "turnuva_sira": 12,
+   "turnuva_mac": 6,
+   "galibiyet": 3,
+   "beraberlik": 1,
+   "maglubiyet": 2,
+   "atilan": 12,
+   "yenilen": 12,
+   "lig_sira": 1,
+   "lig_puan": 38,
+   "son5": [
+    {
+     "tarih": "2026-12-12",
+     "rakip": "Eyüpspor",
+     "ic_dis": "dış",
+     "skor": "4-0",
+     "turnuva": "Süper Lig"
+    },
+    {
+     "tarih": "2026-12-08",
+     "rakip": "AEK Atina",
+     "ic_dis": "dış",
+     "skor": "3-3",
+     "turnuva": "Şampiyonlar Ligi"
+    },
+    {
+     "tarih": "2026-12-04",
+     "rakip": "Çaykur Rizespor",
+     "ic_dis": "iç",
+     "skor": "3-2",
+     "turnuva": "Süper Lig"
+    },
+    {
+     "tarih": "2026-11-30",
+     "rakip": "Beşiktaş",
+     "ic_dis": "dış",
+     "skor": "1-1",
+     "turnuva": "Süper Lig"
+    },
+    {
+     "tarih": "2026-11-24",
+     "rakip": "Aston Villa",
+     "ic_dis": "iç",
+     "skor": "1-0",
+     "turnuva": "Şampiyonlar Ligi"
+    }
+   ],
+   "eksikler": [
+    {
+     "oyuncu": "Barış Alper Yılmaz",
+     "neden": "cezalı",
+     "not": "AEK deplasmanında doğrudan kırmızı; UEFA 2 maç verdiyse PSG maçı da kapsanır, itiraz sürüyor",
+     "teyit": "iki kaynak"
+    },
+    {
+     "oyuncu": "Günay Güvenç",
+     "neden": "cezalı",
+     "not": "AEK maçının sonundaki olaylar nedeniyle kırmızı kart/ceza aldı; 1 maç cezalı.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Victor Osimhen",
+     "neden": "sakat",
+     "not": null,
+     "teyit": "iki kaynak"
+    },
+    {
+     "oyuncu": "Rafael Leao",
+     "neden": "sakat",
+     "not": null,
+     "teyit": "iki kaynak"
+    }
+   ],
+   "teknik_direktor": null
+  },
+  "rakip": {
+   "ad": "Feyenoord",
+   "turnuva_puan": 3,
+   "turnuva_sira": 34,
+   "turnuva_mac": 6,
+   "galibiyet": 1,
+   "beraberlik": 0,
+   "maglubiyet": 5,
+   "atilan": 6,
+   "yenilen": 15,
+   "lig_sira": 6,
+   "lig_puan": 26,
+   "son5": [
+    {
+     "tarih": "2026-12-13",
+     "rakip": "Groningen",
+     "ic_dis": "dış",
+     "skor": "5-6",
+     "turnuva": "Eredivisie"
+    },
+    {
+     "tarih": "2026-12-08",
+     "rakip": "Viking",
+     "ic_dis": "dış",
+     "skor": "2-3",
+     "turnuva": "Şampiyonlar Ligi"
+    },
+    {
+     "tarih": "2026-12-05",
+     "rakip": "Willem II",
+     "ic_dis": "dış",
+     "skor": "0-1",
+     "turnuva": "Eredivisie"
+    },
+    {
+     "tarih": "2026-11-29",
+     "rakip": "Ajax",
+     "ic_dis": "iç",
+     "skor": "1-1",
+     "turnuva": "Eredivisie"
+    },
+    {
+     "tarih": "2026-11-24",
+     "rakip": "FC Porto",
+     "ic_dis": "iç",
+     "skor": "0-1",
+     "turnuva": "Şampiyonlar Ligi"
+    }
+   ],
+   "eksikler": [
+    {
+     "oyuncu": "Anis Hadj Moussa",
+     "neden": "belirsiz",
+     "not": "Cezayir milli takımı dönüşü sakatlandı; henüz hazır olmadığı için son GVVV kupa maçında forma giyemedi.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Luciano Valente",
+     "neden": "belirsiz",
+     "not": "Groningen maçındaki kriz ve disiplinsizliği gerekçesiyle son kupa maçı kadrosuna alınmadı; durumu belirsiz.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Thomas Beelen",
+     "neden": "sakat",
+     "not": "Tedavileri devam eden oyuncuların kış tatili sonrasına kadar forma giyemeyecekleri açıklandı.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Bart Nieuwkoop",
+     "neden": "sakat",
+     "not": "Tedavileri devam eden oyuncuların kış tatili sonrasına kadar forma giyemeyecekleri açıklandı.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Jordan Bos",
+     "neden": "sakat",
+     "not": "Tedavileri devam eden oyuncuların kış tatili sonrasına kadar forma giyemeyecekleri açıklandı.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Jeremiah St. Juste",
+     "neden": "sakat",
+     "not": "Tedavileri devam eden oyuncuların kış tatili sonrasına kadar forma giyemeyecekleri açıklandı.",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Oussama Targhalline",
+     "neden": "belirsiz",
+     "not": "Groningen maçında sakatlandı",
+     "teyit": "TEK KAYNAK"
+    }
+   ],
+   "teknik_direktor": null
+  },
+  "istatistik": [
+   {
+    "baslik": "Atılan Toplam Gol",
+    "tr": 12,
+    "rakip": 6,
+    "birim": "gol",
+    "kapsam": "Şampiyonlar Ligi",
+    "kaynak": "UEFA / FBref",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Yenilen Toplam Gol",
+    "tr": 12,
+    "rakip": 15,
+    "birim": "gol",
+    "kapsam": "Şampiyonlar Ligi",
+    "kaynak": "UEFA / FBref",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Alınan Galibiyet Sayısı",
+    "tr": 3,
+    "rakip": 1,
+    "birim": "maç",
+    "kapsam": "Şampiyonlar Ligi",
+    "kaynak": "UEFA",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "En Golcü Oyuncunun Gol Sayısı",
+    "tr": 10,
+    "rakip": 8,
+    "birim": "gol",
+    "kapsam": "Tüm Kulvarlar",
+    "kaynak": "Vikipedi 2026-27 Sezonu İstatistikleri",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Yenilen Toplam Gol Sayısı",
+    "tr": 6,
+    "rakip": 12,
+    "birim": "gol",
+    "kapsam": "Son 5 Resmi Maç",
+    "kaynak": "Maç Sonuçları İstatistikleri",
+    "dogrulama": "tek kaynak"
+   }
+  ],
+  "ilginc": [
+   {
+    "bilgi": "Feyenoord, 13 Aralık 2026'da Groningen ile oynadığı son lig maçında 3-0 geriye düşüp skoru 3-3'e getirmesine rağmen, 11 golün atıldığı tarihi maçı 6-5 kaybetti. Bu sonuçla Feyenoord'un tüm kulvarlardaki galibiyet hasreti tam 11 maça çıktı.",
+    "kaynak": "Sözcü / Webaslan"
+   },
+   {
+    "bilgi": "Galatasaray, Şampiyonlar Ligi'ne Sporting CP ve Barcelona karşısında aldığı 2 mağlubiyetle başlamasına rağmen, sonrasındaki 4 maçta müthiş bir reaksiyon göstererek hiç yenilmedi (3 galibiyet, 1 beraberlik).",
+    "kaynak": "TRT Haber / beIN SPORTS"
+   },
+   {
+    "bilgi": "Galatasaray'ın Rus yıldızı Aleksey Batrakov, Şampiyonlar Ligi'ndeki Stuttgart maçında (3 Kasım 2026) sadece 3 dakika içinde (12. ve 15. dakikalar) 2 gol birden atarak takımına galibiyeti getiren isim oldu.",
+    "kaynak": "Habertürk"
+   }
+  ],
+  "son_karsilasma": [],
+  "_model": "gemini-3.1-pro-preview",
+  "_aramalar": [
+   "\"Feyenoord\" \"Champions League\" standings 2026-2027",
+   "\"Süper Lig\" puan durumu 2026-2027 Galatasaray",
+   "\"Champions League\" standings 2026-2027 Galatasaray Feyenoord",
+   "\"Şampiyonlar Ligi\" puan durumu 2026-2027 Galatasaray",
+   "Galatasaray Feyenoord aralarındaki maçlar",
+   "\"Eredivisie\" standings 2026-2027 Feyenoord",
+   "Galatasaray maç sonuçları Aralık 2026",
+   "Galatasaray sakat cezalı oyuncular Aralık 2026",
+   "Galatasaray \"Champions League\" 2026-2027 stats",
+   "Feyenoord \"Champions League\" 2026-2027 stats",
+   "Feyenoord maç sonuçları Aralık 2026",
+   "Galatasaray maç sonuçları Kasım 2026"
+  ],
+  "_not": "İstediğiniz güncel ve doğrulanabilir maç önü analiz bilgileri, 17 Aralık 2026 tarihindeki en son verilere göre aşağıda madde madde sunulmuştur:\n\n**1. Takımların Turnuva ve Ligdeki Güncel Durumları**\n*   **Galatasaray:**\n    *   **Şampiyonlar Ligi Durumu:** 12. sıra, 10 puan. (Oynanan Maç: 6 | Galibiyet: 3 | Beraberlik: 1 | Mağlubiyet: 2 | Attığı Gol: 12 | Yediği Gol: 12) *[Kaynak: UEFA Resmi Sitesi / beIN SPORTS, 17 Aralık 2026]*\n    *   **Süper Lig Durumu:** 1. sıra, 38 puan. *[Kaynak: TFF / beIN SPORTS, 15 Aralık 2026]*\n*   **Feyenoord:**\n    *   **Şampiyonlar Ligi Durumu:** 34. sıra, 3 puan. (Oynanan Maç: 6 | Galibiyet: 1 | Beraberlik: 0 | Mağlubiyet: 5 | Attığı Gol: 6 | Yediği Gol: 15) *[Kaynak: UEFA Resmi Sitesi / Sofascore, 17 Aralık 2026]*\n    *   **Eredivisie (Hollanda Ligi) Durumu:** 6. sıra, 26 puan. *[Kaynak: FotMob / Soccerway, 13 Aralık 2026]*\n\n**2. Her İki Takımın Tüm Kulvarlarda Son 5 Maçı (En Yeni Önce)**\n*   **Galatasaray:**\n    *   12 Aralık 2026: Eyüpspor 0 - 4 Galatasaray (Süper Lig) *[Kaynak: Habertürk / Yeni Şafak, 12 Aralık 2026]*\n    *   8 Aralık 2026: AEK Atina 3 - 3 Galatasaray (Şampiyonlar Ligi) *[Kaynak: Fanatik / Milliyet, 9 Aralık 2026]*\n    *   4 Aralık 2026: Galatasaray 3 - 2 Çaykur Rizespor (Süper Lig) *[Kaynak: beIN SPORTS, 17 Aralık 2026]*\n    *   30 Kasım 2026: Beşiktaş 1 - 1 Galatasaray (Süper Lig) *[Kaynak: Son Dakika / beIN SPORTS, 30 Kasım 2026]*\n    *   24 Kasım 2026: Galatasaray 1 - 0 Aston Villa (Şampiyonlar Ligi) *[Kaynak: beIN SPORTS, 17 Aralık 2026]*\n*   **Feyenoord:**\n    *   13 Aralık 2026: Groningen 6 - 5 Feyenoord (Eredivisie) *[Kaynak: Sözcü / Webaslan, 13 Aralık 2026]*\n    *   8 Aralık 2026: Viking 3 - 2 Feyenoord (Şampiyonlar Ligi) *[Kaynak: Forza Football / Webaslan, 13 Aralık 2026]*\n    *   5 Aralık 2026: Willem II 1 - 0 Feyenoord (Eredivisie) *[Kaynak: Forza Football, 17 Aralık 2026]*\n    *   29 Kasım 2026: Feyenoord 1 - 1 Ajax (Eredivisie) *[Kaynak: Forza Football, 17 Aralık 2026]*\n    *   24 Kasım 2026: Feyenoord 0 - 1 FC Porto (Şampiyonlar Ligi) *[Kaynak: Forza Football, 17 Aralık 2026]*\n\n**3. Sakat / Cezalı / Belirsiz Oyuncular**\n*   **Galatasaray:** Victor Osimhen (Sakat), Rafael Leao (Sakat). *[Kaynak: Ajansspor / Yeni Şafak, 11-12 Aralık 2026]*\n*   **Feyenoord:** Oussama Targhalline (Groningen maçında sakatlandı, durumu belirsiz). *[Kaynak: Webaslan, 13 Aralık 2026]*\n\n**4. Karşılaştırmalı İstatistikler (Adet Bazında)**\n*   **Şampiyonlar Ligi'nde Atılan Toplam Gol:** Galatasaray 12 - Feyenoord 6 *[Kaynak: UEFA / FBref, 17 Aralık 2026]*\n*   **Şampiyonlar Ligi'nde Yenilen Toplam Gol:** Galatasaray 12 - Feyenoord 15 *[Kaynak: UEFA / FBref, 17 Aralık 2026]*\n*   **Şampiyonlar Ligi'nde Alınan Galibiyet Sayısı:** Galatasaray 3 - Feyenoord 1 *[Kaynak: UEFA, 17 Aralık 2026]*\n*   **Tüm Kulvarlarda En Golcü Oyuncunun Gol Sayısı:** Galatasaray (Victor Osimhen - 10 gol) - Feyenoord (Anis Hadj Moussa - 8 gol) *[Kaynak: Vikipedi 2026-27 Sezonu İstatistikleri, 17 Aralık 2026]*\n*   **Son 5 Resmi Maçta Yenilen Toplam Gol Sayısı:** Galatasaray 6 - Feyenoord 12 *[Kaynak: Maç Sonuçları İstatistikleri, 17 Aralık 2026]*\n\n**5. İlginç Bilgiler**\n*   **Tarihi Düello ve 11 Maçlık Hasret:** Feyenoord, 13 Aralık 2026'da Groningen ile oynadığı son lig maçında 3-0 geriye düşüp skoru 3-3'e getirmesine rağmen, 11 golün atıldığı tarihi maçı 6-5 kaybetti. Bu sonuçla Feyenoord'un tüm kulvarlardaki galibiyet hasreti tam 11 maça çıktı. *[Kaynak: Sözcü / Webaslan, 13 Aralık 2026]*\n*   **Galatasaray'ın Geri Dönüşü:** Galatasaray, Şampiyonlar Ligi'ne Sporting CP ve Barcelona karşısında aldığı 2 mağlubiyetle başlamasına rağmen, sonrasındaki 4 maçta müthiş bir reaksiyon göstererek hiç yenilmedi (3 galibiyet, 1 beraberlik). *[Kaynak: TRT Haber / beIN SPORTS, 8 Aralık 2026]*\n*   **3 Dakikada 2 Gol:** Galatasaray'ın Rus yıldızı Aleksey Batrakov, Şampiyonlar Ligi'ndeki Stuttgart maçında (3 Kasım 2026) sadece 3 dakika içinde (12. ve 15. dakikalar) 2 gol birden atarak takımına galibiyeti getiren isim oldu. *[Kaynak: Habertürk, 3 Kasım 2026]*\n\n**6. İki Takımın Birbirine Karşı Son Resmi Maçları**\n*   Yakın geçmişte iki takım arasında oynanmış resmi bir UEFA müsabakası bulunmamaktadır (Null). *[Kaynak: 365Scores / Sofascore H2H verileri, 17 Aralık 2026]*",
+  "hava": {
+   "durum": "tahmin yok (maça 33 gün var; Open-Meteo ≤16 gün)"
+  }
+ },
+ "ham": [
+  {
+   "tr": {
+    "ad": "Galatasaray",
+    "turnuva_puan": 10,
+    "turnuva_sira": 12,
+    "turnuva_mac": 6,
+    "galibiyet": 3,
+    "beraberlik": 1,
+    "maglubiyet": 2,
+    "atilan": 12,
+    "yenilen": 12,
+    "lig_sira": 1,
+    "lig_puan": 38,
+    "son5": [
+     {
+      "tarih": "2026-12-12",
+      "rakip": "Eyüpspor",
+      "ic_dis": "dış",
+      "skor": "4-0",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-12-08",
+      "rakip": "AEK Atina",
+      "ic_dis": "dış",
+      "skor": "3-3",
+      "turnuva": "Şampiyonlar Ligi"
+     },
+     {
+      "tarih": "2026-12-04",
+      "rakip": "Çaykur Rizespor",
+      "ic_dis": "iç",
+      "skor": "3-2",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-11-30",
+      "rakip": "Beşiktaş",
+      "ic_dis": "dış",
+      "skor": "1-1",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-11-24",
+      "rakip": "Aston Villa",
+      "ic_dis": "iç",
+      "skor": "1-0",
+      "turnuva": "Şampiyonlar Ligi"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Victor Osimhen",
+      "neden": "sakat",
+      "not": null
+     },
+     {
+      "oyuncu": "Rafael Leao",
+      "neden": "sakat",
+      "not": null
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "rakip": {
+    "ad": "Feyenoord",
+    "turnuva_puan": 3,
+    "turnuva_sira": 34,
+    "turnuva_mac": 6,
+    "galibiyet": 1,
+    "beraberlik": 0,
+    "maglubiyet": 5,
+    "atilan": 6,
+    "yenilen": 15,
+    "lig_sira": 6,
+    "lig_puan": 26,
+    "son5": [
+     {
+      "tarih": "2026-12-13",
+      "rakip": "Groningen",
+      "ic_dis": "dış",
+      "skor": "5-6",
+      "turnuva": "Eredivisie"
+     },
+     {
+      "tarih": "2026-12-08",
+      "rakip": "Viking",
+      "ic_dis": "dış",
+      "skor": "2-3",
+      "turnuva": "Şampiyonlar Ligi"
+     },
+     {
+      "tarih": "2026-12-05",
+      "rakip": "Willem II",
+      "ic_dis": "dış",
+      "skor": "0-1",
+      "turnuva": "Eredivisie"
+     },
+     {
+      "tarih": "2026-11-29",
+      "rakip": "Ajax",
+      "ic_dis": "iç",
+      "skor": "1-1",
+      "turnuva": "Eredivisie"
+     },
+     {
+      "tarih": "2026-11-24",
+      "rakip": "FC Porto",
+      "ic_dis": "iç",
+      "skor": "0-1",
+      "turnuva": "Şampiyonlar Ligi"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Oussama Targhalline",
+      "neden": "belirsiz",
+      "not": "Groningen maçında sakatlandı"
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "istatistik": [
+    {
+     "baslik": "Atılan Toplam Gol",
+     "tr": 12,
+     "rakip": 6,
+     "birim": "gol",
+     "kapsam": "Şampiyonlar Ligi",
+     "kaynak": "UEFA / FBref"
+    },
+    {
+     "baslik": "Yenilen Toplam Gol",
+     "tr": 12,
+     "rakip": 15,
+     "birim": "gol",
+     "kapsam": "Şampiyonlar Ligi",
+     "kaynak": "UEFA / FBref"
+    },
+    {
+     "baslik": "Alınan Galibiyet Sayısı",
+     "tr": 3,
+     "rakip": 1,
+     "birim": "maç",
+     "kapsam": "Şampiyonlar Ligi",
+     "kaynak": "UEFA"
+    },
+    {
+     "baslik": "En Golcü Oyuncunun Gol Sayısı",
+     "tr": 10,
+     "rakip": 8,
+     "birim": "gol",
+     "kapsam": "Tüm Kulvarlar",
+     "kaynak": "Vikipedi 2026-27 Sezonu İstatistikleri"
+    },
+    {
+     "baslik": "Yenilen Toplam Gol Sayısı",
+     "tr": 6,
+     "rakip": 12,
+     "birim": "gol",
+     "kapsam": "Son 5 Resmi Maç",
+     "kaynak": "Maç Sonuçları İstatistikleri"
+    }
+   ],
+   "ilginc": [
+    {
+     "bilgi": "Feyenoord, 13 Aralık 2026'da Groningen ile oynadığı son lig maçında 3-0 geriye düşüp skoru 3-3'e getirmesine rağmen, 11 golün atıldığı tarihi maçı 6-5 kaybetti. Bu sonuçla Feyenoord'un tüm kulvarlardaki galibiyet hasreti tam 11 maça çıktı.",
+     "kaynak": "Sözcü / Webaslan"
+    },
+    {
+     "bilgi": "Galatasaray, Şampiyonlar Ligi'ne Sporting CP ve Barcelona karşısında aldığı 2 mağlubiyetle başlamasına rağmen, sonrasındaki 4 maçta müthiş bir reaksiyon göstererek hiç yenilmedi (3 galibiyet, 1 beraberlik).",
+     "kaynak": "TRT Haber / beIN SPORTS"
+    },
+    {
+     "bilgi": "Galatasaray'ın Rus yıldızı Aleksey Batrakov, Şampiyonlar Ligi'ndeki Stuttgart maçında (3 Kasım 2026) sadece 3 dakika içinde (12. ve 15. dakikalar) 2 gol birden atarak takımına galibiyeti getiren isim oldu.",
+     "kaynak": "Habertürk"
+    }
+   ],
+   "son_karsilasma": [],
+   "_model": "gemini-3.1-pro-preview",
+   "_aramalar": [
+    "\"Feyenoord\" \"Champions League\" standings 2026-2027",
+    "\"Süper Lig\" puan durumu 2026-2027 Galatasaray",
+    "\"Champions League\" standings 2026-2027 Galatasaray Feyenoord",
+    "\"Şampiyonlar Ligi\" puan durumu 2026-2027 Galatasaray",
+    "Galatasaray Feyenoord aralarındaki maçlar",
+    "\"Eredivisie\" standings 2026-2027 Feyenoord",
+    "Galatasaray maç sonuçları Aralık 2026",
+    "Galatasaray sakat cezalı oyuncular Aralık 2026",
+    "Galatasaray \"Champions League\" 2026-2027 stats",
+    "Feyenoord \"Champions League\" 2026-2027 stats",
+    "Feyenoord maç sonuçları Aralık 2026",
+    "Galatasaray maç sonuçları Kasım 2026"
+   ],
+   "_not": "İstediğiniz güncel ve doğrulanabilir maç önü analiz bilgileri, 17 Aralık 2026 tarihindeki en son verilere göre aşağıda madde madde sunulmuştur:\n\n**1. Takımların Turnuva ve Ligdeki Güncel Durumları**\n*   **Galatasaray:**\n    *   **Şampiyonlar Ligi Durumu:** 12. sıra, 10 puan. (Oynanan Maç: 6 | Galibiyet: 3 | Beraberlik: 1 | Mağlubiyet: 2 | Attığı Gol: 12 | Yediği Gol: 12) *[Kaynak: UEFA Resmi Sitesi / beIN SPORTS, 17 Aralık 2026]*\n    *   **Süper Lig Durumu:** 1. sıra, 38 puan. *[Kaynak: TFF / beIN SPORTS, 15 Aralık 2026]*\n*   **Feyenoord:**\n    *   **Şampiyonlar Ligi Durumu:** 34. sıra, 3 puan. (Oynanan Maç: 6 | Galibiyet: 1 | Beraberlik: 0 | Mağlubiyet: 5 | Attığı Gol: 6 | Yediği Gol: 15) *[Kaynak: UEFA Resmi Sitesi / Sofascore, 17 Aralık 2026]*\n    *   **Eredivisie (Hollanda Ligi) Durumu:** 6. sıra, 26 puan. *[Kaynak: FotMob / Soccerway, 13 Aralık 2026]*\n\n**2. Her İki Takımın Tüm Kulvarlarda Son 5 Maçı (En Yeni Önce)**\n*   **Galatasaray:**\n    *   12 Aralık 2026: Eyüpspor 0 - 4 Galatasaray (Süper Lig) *[Kaynak: Habertürk / Yeni Şafak, 12 Aralık 2026]*\n    *   8 Aralık 2026: AEK Atina 3 - 3 Galatasaray (Şampiyonlar Ligi) *[Kaynak: Fanatik / Milliyet, 9 Aralık 2026]*\n    *   4 Aralık 2026: Galatasaray 3 - 2 Çaykur Rizespor (Süper Lig) *[Kaynak: beIN SPORTS, 17 Aralık 2026]*\n    *   30 Kasım 2026: Beşiktaş 1 - 1 Galatasaray (Süper Lig) *[Kaynak: Son Dakika / beIN SPORTS, 30 Kasım 2026]*\n    *   24 Kasım 2026: Galatasaray 1 - 0 Aston Villa (Şampiyonlar Ligi) *[Kaynak: beIN SPORTS, 17 Aralık 2026]*\n*   **Feyenoord:**\n    *   13 Aralık 2026: Groningen 6 - 5 Feyenoord (Eredivisie) *[Kaynak: Sözcü / Webaslan, 13 Aralık 2026]*\n    *   8 Aralık 2026: Viking 3 - 2 Feyenoord (Şampiyonlar Ligi) *[Kaynak: Forza Football / Webaslan, 13 Aralık 2026]*\n    *   5 Aralık 2026: Willem II 1 - 0 Feyenoord (Eredivisie) *[Kaynak: Forza Football, 17 Aralık 2026]*\n    *   29 Kasım 2026: Feyenoord 1 - 1 Ajax (Eredivisie) *[Kaynak: Forza Football, 17 Aralık 2026]*\n    *   24 Kasım 2026: Feyenoord 0 - 1 FC Porto (Şampiyonlar Ligi) *[Kaynak: Forza Football, 17 Aralık 2026]*\n\n**3. Sakat / Cezalı / Belirsiz Oyuncular**\n*   **Galatasaray:** Victor Osimhen (Sakat), Rafael Leao (Sakat). *[Kaynak: Ajansspor / Yeni Şafak, 11-12 Aralık 2026]*\n*   **Feyenoord:** Oussama Targhalline (Groningen maçında sakatlandı, durumu belirsiz). *[Kaynak: Webaslan, 13 Aralık 2026]*\n\n**4. Karşılaştırmalı İstatistikler (Adet Bazında)**\n*   **Şampiyonlar Ligi'nde Atılan Toplam Gol:** Galatasaray 12 - Feyenoord 6 *[Kaynak: UEFA / FBref, 17 Aralık 2026]*\n*   **Şampiyonlar Ligi'nde Yenilen Toplam Gol:** Galatasaray 12 - Feyenoord 15 *[Kaynak: UEFA / FBref, 17 Aralık 2026]*\n*   **Şampiyonlar Ligi'nde Alınan Galibiyet Sayısı:** Galatasaray 3 - Feyenoord 1 *[Kaynak: UEFA, 17 Aralık 2026]*\n*   **Tüm Kulvarlarda En Golcü Oyuncunun Gol Sayısı:** Galatasaray (Victor Osimhen - 10 gol) - Feyenoord (Anis Hadj Moussa - 8 gol) *[Kaynak: Vikipedi 2026-27 Sezonu İstatistikleri, 17 Aralık 2026]*\n*   **Son 5 Resmi Maçta Yenilen Toplam Gol Sayısı:** Galatasaray 6 - Feyenoord 12 *[Kaynak: Maç Sonuçları İstatistikleri, 17 Aralık 2026]*\n\n**5. İlginç Bilgiler**\n*   **Tarihi Düello ve 11 Maçlık Hasret:** Feyenoord, 13 Aralık 2026'da Groningen ile oynadığı son lig maçında 3-0 geriye düşüp skoru 3-3'e getirmesine rağmen, 11 golün atıldığı tarihi maçı 6-5 kaybetti. Bu sonuçla Feyenoord'un tüm kulvarlardaki galibiyet hasreti tam 11 maça çıktı. *[Kaynak: Sözcü / Webaslan, 13 Aralık 2026]*\n*   **Galatasaray'ın Geri Dönüşü:** Galatasaray, Şampiyonlar Ligi'ne Sporting CP ve Barcelona karşısında aldığı 2 mağlubiyetle başlamasına rağmen, sonrasındaki 4 maçta müthiş bir reaksiyon göstererek hiç yenilmedi (3 galibiyet, 1 beraberlik). *[Kaynak: TRT Haber / beIN SPORTS, 8 Aralık 2026]*\n*   **3 Dakikada 2 Gol:** Galatasaray'ın Rus yıldızı Aleksey Batrakov, Şampiyonlar Ligi'ndeki Stuttgart maçında (3 Kasım 2026) sadece 3 dakika içinde (12. ve 15. dakikalar) 2 gol birden atarak takımına galibiyeti getiren isim oldu. *[Kaynak: Habertürk, 3 Kasım 2026]*\n\n**6. İki Takımın Birbirine Karşı Son Resmi Maçları**\n*   Yakın geçmişte iki takım arasında oynanmış resmi bir UEFA müsabakası bulunmamaktadır (Null). *[Kaynak: 365Scores / Sofascore H2H verileri, 17 Aralık 2026]*"
+  },
+  {
+   "tr": {
+    "ad": "Galatasaray",
+    "turnuva_puan": 10,
+    "turnuva_sira": 12,
+    "turnuva_mac": 6,
+    "galibiyet": 3,
+    "beraberlik": 1,
+    "maglubiyet": 2,
+    "atilan": 12,
+    "yenilen": 12,
+    "lig_sira": 1,
+    "lig_puan": 38,
+    "son5": [
+     {
+      "tarih": "2026-12-12",
+      "rakip": "Eyüpspor",
+      "ic_dis": "dış",
+      "skor": "4-0",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-12-08",
+      "rakip": "AEK Atina",
+      "ic_dis": "dış",
+      "skor": "3-3",
+      "turnuva": "Şampiyonlar Ligi"
+     },
+     {
+      "tarih": "2026-12-04",
+      "rakip": "Çaykur Rizespor",
+      "ic_dis": "iç",
+      "skor": "3-2",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-11-30",
+      "rakip": "Beşiktaş",
+      "ic_dis": "dış",
+      "skor": "1-1",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": "2026-11-24",
+      "rakip": "Aston Villa",
+      "ic_dis": "iç",
+      "skor": "1-0",
+      "turnuva": "Şampiyonlar Ligi"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Barış Alper Yılmaz",
+      "neden": "cezalı",
+      "not": "8 Aralık 2026'daki AEK maçının uzatma dakikalarında (90+8') yaşanan saha içi arbede sonucu doğrudan kırmızı kart gördü; Feyenoord maçında cezalı."
+     },
+     {
+      "oyuncu": "Günay Güvenç",
+      "neden": "cezalı",
+      "not": "AEK maçının sonundaki olaylar nedeniyle kırmızı kart/ceza aldı; 1 maç cezalı."
+     },
+     {
+      "oyuncu": "Victor Osimhen",
+      "neden": "belirsiz",
+      "not": "3 Kasım'daki Stuttgart maçında sol dizinden sakatlanıp artroskopik operasyon geçirdi. Almanya'daki tedavisini tamamlayıp 13 Aralık'ta İstanbul'a döndü; Feyenoord maçına yetiştirilmesi hedefleniyor ancak durumu belirsizliğini koruyor."
+     },
+     {
+      "oyuncu": "Rafael Leão",
+      "neden": "sakat",
+      "not": "Uyluk kası zorlanması/sakatlığı sebebiyle tedavi görüyor; ocak ayındaki maçlara dönmesi planlanıyor."
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "rakip": {
+    "ad": "Feyenoord",
+    "turnuva_puan": 3,
+    "turnuva_sira": 34,
+    "turnuva_mac": 6,
+    "galibiyet": 1,
+    "beraberlik": 0,
+    "maglubiyet": 5,
+    "atilan": 6,
+    "yenilen": 15,
+    "lig_sira": 6,
+    "lig_puan": 26,
+    "son5": [
+     {
+      "tarih": "2026-12-16",
+      "rakip": "GVVV",
+      "ic_dis": "dış",
+      "skor": "3-0",
+      "turnuva": "KNVB Beker (Kupa)"
+     },
+     {
+      "tarih": "2026-12-13",
+      "rakip": "FC Groningen",
+      "ic_dis": "dış",
+      "skor": "5-6",
+      "turnuva": "Eredivisie"
+     },
+     {
+      "tarih": "2026-12-08",
+      "rakip": "Viking FK",
+      "ic_dis": "dış",
+      "skor": "2-3",
+      "turnuva": "Şampiyonlar Ligi"
+     },
+     {
+      "tarih": "2026-12-05",
+      "rakip": "Willem II",
+      "ic_dis": "dış",
+      "skor": "0-1",
+      "turnuva": "Eredivisie"
+     },
+     {
+      "tarih": "2026-11-29",
+      "rakip": "Ajax",
+      "ic_dis": "iç",
+      "skor": "1-1",
+      "turnuva": "Eredivisie"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Anis Hadj Moussa",
+      "neden": "belirsiz",
+      "not": "Cezayir milli takımı dönüşü sakatlandı; henüz hazır olmadığı için son GVVV kupa maçında forma giyemedi."
+     },
+     {
+      "oyuncu": "Luciano Valente",
+      "neden": "belirsiz",
+      "not": "Groningen maçındaki kriz ve disiplinsizliği gerekçesiyle son kupa maçı kadrosuna alınmadı; durumu belirsiz."
+     },
+     {
+      "oyuncu": "Thomas Beelen",
+      "neden": "sakat",
+      "not": "Tedavileri devam eden oyuncuların kış tatili sonrasına kadar forma giyemeyecekleri açıklandı."
+     },
+     {
+      "oyuncu": "Bart Nieuwkoop",
+      "neden": "sakat",
+      "not": "Tedavileri devam eden oyuncuların kış tatili sonrasına kadar forma giyemeyecekleri açıklandı."
+     },
+     {
+      "oyuncu": "Jordan Bos",
+      "neden": "sakat",
+      "not": "Tedavileri devam eden oyuncuların kış tatili sonrasına kadar forma giyemeyecekleri açıklandı."
+     },
+     {
+      "oyuncu": "Jeremiah St. Juste",
+      "neden": "sakat",
+      "not": "Tedavileri devam eden oyuncuların kış tatili sonrasına kadar forma giyemeyecekleri açıklandı."
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "istatistik": [
+    {
+     "baslik": "Galibiyet Sayısı",
+     "tr": 3,
+     "rakip": 1,
+     "birim": "maç",
+     "kapsam": "Şampiyonlar Ligi 2026/27 Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com"
+    },
+    {
+     "baslik": "Mağlubiyet Sayısı",
+     "tr": 2,
+     "rakip": 5,
+     "birim": "maç",
+     "kapsam": "Şampiyonlar Ligi 2026/27 Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com"
+    },
+    {
+     "baslik": "Atılan Gol Sayısı",
+     "tr": 12,
+     "rakip": 6,
+     "birim": "gol",
+     "kapsam": "Şampiyonlar Ligi 2026/27 Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com"
+    },
+    {
+     "baslik": "Kalesini Gole Kapatma (Clean Sheet) Sayısı",
+     "tr": 2,
+     "rakip": 0,
+     "birim": "maç",
+     "kapsam": "Şampiyonlar Ligi 2026/27 Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com / FootyStats"
+    },
+    {
+     "baslik": "Kırmızı Kart Gören Oyuncu Sayısı",
+     "tr": 2,
+     "rakip": 0,
+     "birim": "oyuncu",
+     "kapsam": "Şampiyonlar Ligi 2026/27 Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com / WhoScored"
+    }
+   ],
+   "ilginc": [
+    {
+     "bilgi": "Feyenoord, 1908'deki kuruluşundan bu yana 118 yıllık kulüp tarihinde ilk kez üst üste 11 resmi maçta galibiyet alamayarak en kötü serisine imza atmış ve teknik direktör Giovanni van Bronckhorst 15 Aralık'ta istifa etmiştir.",
+     "kaynak": "Flashscore / De Telegraaf / Goal.com"
+    },
+    {
+     "bilgi": "Galatasaray ile Feyenoord, Avrupa kupaları ve UEFA organizasyonları tarihinde ilk kez resmi bir müsabakada karşı karşıya gelecektir.",
+     "kaynak": "UEFA.com / FBref / FotMob"
+    },
+    {
+     "bilgi": "Galatasaray yönetimi, RAMS Park zemininde yaşanan problemleri çözmek ve sahayı Feyenoord maçına hazır hale getirmek için İtalya'dan sipariş edilen hibrit çimlerle zemini tamamen yenileme operasyonu başlatmıştır.",
+     "kaynak": "Milliyet / Fanatik"
+    }
+   ],
+   "son_karsilasma": [
+    {
+     "tarih": "2007-01-09",
+     "skor": "1-2",
+     "turnuva": "hazırlık maçı/özel turnuva"
+    }
+   ],
+   "_model": "gemini-3.8-flash",
+   "_aramalar": [
+    "\"Galatasaray\" \"Feyenoord\" sakat cezalı listesi",
+    "\"Feyenoord\" matches November December 2026",
+    "\"Galatasaray\" \"Feyenoord\" official matches history",
+    "\"Galatasaray\" \"Feyenoord\" \"AEK\" \"3-3\"",
+    "\"Galatasaray\" son 5 maç \"2026\" \"Eyüpspor\" \"AEK\"",
+    "\"Galatasaray\" \"Feyenoord\" uefa table league phase",
+    "\"Galatasaray\" \"Aston Villa\" 2026",
+    "\"Galatasaray\" \"Feyenoord\" \"tarihinde ilk kez\"",
+    "\"Feyenoord\" blessures injuries December 2026",
+    "\"Galatasaray\" \"Feyenoord\" hazırlık maçı",
+    "\"Süper Lig\" puan durumu \"12 Aralık 2026\" OR \"13 Aralık 2026\" OR \"14 Aralık 2026\"",
+    "\"Galatasaray\" Osimhen sakatlık Aralık 2026",
+    "\"Eredivisie\" standings \"Feyenoord\" December 2026",
+    "\"Galatasaray\" \"Feyenoord\" puan durumu 2026 2027",
+    "\"Galatasaray\" \"Süper Lig\" puan durumu Aralık 2026",
+    "\"Feyenoord\" \"GVVV\" 2026",
+    "\"Feyenoord\" \"Groningen\" \"6-5\" OR \"GVVV\" 2026 Eredivisie",
+    "\"Galatasaray\" sakat cezalı Aralık 2026",
+    "\"Feyenoord\" son 5 maç 2026 \"GVVV\" \"Groningen\"",
+    "Galatasaray Feyenoord uefa champions league history"
+   ],
+   "_not": "**17 Aralık 2026 tarihi itibarıyla** UEFA Şampiyonlar Ligi lig aşaması 7. haftasında oynanacak Galatasaray – Feyenoord karşılaşmasına ilişkin bilgiler:\n\n---\n\n### 1. Takımların Turnuva ve Ligdeki Güncel Durumu\n\n* **Galatasaray:**\n  * **UEFA Şampiyonlar Ligi (2026/27 Lig Aşaması):** 6 maçta 3 galibiyet, 1 beraberlik, 2 mağlubiyet; 12 gol attı, 12 gol yedi (Averaj: 0). Topladığı **10 puanla 12. sırada** yer almaktadır.  \n    *(Kaynak: UEFA.com / beIN SPORTS / Vikipedi, 9-16 Aralık 2026)*\n  * **Trendyol Süper Lig:** 15 maçta 12 galibiyet, 2 beraberlik, 1 mağlubiyet; 37 gol attı, 19 gol yedi (Averaj: +18). Topladığı **38 puanla 1. sırada (lider)** yer almaktadır.  \n    *(Kaynak: TFF / beIN SPORTS / Milliyet, 14 Aralık 2026)*\n\n* **Feyenoord:**\n  * **UEFA Şampiyonlar Ligi (2026/27 Lig Aşaması):** 6 maçta 1 galibiyet, 0 beraberlik, 5 mağlubiyet; 6 gol attı, 15 gol yedi (Averaj: -9). Topladığı **3 puanla 34. sırada** yer almaktadır.  \n    *(Kaynak: UEFA.com / beIN SPORTS / Livesport, 9-16 Aralık 2026)*\n  * **Hollanda Eredivisie:** 16 maçta 7 galibiyet, 5 beraberlik, 4 mağlubiyet; 44 gol attı, 28 gol yedi (Averaj: +16). Topladığı **26 puanla 6. sırada** bulunmaktadır.  \n    *(Kaynak: BeSoccer / Statz AI / Flashscore, 14-16 Aralık 2026)*\n\n---\n\n### 2. Son 5 Maç (Tüm Kulvarlar, En Yeniden Eskiye)\n\n* **Galatasaray:**\n  1. **12 Aralık 2026** | Süper Lig: Eyüpspor 0 – 4 Galatasaray (Galibiyet)  \n     *(Kaynak: Gazete Oksijen / TRT Spor, 12-13 Aralık 2026)*\n  2. **8 Aralık 2026** | Şampiyonlar Ligi: AEK Atina 3 – 3 Galatasaray (Beraberlik)  \n     *(Kaynak: Hürriyet Daily News / Habertürk, 8-9 Aralık 2026)*\n  3. **4 Aralık 2026** | Süper Lig: Galatasaray 3 – 2 Çaykur Rizespor (Galibiyet)  \n     *(Kaynak: beIN SPORTS / Sky Sports, 4 Aralık 2026)*\n  4. **30 Kasım 2026** | Süper Lig: Beşiktaş 1 – 1 Galatasaray (Beraberlik)  \n     *(Kaynak: beIN SPORTS / Sanayi Gazetesi, 30 Kasım 2026)*\n  5. **24 Kasım 2026** | Şampiyonlar Ligi: Galatasaray 1 – 0 Aston Villa (Galibiyet)  \n     *(Kaynak: UEFA.com / LALIGA, 24 Kasım 2026)*\n\n* **Feyenoord:**\n  1. **16 Aralık 2026** | KNVB Beker (Kupa): GVVV 0 – 3 Feyenoord (Galibiyet)  \n     *(Kaynak: Flashscore / Voetbal International, 16 Aralık 2026)*\n  2. **13 Aralık 2026** | Eredivisie: FC Groningen 6 – 5 Feyenoord (Mağlubiyet)  \n     *(Kaynak: Flashscore / WhoScored, 13 Aralık 2026)*\n  3. **8 Aralık 2026** | Şampiyonlar Ligi: Viking FK 3 – 2 Feyenoord (Mağlubiyet)  \n     *(Kaynak: Flashscore / UEFA.com, 8 Aralık 2026)*\n  4. **5 Aralık 2026** | Eredivisie: Willem II 1 – 0 Feyenoord (Mağlubiyet)  \n     *(Kaynak: TuFutbolero / Flashscore, 5 Aralık 2026)*\n  5. **29 Kasım 2026** | Eredivisie: Feyenoord 1 – 1 Ajax (Beraberlik)  \n     *(Kaynak: Flashscore / All Football, 29 Kasım 2026)*\n\n---\n\n### 3. Sakat, Cezalı ve Belirsiz Oyuncular\n\n* **Galatasaray:**\n  * **Barış Alper Yılmaz (Cezalı):** 8 Aralık 2026'daki AEK maçının uzatma dakikalarında (90+8') yaşanan saha içi arbede sonucu doğrudan kırmızı kart gördü; Feyenoord maçında cezalı.  \n    *(Kaynak: Hürriyet Daily News / Habertürk, 9 Aralık 2026)*\n  * **Günay Güvenç (Cezalı):** AEK maçının sonundaki olaylar nedeniyle kırmızı kart/ceza aldı; 1 maç cezalı.  \n    *(Kaynak: WhoScored / sakat-ve-cezali.com, 9-16 Aralık 2026)*\n  * **Victor Osimhen (Sakat / Belirsiz):** 3 Kasım'daki Stuttgart maçında sol dizinden sakatlanıp artroskopik operasyon geçirdi. Almanya'daki tedavisini tamamlayıp 13 Aralık'ta İstanbul'a döndü; Feyenoord maçına yetiştirilmesi hedefleniyor ancak durumu belirsizliğini koruyor.  \n    *(Kaynak: Sözcü / Haberton / Elips Haber, 13-17 Aralık 2026)*\n  * **Rafael Leão (Sakat / Belirsiz):** Uyluk kası zorlanması/sakatlığı sebebiyle tedavi görüyor; ocak ayındaki maçlara dönmesi planlanıyor.  \n    *(Kaynak: Yeni Şafak / Fotomaç / sakat-ve-cezali.com, 11-16 Aralık 2026)*\n\n* **Feyenoord:**\n  * **Anis Hadj Moussa (Sakat / Belirsiz):** Cezayir milli takımı dönüşü sakatlandı; henüz hazır olmadığı için son GVVV kupa maçında forma giyemedi.  \n    *(Kaynak: Goal.com / All Football, 16 Aralık 2026)*\n  * **Luciano Valente (Belirsiz):** Groningen maçındaki kriz ve disiplinsizliği gerekçesiyle son kupa maçı kadrosuna alınmadı; durumu belirsiz.  \n    *(Kaynak: Goal.com / De Telegraaf, 13-16 Aralık 2026)*\n  * **Thomas Beelen, Bart Nieuwkoop, Jordan Bos, Jeremiah St. Juste (Sakat):** Tedavileri devam eden oyuncuların kış tatili sonrasına kadar forma giyemeyecekleri açıklandı.  \n    *(Kaynak: FR-Fans / Feyenoord.nl / FotMob, 12 Kasım - 16 Aralık 2026)*\n\n---\n\n### 4. Karşılaştırmalı İstatistikler (Şampiyonlar Ligi 2026/27 Lig Aşaması – Sayım / Adet)\n\n1. **Galibiyet Sayısı:** Galatasaray **3** – **1** Feyenoord  \n   *(Kaynak: UEFA.com, Aralık 2026)*\n2. **Mağlubiyet Sayısı:** Galatasaray **2** – **5** Feyenoord  \n   *(Kaynak: UEFA.com, Aralık 2026)*\n3. **Atılan Gol Sayısı:** Galatasaray **12** – **6** Feyenoord  \n   *(Kaynak: UEFA.com, Aralık 2026)*\n4. **Kalesini Gole Kapatma (Clean Sheet) Sayısı:** Galatasaray **2 maç** (2-0 Stuttgart, 1-0 Aston Villa) – **0 maç** Feyenoord  \n   *(Kaynak: UEFA.com / FootyStats, Aralık 2026)*\n5. **İç Saha / Deplasman Karnesi:** Galatasaray iç sahada **2 galibiyet, 1 mağlubiyet** | Feyenoord deplasmanda **0 galibiyet, 3 mağlubiyet** (Barça, Betis ve Viking deplasmanlarında 3 mağlubiyet).  \n   *(Kaynak: UEFA.com, Aralık 2026)*\n6. **Turnuvada Kırmızı Kart Gören Oyuncu Sayısı:** Galatasaray **2 oyuncu** (Barış Alper Yılmaz, Günay Güvenç) – **0 oyuncu** Feyenoord.  \n   *(Kaynak: UEFA.com / WhoScored, 9-16 Aralık 2026)*\n\n---\n\n### 5. İlginç Bilgiler\n\n1. **Feyenoord'un 118 Yıllık Tarihi Krizi ve Hoca Ayrılığı:** Feyenoord, 1908'deki kuruluşundan bu yana 118 yıllık kulüp tarihinde ilk kez üst üste **11 resmi maçta galibiyet alamayarak** kulüp tarihinin en kötü serisine imza attı. 13 Aralık 2026'daki 6-5'lik Groningen yenilgisinin ardından teknik direktör Giovanni van Bronckhorst 15 Aralık'ta istifa etti.  \n   *(Kaynak: Flashscore / De Telegraaf / Goal.com, 14-16 Aralık 2026)*\n2. **Tarihte Bir İlk:** Türk ve Hollanda futbolunun iki köklü kulübü olan Galatasaray ile Feyenoord, Avrupa kupaları ve UEFA organizasyonları tarihinde **ilk kez** resmi bir müsabakada karşı karşıya gelecektir.  \n   *(Kaynak: UEFA.com / FBref / FotMob, Aralık 2026)*\n3. **Feyenoord Maçına Özel İtalya'dan Yeni Çim:** Galatasaray yönetimi, RAMS Park zemininde yaşanan problemleri çözmek ve sahayı 19 Ocak'taki Feyenoord maçına hazır hale getirmek için 19 Aralık'taki Alanyaspor karşılaşmasının hemen ardından İtalya'dan sipariş edilen hibrit çimlerle zemini tamamen yenileme operasyonu başlatmıştır.  \n   *(Kaynak: Milliyet / Fanatik, 15 Aralık 2026)*\n\n---\n\n### 6. İki Takımın Birbirine Karşı Son Resmi Maçları\n\n* **Resmi Maç Geçmişi:** `null`  \n  İki takımın UEFA veya FIFA organizasyonlarında daha önce oynadığı **resmi bir maç bulunmamaktadır**; bu maç ilk resmi randevudur.  \n  *(Kaynak: UEFA.com / FBref, Aralık 2026)*  \n  *(Not: İki ekip en son 9 Ocak 2007 tarihinde Antalya'da hazırlık maçı/özel turnuva kapsamında karşılaşmış, Feyenoord 2-1 kazanmıştı. Kaynak: Hürriyet, 9 Ocak 2007).*"
+  }
+ ],
+ "onay": "2026-12-17 21:17"
+}

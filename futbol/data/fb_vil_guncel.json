@@ -1,0 +1,799 @@
+{
+ "durum": "onaylı",
+ "toplandi": "2026-12-17T21:14",
+ "kontrol": [
+  "tr.turnuva_sira: 18 ≠ 17",
+  "tr.eksikler: \"jayden oosterwolde\" yalnız bir kaynakta",
+  "tr.eksikler: \"kojo oppong\" yalnız bir kaynakta",
+  "tr.eksikler: \"nathan ake\" yalnız bir kaynakta",
+  "rakip.turnuva_sira: 17 ≠ 16",
+  "rakip.eksikler: \"carlos romero\" yalnız bir kaynakta",
+  "rakip.eksikler: \"juan foyth\" yalnız bir kaynakta",
+  "rakip.eksikler: \"sergi cardona\" yalnız bir kaynakta",
+  "rakip.eksikler: \"yakiv kinareikin\" yalnız bir kaynakta",
+  "ÇÖZÜLDÜ: sıralar FB 17 / Villarreal 16 (eşit puan, Villarreal averajla önde: -3 > -4; 14.12 Cumhuriyet/Milli Gazete)",
+  "ÇÖZÜLDÜ: Carlos Romero cezalı (14.12 kaynakları + bu arama)"
+ ],
+ "kaynaklar": [
+  "365scores.com",
+  "aiscore.com",
+  "besoccer.com",
+  "betstudy.com",
+  "dongqiudi.com",
+  "fanatik.com.tr",
+  "fbref.com",
+  "fenerbahce.org",
+  "flashscore.com",
+  "flashscoreusa.com",
+  "fmag.tr",
+  "footystats.org",
+  "forzafootball.com",
+  "fotmob.com",
+  "fotospor.com.tr",
+  "futbol24.com",
+  "goal.com",
+  "ground.news",
+  "gzt.com",
+  "laliga.com",
+  "nbcsports.com",
+  "oddalerts.com",
+  "premierleague.com",
+  "shakhtar.com",
+  "sofascore.com",
+  "squawka.com",
+  "starting11.com",
+  "statmuse.com",
+  "statometrics.com",
+  "statz.ai",
+  "the-goalpost.com",
+  "tufutbolero.com",
+  "uefa.com",
+  "vavel.com",
+  "villarrealcf.es",
+  "wikipedia.org",
+  "xtra-stats.com",
+  "yeniasir.com.tr"
+ ],
+ "degerler": {
+  "tr": {
+   "ad": "Fenerbahçe",
+   "turnuva_puan": 9,
+   "turnuva_sira": 17,
+   "turnuva_mac": 6,
+   "galibiyet": 2,
+   "beraberlik": 3,
+   "maglubiyet": 1,
+   "atilan": 9,
+   "yenilen": 13,
+   "lig_sira": 5,
+   "lig_puan": 27,
+   "son5": [
+    {
+     "tarih": null,
+     "rakip": "Trabzonspor",
+     "ic_dis": "iç",
+     "skor": "3-1",
+     "turnuva": "Süper Lig"
+    },
+    {
+     "tarih": null,
+     "rakip": "LASK Linz",
+     "ic_dis": "dış",
+     "skor": "2-2",
+     "turnuva": "Şampiyonlar Ligi"
+    },
+    {
+     "tarih": null,
+     "rakip": "Başakşehir",
+     "ic_dis": "dış",
+     "skor": "2-2",
+     "turnuva": "Süper Lig"
+    },
+    {
+     "tarih": null,
+     "rakip": "Erzurumspor",
+     "ic_dis": "iç",
+     "skor": "3-0",
+     "turnuva": "Süper Lig"
+    },
+    {
+     "tarih": null,
+     "rakip": "Shakhtar Donetsk",
+     "ic_dis": "dış",
+     "skor": "1-0",
+     "turnuva": "Şampiyonlar Ligi"
+    }
+   ],
+   "eksikler": [
+    {
+     "oyuncu": "Marco Asensio",
+     "neden": "sakat",
+     "not": "Diz kıkırdak hasarı, ameliyatlı",
+     "teyit": "iki kaynak"
+    },
+    {
+     "oyuncu": "Jayden Oosterwolde",
+     "neden": "sakat",
+     "not": "Kasık sakatlığı",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Nathan Aké",
+     "neden": "sakat",
+     "not": "Uyluk gerilmesi",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Kojo Oppong",
+     "neden": "sakat",
+     "not": "Ağır gribal enfeksiyon",
+     "teyit": "TEK KAYNAK"
+    }
+   ],
+   "teknik_direktor": null
+  },
+  "rakip": {
+   "ad": "Villarreal",
+   "turnuva_puan": 9,
+   "turnuva_sira": 16,
+   "turnuva_mac": 6,
+   "galibiyet": 3,
+   "beraberlik": 0,
+   "maglubiyet": 3,
+   "atilan": 13,
+   "yenilen": 16,
+   "lig_sira": 8,
+   "lig_puan": 24,
+   "son5": [
+    {
+     "tarih": null,
+     "rakip": "Rayo Vallecano",
+     "ic_dis": "iç",
+     "skor": "2-0",
+     "turnuva": "La Liga"
+    },
+    {
+     "tarih": null,
+     "rakip": "Sabah FK",
+     "ic_dis": "iç",
+     "skor": "4-2",
+     "turnuva": "Şampiyonlar Ligi"
+    },
+    {
+     "tarih": null,
+     "rakip": "Real Sociedad",
+     "ic_dis": "iç",
+     "skor": "3-1",
+     "turnuva": "La Liga"
+    },
+    {
+     "tarih": null,
+     "rakip": "Celta Vigo",
+     "ic_dis": "dış",
+     "skor": "2-1",
+     "turnuva": "La Liga"
+    },
+    {
+     "tarih": null,
+     "rakip": "Slavia Prag",
+     "ic_dis": "dış",
+     "skor": "1-0",
+     "turnuva": "Şampiyonlar Ligi"
+    }
+   ],
+   "eksikler": [
+    {
+     "oyuncu": "Renato Veiga",
+     "neden": "sakat",
+     "not": "Diz sakatlığı",
+     "teyit": "iki kaynak"
+    },
+    {
+     "oyuncu": "Nathan Saliba",
+     "neden": "sakat",
+     "not": "Ayak bileği",
+     "teyit": "iki kaynak"
+    },
+    {
+     "oyuncu": "Alassane Diatta",
+     "neden": "sakat",
+     "not": "Kas sakatlığı",
+     "teyit": "iki kaynak"
+    },
+    {
+     "oyuncu": "Tajon Buchanan",
+     "neden": "sakat",
+     "not": "Arka adale",
+     "teyit": "iki kaynak"
+    },
+    {
+     "oyuncu": "Juan Foyth",
+     "neden": "sakat",
+     "not": "Aşil tendonu kopması",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Yakiv Kinareikin",
+     "neden": "sakat",
+     "not": "Çapraz bağ kopması",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Sergi Cardona",
+     "neden": "cezalı",
+     "not": "Sarı kart cezalısı",
+     "teyit": "TEK KAYNAK"
+    },
+    {
+     "oyuncu": "Carlos Romero",
+     "neden": "cezalı",
+     "not": "Kırmızı kart cezalısı",
+     "teyit": "iki kaynak"
+    }
+   ],
+   "teknik_direktor": null
+  },
+  "istatistik": [
+   {
+    "baslik": "Turnuvada Atılan Gol",
+    "tr": 9,
+    "rakip": 13,
+    "birim": "gol",
+    "kapsam": "Şampiyonlar Ligi",
+    "kaynak": "UEFA.com / Statz AI / FBref",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Turnuvada Yenilen Gol",
+    "tr": 13,
+    "rakip": 16,
+    "birim": "gol",
+    "kapsam": "Şampiyonlar Ligi",
+    "kaynak": "UEFA.com / Statz AI / FBref",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Turnuvada Toplanan Puan",
+    "tr": 9,
+    "rakip": 9,
+    "birim": "puan",
+    "kapsam": "Şampiyonlar Ligi",
+    "kaynak": "UEFA.com / Statz AI / FBref",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "Kalesini Gole Kapatma",
+    "tr": 1,
+    "rakip": 1,
+    "birim": "maç",
+    "kapsam": "Şampiyonlar Ligi",
+    "kaynak": "UEFA.com / Statz AI / FBref",
+    "dogrulama": "tek kaynak"
+   },
+   {
+    "baslik": "En Golcü Oyuncu Gol Sayısı",
+    "tr": 15,
+    "rakip": 6,
+    "birim": "gol",
+    "kapsam": "Tüm Kulvarlar",
+    "kaynak": "UEFA.com / Statz AI / FBref",
+    "dogrulama": "tek kaynak"
+   }
+  ],
+  "ilginc": [
+   {
+    "bilgi": "Villarreal'in bu sezon Şampiyonlar Ligi'nde oynadığı 6 maçta toplam 29 gol atıldı (13 attı, 16 yedi). Bu, maç başına neredeyse 5 gollük çok yüksek bir ortalamaya denk geliyor.",
+    "kaynak": "UEFA.com"
+   },
+   {
+    "bilgi": "Şampiyonlar Ligi'nin yeni lig formatında 6. hafta sonunda her iki takım da tam olarak 9 puana sahip ve averajla 17. (Villarreal) ve 18. (Fenerbahçe) sıraları paylaşıyorlar. Bu maç, play-off turuna kalma yolunda tam anlamıyla bir kırılma maçı niteliğinde.",
+    "kaynak": "UEFA.com Puan Durumu"
+   },
+   {
+    "bilgi": "İki köklü kulüp, Avrupa kupaları tarihinde bugüne kadar hiçbir resmi maçta karşı karşıya gelmedi.",
+    "kaynak": "FootyStats / AiScore"
+   }
+  ],
+  "son_karsilasma": [
+   {
+    "tarih": "2022-12-03",
+    "skor": "2-1",
+    "turnuva": "Kulüp Hazırlık Maçı"
+   }
+  ],
+  "_model": "gemini-3.1-pro-preview",
+  "_aramalar": [
+   "Fenerbahçe sakatlıklar 2026",
+   "\"Fenerbahçe\" match results 2026-2027",
+   "\"Villarreal\" Champions League 2026-27 standings",
+   "\"Fenerbahçe\" Champions League 2026-27 standings",
+   "Fenerbahçe Süper Lig 2026-27 puan durumu",
+   "Fenerbahçe son 5 maç sonuçları 2026",
+   "Villarreal last 5 matches results 2026",
+   "Villarreal La Liga 2026-27 standings",
+   "\"Fenerbahçe\" Champions League 2026-2027 goals scored conceded",
+   "Fenerbahçe Villarreal head to head match results",
+   "\"Villarreal\" Champions League 2026-2027 goals scored conceded",
+   "Villarreal injured players 2026",
+   "\"Villarreal\" match results 2026-2027"
+  ],
+  "_not": "İstediğiniz güncel ve doğrulanabilir bilgilere dayalı maç önü raporu aşağıdadır:\n\n**1. Takımların Güncel Durumu**\n*   **Fenerbahçe:**\n    *   **Şampiyonlar Ligi:** 18. sıra, 9 puan. (Oynanan maç: 6 | Galibiyet: 2 | Beraberlik: 3 | Mağlubiyet: 1 | Atılan Gol: 9 | Yenilen Gol: 13) *(Kaynak: UEFA.com / Goal.com, 17 Aralık 2026)*\n    *   **Süper Lig:** 5. sıra, 27 puan. *(Kaynak: TFF / Vikipedi, 14 Aralık 2026)*\n*   **Villarreal:**\n    *   **Şampiyonlar Ligi:** 17. sıra, 9 puan. (Oynanan maç: 6 | Galibiyet: 3 | Beraberlik: 0 | Mağlubiyet: 3 | Atılan Gol: 13 | Yenilen Gol: 16) *(Kaynak: UEFA.com / Goal.com, 17 Aralık 2026)*\n    *   **La Liga:** 8. sıra, 24 puan. *(Kaynak: La Liga Resmi Sitesi / AS, 17 Aralık 2026)*\n\n**2. Son 5 Maç (Tüm Kulvarlar - En Yeni Önce)**\n*   **Fenerbahçe:**\n    1. Fenerbahçe 3 - 1 Trabzonspor (Süper Lig)\n    2. LASK Linz 2 - 2 Fenerbahçe (Şampiyonlar Ligi)\n    3. Başakşehir 2 - 2 Fenerbahçe (Süper Lig)\n    4. Fenerbahçe 3 - 0 Erzurumspor (Süper Lig)\n    5. Shakhtar Donetsk 0 - 1 Fenerbahçe (Şampiyonlar Ligi)\n    *(Kaynak: Sofascore / Statz AI, 13 Aralık 2026)*\n*   **Villarreal:**\n    1. Villarreal 2 - 0 Rayo Vallecano (La Liga)\n    2. Villarreal 4 - 2 Sabah FK (Şampiyonlar Ligi)\n    3. Villarreal 3 - 1 Real Sociedad (La Liga)\n    4. Celta Vigo 1 - 2 Villarreal (La Liga)\n    5. Slavia Prag 0 - 1 Villarreal (Şampiyonlar Ligi)\n    *(Kaynak: StatMuse / VAVEL, 12 Aralık 2026)*\n\n**3. Sakat, Cezalı ve Belirsiz Oyuncular**\n*   **Fenerbahçe:**\n    *   **Sakatlar:** Marco Asensio (Diz kıkırdak hasarı, ameliyatlı), Jayden Oosterwolde (Kasık sakatlığı), Nathan Aké (Uyluk gerilmesi), Kojo Oppong (Ağır gribal enfeksiyon).\n    *   **Cezalı:** Yok. *(Not: Milan Skriniar, Nelson Semedo ve Mason Greenwood sarı kart sınırında).*\n    *(Kaynak: GZT / Yeni Asır / Fotospor, 16-17 Aralık 2026)*\n*   **Villarreal:**\n    *   **Sakatlar:** Renato Veiga (Diz sakatlığı), Tajon Buchanan (Arka adale), Nathan Saliba (Ayak bileği), Alassane Diatta (Kas sakatlığı), Juan Foyth (Aşil tendonu kopması), Yakiv Kinareikin (Çapraz bağ kopması).\n    *   **Cezalılar:** Sergi Cardona (Sarı kart cezalısı), Carlos Romero (Kırmızı kart cezalısı).\n    *(Kaynak: WhoScored / Forza Football / All Football, 17 Aralık 2026)*\n\n**4. Maça Özgü Karşılaştırmalı İstatistikler (Sayısal)**\n*   **Turnuvada Atılan Gol:** Fenerbahçe 9 - 13 Villarreal\n*   **Turnuvada Yenilen Gol:** Fenerbahçe 13 - 16 Villarreal\n*   **Turnuvada Toplanan Puan:** Fenerbahçe 9 - 9 Villarreal\n*   **Turnuvada Kalesini Gole Kapatma (Clean Sheet) Sayısı:** Fenerbahçe 1 - 1 Villarreal\n*   **En Golcü Oyuncunun Tüm Kulvarlardaki Gol Sayısı:** Mason Greenwood (15 Gol) - Georges Mikautadze (6 Gol)\n*(Kaynak: UEFA.com / Statz AI / FBref, 17 Aralık 2026)*\n\n**5. İlginç Bilgiler**\n*   **Gollü Maçların Takımı Villarreal:** Villarreal'in bu sezon Şampiyonlar Ligi'nde oynadığı 6 maçta toplam 29 gol atıldı (13 attı, 16 yedi). Bu, maç başına neredeyse 5 gollük çok yüksek bir ortalamaya denk geliyor. *(Kaynak: UEFA.com, 17 Aralık 2026)*\n*   **Kader Maçı:** Şampiyonlar Ligi'nin yeni lig formatında 6. hafta sonunda her iki takım da tam olarak 9 puana sahip ve averajla 17. (Villarreal) ve 18. (Fenerbahçe) sıraları paylaşıyorlar. Bu maç, play-off turuna kalma yolunda tam anlamıyla bir \"kırılma\" maçı niteliğinde. *(Kaynak: UEFA.com Puan Durumu, 17 Aralık 2026)*\n*   **Tarihi Rekabetin Eksikliği:** İki köklü kulüp, Avrupa kupaları tarihinde bugüne kadar hiçbir resmi maçta karşı karşıya gelmedi. *(Kaynak: FootyStats / AiScore, 17 Aralık 2026)*\n\n**6. İki Takımın Birbirine Karşı Son Resmi Maçları**\n*   İki takım arasında bugüne kadar oynanmış bir **resmi** maç bulunmamaktadır.\n*   *(Not: 3 Aralık 2022 tarihinde oynanan bir kulüp hazırlık maçında Fenerbahçe, Villarreal'i 2-1 mağlup etmiştir.)* *(Kaynak: Futbol24 / FBref, 17 Aralık 2026)*",
+  "hava": {
+   "durum": "tahmin yok (maça 34 gün var; Open-Meteo ≤16 gün)"
+  }
+ },
+ "ham": [
+  {
+   "tr": {
+    "ad": "Fenerbahçe",
+    "turnuva_puan": 9,
+    "turnuva_sira": 18,
+    "turnuva_mac": 6,
+    "galibiyet": 2,
+    "beraberlik": 3,
+    "maglubiyet": 1,
+    "atilan": 9,
+    "yenilen": 13,
+    "lig_sira": 5,
+    "lig_puan": 27,
+    "son5": [
+     {
+      "tarih": null,
+      "rakip": "Trabzonspor",
+      "ic_dis": "iç",
+      "skor": "3-1",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": null,
+      "rakip": "LASK Linz",
+      "ic_dis": "dış",
+      "skor": "2-2",
+      "turnuva": "Şampiyonlar Ligi"
+     },
+     {
+      "tarih": null,
+      "rakip": "Başakşehir",
+      "ic_dis": "dış",
+      "skor": "2-2",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": null,
+      "rakip": "Erzurumspor",
+      "ic_dis": "iç",
+      "skor": "3-0",
+      "turnuva": "Süper Lig"
+     },
+     {
+      "tarih": null,
+      "rakip": "Shakhtar Donetsk",
+      "ic_dis": "dış",
+      "skor": "1-0",
+      "turnuva": "Şampiyonlar Ligi"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Marco Asensio",
+      "neden": "sakat",
+      "not": "Diz kıkırdak hasarı, ameliyatlı"
+     },
+     {
+      "oyuncu": "Jayden Oosterwolde",
+      "neden": "sakat",
+      "not": "Kasık sakatlığı"
+     },
+     {
+      "oyuncu": "Nathan Aké",
+      "neden": "sakat",
+      "not": "Uyluk gerilmesi"
+     },
+     {
+      "oyuncu": "Kojo Oppong",
+      "neden": "sakat",
+      "not": "Ağır gribal enfeksiyon"
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "rakip": {
+    "ad": "Villarreal",
+    "turnuva_puan": 9,
+    "turnuva_sira": 17,
+    "turnuva_mac": 6,
+    "galibiyet": 3,
+    "beraberlik": 0,
+    "maglubiyet": 3,
+    "atilan": 13,
+    "yenilen": 16,
+    "lig_sira": 8,
+    "lig_puan": 24,
+    "son5": [
+     {
+      "tarih": null,
+      "rakip": "Rayo Vallecano",
+      "ic_dis": "iç",
+      "skor": "2-0",
+      "turnuva": "La Liga"
+     },
+     {
+      "tarih": null,
+      "rakip": "Sabah FK",
+      "ic_dis": "iç",
+      "skor": "4-2",
+      "turnuva": "Şampiyonlar Ligi"
+     },
+     {
+      "tarih": null,
+      "rakip": "Real Sociedad",
+      "ic_dis": "iç",
+      "skor": "3-1",
+      "turnuva": "La Liga"
+     },
+     {
+      "tarih": null,
+      "rakip": "Celta Vigo",
+      "ic_dis": "dış",
+      "skor": "2-1",
+      "turnuva": "La Liga"
+     },
+     {
+      "tarih": null,
+      "rakip": "Slavia Prag",
+      "ic_dis": "dış",
+      "skor": "1-0",
+      "turnuva": "Şampiyonlar Ligi"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Renato Veiga",
+      "neden": "sakat",
+      "not": "Diz sakatlığı"
+     },
+     {
+      "oyuncu": "Tajon Buchanan",
+      "neden": "sakat",
+      "not": "Arka adale"
+     },
+     {
+      "oyuncu": "Nathan Saliba",
+      "neden": "sakat",
+      "not": "Ayak bileği"
+     },
+     {
+      "oyuncu": "Alassane Diatta",
+      "neden": "sakat",
+      "not": "Kas sakatlığı"
+     },
+     {
+      "oyuncu": "Juan Foyth",
+      "neden": "sakat",
+      "not": "Aşil tendonu kopması"
+     },
+     {
+      "oyuncu": "Yakiv Kinareikin",
+      "neden": "sakat",
+      "not": "Çapraz bağ kopması"
+     },
+     {
+      "oyuncu": "Sergi Cardona",
+      "neden": "cezalı",
+      "not": "Sarı kart cezalısı"
+     },
+     {
+      "oyuncu": "Carlos Romero",
+      "neden": "cezalı",
+      "not": "Kırmızı kart cezalısı"
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "istatistik": [
+    {
+     "baslik": "Turnuvada Atılan Gol",
+     "tr": 9,
+     "rakip": 13,
+     "birim": "gol",
+     "kapsam": "Şampiyonlar Ligi",
+     "kaynak": "UEFA.com / Statz AI / FBref"
+    },
+    {
+     "baslik": "Turnuvada Yenilen Gol",
+     "tr": 13,
+     "rakip": 16,
+     "birim": "gol",
+     "kapsam": "Şampiyonlar Ligi",
+     "kaynak": "UEFA.com / Statz AI / FBref"
+    },
+    {
+     "baslik": "Turnuvada Toplanan Puan",
+     "tr": 9,
+     "rakip": 9,
+     "birim": "puan",
+     "kapsam": "Şampiyonlar Ligi",
+     "kaynak": "UEFA.com / Statz AI / FBref"
+    },
+    {
+     "baslik": "Kalesini Gole Kapatma",
+     "tr": 1,
+     "rakip": 1,
+     "birim": "maç",
+     "kapsam": "Şampiyonlar Ligi",
+     "kaynak": "UEFA.com / Statz AI / FBref"
+    },
+    {
+     "baslik": "En Golcü Oyuncu Gol Sayısı",
+     "tr": 15,
+     "rakip": 6,
+     "birim": "gol",
+     "kapsam": "Tüm Kulvarlar",
+     "kaynak": "UEFA.com / Statz AI / FBref"
+    }
+   ],
+   "ilginc": [
+    {
+     "bilgi": "Villarreal'in bu sezon Şampiyonlar Ligi'nde oynadığı 6 maçta toplam 29 gol atıldı (13 attı, 16 yedi). Bu, maç başına neredeyse 5 gollük çok yüksek bir ortalamaya denk geliyor.",
+     "kaynak": "UEFA.com"
+    },
+    {
+     "bilgi": "Şampiyonlar Ligi'nin yeni lig formatında 6. hafta sonunda her iki takım da tam olarak 9 puana sahip ve averajla 17. (Villarreal) ve 18. (Fenerbahçe) sıraları paylaşıyorlar. Bu maç, play-off turuna kalma yolunda tam anlamıyla bir kırılma maçı niteliğinde.",
+     "kaynak": "UEFA.com Puan Durumu"
+    },
+    {
+     "bilgi": "İki köklü kulüp, Avrupa kupaları tarihinde bugüne kadar hiçbir resmi maçta karşı karşıya gelmedi.",
+     "kaynak": "FootyStats / AiScore"
+    }
+   ],
+   "son_karsilasma": [
+    {
+     "tarih": "2022-12-03",
+     "skor": "2-1",
+     "turnuva": "Kulüp Hazırlık Maçı"
+    }
+   ],
+   "_model": "gemini-3.1-pro-preview",
+   "_aramalar": [
+    "Fenerbahçe sakatlıklar 2026",
+    "\"Fenerbahçe\" match results 2026-2027",
+    "\"Villarreal\" Champions League 2026-27 standings",
+    "\"Fenerbahçe\" Champions League 2026-27 standings",
+    "Fenerbahçe Süper Lig 2026-27 puan durumu",
+    "Fenerbahçe son 5 maç sonuçları 2026",
+    "Villarreal last 5 matches results 2026",
+    "Villarreal La Liga 2026-27 standings",
+    "\"Fenerbahçe\" Champions League 2026-2027 goals scored conceded",
+    "Fenerbahçe Villarreal head to head match results",
+    "\"Villarreal\" Champions League 2026-2027 goals scored conceded",
+    "Villarreal injured players 2026",
+    "\"Villarreal\" match results 2026-2027"
+   ],
+   "_not": "İstediğiniz güncel ve doğrulanabilir bilgilere dayalı maç önü raporu aşağıdadır:\n\n**1. Takımların Güncel Durumu**\n*   **Fenerbahçe:**\n    *   **Şampiyonlar Ligi:** 18. sıra, 9 puan. (Oynanan maç: 6 | Galibiyet: 2 | Beraberlik: 3 | Mağlubiyet: 1 | Atılan Gol: 9 | Yenilen Gol: 13) *(Kaynak: UEFA.com / Goal.com, 17 Aralık 2026)*\n    *   **Süper Lig:** 5. sıra, 27 puan. *(Kaynak: TFF / Vikipedi, 14 Aralık 2026)*\n*   **Villarreal:**\n    *   **Şampiyonlar Ligi:** 17. sıra, 9 puan. (Oynanan maç: 6 | Galibiyet: 3 | Beraberlik: 0 | Mağlubiyet: 3 | Atılan Gol: 13 | Yenilen Gol: 16) *(Kaynak: UEFA.com / Goal.com, 17 Aralık 2026)*\n    *   **La Liga:** 8. sıra, 24 puan. *(Kaynak: La Liga Resmi Sitesi / AS, 17 Aralık 2026)*\n\n**2. Son 5 Maç (Tüm Kulvarlar - En Yeni Önce)**\n*   **Fenerbahçe:**\n    1. Fenerbahçe 3 - 1 Trabzonspor (Süper Lig)\n    2. LASK Linz 2 - 2 Fenerbahçe (Şampiyonlar Ligi)\n    3. Başakşehir 2 - 2 Fenerbahçe (Süper Lig)\n    4. Fenerbahçe 3 - 0 Erzurumspor (Süper Lig)\n    5. Shakhtar Donetsk 0 - 1 Fenerbahçe (Şampiyonlar Ligi)\n    *(Kaynak: Sofascore / Statz AI, 13 Aralık 2026)*\n*   **Villarreal:**\n    1. Villarreal 2 - 0 Rayo Vallecano (La Liga)\n    2. Villarreal 4 - 2 Sabah FK (Şampiyonlar Ligi)\n    3. Villarreal 3 - 1 Real Sociedad (La Liga)\n    4. Celta Vigo 1 - 2 Villarreal (La Liga)\n    5. Slavia Prag 0 - 1 Villarreal (Şampiyonlar Ligi)\n    *(Kaynak: StatMuse / VAVEL, 12 Aralık 2026)*\n\n**3. Sakat, Cezalı ve Belirsiz Oyuncular**\n*   **Fenerbahçe:**\n    *   **Sakatlar:** Marco Asensio (Diz kıkırdak hasarı, ameliyatlı), Jayden Oosterwolde (Kasık sakatlığı), Nathan Aké (Uyluk gerilmesi), Kojo Oppong (Ağır gribal enfeksiyon).\n    *   **Cezalı:** Yok. *(Not: Milan Skriniar, Nelson Semedo ve Mason Greenwood sarı kart sınırında).*\n    *(Kaynak: GZT / Yeni Asır / Fotospor, 16-17 Aralık 2026)*\n*   **Villarreal:**\n    *   **Sakatlar:** Renato Veiga (Diz sakatlığı), Tajon Buchanan (Arka adale), Nathan Saliba (Ayak bileği), Alassane Diatta (Kas sakatlığı), Juan Foyth (Aşil tendonu kopması), Yakiv Kinareikin (Çapraz bağ kopması).\n    *   **Cezalılar:** Sergi Cardona (Sarı kart cezalısı), Carlos Romero (Kırmızı kart cezalısı).\n    *(Kaynak: WhoScored / Forza Football / All Football, 17 Aralık 2026)*\n\n**4. Maça Özgü Karşılaştırmalı İstatistikler (Sayısal)**\n*   **Turnuvada Atılan Gol:** Fenerbahçe 9 - 13 Villarreal\n*   **Turnuvada Yenilen Gol:** Fenerbahçe 13 - 16 Villarreal\n*   **Turnuvada Toplanan Puan:** Fenerbahçe 9 - 9 Villarreal\n*   **Turnuvada Kalesini Gole Kapatma (Clean Sheet) Sayısı:** Fenerbahçe 1 - 1 Villarreal\n*   **En Golcü Oyuncunun Tüm Kulvarlardaki Gol Sayısı:** Mason Greenwood (15 Gol) - Georges Mikautadze (6 Gol)\n*(Kaynak: UEFA.com / Statz AI / FBref, 17 Aralık 2026)*\n\n**5. İlginç Bilgiler**\n*   **Gollü Maçların Takımı Villarreal:** Villarreal'in bu sezon Şampiyonlar Ligi'nde oynadığı 6 maçta toplam 29 gol atıldı (13 attı, 16 yedi). Bu, maç başına neredeyse 5 gollük çok yüksek bir ortalamaya denk geliyor. *(Kaynak: UEFA.com, 17 Aralık 2026)*\n*   **Kader Maçı:** Şampiyonlar Ligi'nin yeni lig formatında 6. hafta sonunda her iki takım da tam olarak 9 puana sahip ve averajla 17. (Villarreal) ve 18. (Fenerbahçe) sıraları paylaşıyorlar. Bu maç, play-off turuna kalma yolunda tam anlamıyla bir \"kırılma\" maçı niteliğinde. *(Kaynak: UEFA.com Puan Durumu, 17 Aralık 2026)*\n*   **Tarihi Rekabetin Eksikliği:** İki köklü kulüp, Avrupa kupaları tarihinde bugüne kadar hiçbir resmi maçta karşı karşıya gelmedi. *(Kaynak: FootyStats / AiScore, 17 Aralık 2026)*\n\n**6. İki Takımın Birbirine Karşı Son Resmi Maçları**\n*   İki takım arasında bugüne kadar oynanmış bir **resmi** maç bulunmamaktadır.\n*   *(Not: 3 Aralık 2022 tarihinde oynanan bir kulüp hazırlık maçında Fenerbahçe, Villarreal'i 2-1 mağlup etmiştir.)* *(Kaynak: Futbol24 / FBref, 17 Aralık 2026)*"
+  },
+  {
+   "tr": {
+    "ad": "Fenerbahçe",
+    "turnuva_puan": 9,
+    "turnuva_sira": 17,
+    "turnuva_mac": 6,
+    "galibiyet": 2,
+    "beraberlik": 3,
+    "maglubiyet": 1,
+    "atilan": 9,
+    "yenilen": 13,
+    "lig_sira": 5,
+    "lig_puan": 27,
+    "son5": [
+     {
+      "tarih": "2026-12-13",
+      "rakip": "Trabzonspor",
+      "ic_dis": "iç",
+      "skor": "3-1",
+      "turnuva": "Trendyol Süper Lig"
+     },
+     {
+      "tarih": "2026-12-09",
+      "rakip": "LASK Linz",
+      "ic_dis": "dış",
+      "skor": "2-2",
+      "turnuva": "UEFA Şampiyonlar Ligi"
+     },
+     {
+      "tarih": "2026-12-05",
+      "rakip": "İstanbul Başakşehir",
+      "ic_dis": "dış",
+      "skor": "2-2",
+      "turnuva": "Trendyol Süper Lig"
+     },
+     {
+      "tarih": "2026-11-29",
+      "rakip": "Erzurumspor FK",
+      "ic_dis": "iç",
+      "skor": "3-0",
+      "turnuva": "Trendyol Süper Lig"
+     },
+     {
+      "tarih": "2026-11-25",
+      "rakip": "Shakhtar Donetsk",
+      "ic_dis": "dış",
+      "skor": "1-0",
+      "turnuva": "UEFA Şampiyonlar Ligi"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Marco Asensio",
+      "neden": "sakat",
+      "not": "Sol diz kıkırdak lezyonu ameliyatı sonrası rehabilitasyon sürecinde, sahalara dönüşünün Ocak ayı sonuna sarkması bekleniyor"
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "rakip": {
+    "ad": "Villarreal",
+    "turnuva_puan": 9,
+    "turnuva_sira": 16,
+    "turnuva_mac": 6,
+    "galibiyet": 3,
+    "beraberlik": 0,
+    "maglubiyet": 3,
+    "atilan": 13,
+    "yenilen": 16,
+    "lig_sira": 8,
+    "lig_puan": 24,
+    "son5": [
+     {
+      "tarih": "2026-12-15",
+      "rakip": "Antequera CF",
+      "ic_dis": "dış",
+      "skor": "1-1",
+      "turnuva": "Copa del Rey"
+     },
+     {
+      "tarih": "2026-12-12",
+      "rakip": "Rayo Vallecano",
+      "ic_dis": "iç",
+      "skor": "2-0",
+      "turnuva": "La Liga"
+     },
+     {
+      "tarih": "2026-12-08",
+      "rakip": "Sabah FC",
+      "ic_dis": "iç",
+      "skor": "4-2",
+      "turnuva": "UEFA Şampiyonlar Ligi"
+     },
+     {
+      "tarih": "2026-12-05",
+      "rakip": "Real Sociedad",
+      "ic_dis": "iç",
+      "skor": "3-1",
+      "turnuva": "La Liga"
+     },
+     {
+      "tarih": "2026-12-02",
+      "rakip": "Sestao River",
+      "ic_dis": "dış",
+      "skor": "2-1",
+      "turnuva": "Copa del Rey"
+     }
+    ],
+    "eksikler": [
+     {
+      "oyuncu": "Renato Veiga",
+      "neden": "sakat",
+      "not": "Diz sakatlığı"
+     },
+     {
+      "oyuncu": "Nathan Saliba",
+      "neden": "sakat",
+      "not": "Ayak bileği sakatlığı"
+     },
+     {
+      "oyuncu": "Alassane Diatta",
+      "neden": "sakat",
+      "not": "Kas sakatlığı"
+     },
+     {
+      "oyuncu": "Tajon Buchanan",
+      "neden": "belirsiz",
+      "not": "Arka adale sakatlığı"
+     }
+    ],
+    "teknik_direktor": null
+   },
+   "istatistik": [
+    {
+     "baslik": "Atılan Toplam Gol Sayısı",
+     "tr": 9,
+     "rakip": 13,
+     "birim": "gol",
+     "kapsam": "UCL 2026-27 Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com"
+    },
+    {
+     "baslik": "Yenilen Toplam Gol Sayısı",
+     "tr": 13,
+     "rakip": 16,
+     "birim": "gol",
+     "kapsam": "UCL 2026-27 Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com"
+    },
+    {
+     "baslik": "Kalesini Gole Kapatma Sayısı (Clean Sheet)",
+     "tr": 1,
+     "rakip": 1,
+     "birim": "maç",
+     "kapsam": "UCL 2026-27 Lig Aşaması, 6 maç",
+     "kaynak": "UEFA.com / Statometrics"
+    },
+    {
+     "baslik": "İç Saha Galibiyet Sayısı",
+     "tr": 1,
+     "rakip": 2,
+     "birim": "maç",
+     "kapsam": "UCL 2026-27 Lig Aşaması, 3 maç",
+     "kaynak": "UEFA.com"
+    },
+    {
+     "baslik": "Deplasman Galibiyet Sayısı",
+     "tr": 1,
+     "rakip": 1,
+     "birim": "maç",
+     "kapsam": "UCL 2026-27 Lig Aşaması, 3 maç",
+     "kaynak": "UEFA.com"
+    },
+    {
+     "baslik": "Turnuvadaki En Golcü Oyuncunun Gol Sayısı",
+     "tr": 5,
+     "rakip": 2,
+     "birim": "gol",
+     "kapsam": "UCL 2026-27 Lig Aşaması",
+     "kaynak": "OddAlerts / StatMuse"
+    }
+   ],
+   "ilginc": [
+    {
+     "bilgi": "Fenerbahçe ile Villarreal kulüp tarihlerinde daha önce hiçbir resmi UEFA müsabakasında karşı karşıya gelmemiştir; 20 Ocak 2027 tarihindeki bu maç iki kulübün tarihindeki ilk resmi karşılaşması olacaktır.",
+     "kaynak": "UEFA.com"
+    },
+    {
+     "bilgi": "Turnuvanın 6 haftası geride kaldığında iki takım da 9 puandadır; ancak Villarreal 3 galibiyet ve 3 mağlubiyetle lig aşamasında hiç beraberlik almazken, Fenerbahçe yalnızca 1 kez kaybetmiş ve turnuvanın en çok berabere kalan ekiplerinden biri olmuştur.",
+     "kaynak": "UEFA.com / NBC Sports"
+    },
+    {
+     "bilgi": "Fenerbahçe bu sezon UEFA Şampiyonlar Ligi lig aşamasında sahasında henüz mağlubiyet yüzü görmemiş, tek yenilgisini deplasmanda Aston Villa karşısında almıştır.",
+     "kaynak": "UEFA.com"
+    }
+   ],
+   "son_karsilasma": [
+    {
+     "tarih": "2022-12-03",
+     "skor": "2-1",
+     "turnuva": "Dostluk / Hazırlık Maçı"
+    }
+   ],
+   "_model": "gemini-3.8-flash",
+   "_aramalar": [
+    "\"Fenerbahçe\" injuries squad December 2026 OR \"Marco Asensio\"",
+    "\"Fenerbahçe\" \"Champions League\" \"2026/27\" \"clean sheets\" OR \"goals scored\" OR \"top scorer\"",
+    "\"Villarreal\" injuries squad December 2026 OR \"Gerard Moreno\"",
+    "Villarreal Fenerbahce friendly head to head",
+    "\"Fenerbahçe\" \"Champions League\" \"2026/27\" standings table",
+    "\"Villarreal\" \"Champions League\" \"2026/27\" \"clean sheets\" OR \"goals scored\" OR \"top scorer\"",
+    "\"Villarreal\" \"Champions League\" \"2026/27\" standings table",
+    "\"Fenerbahçe\" \"Villarreal\" head to head history results",
+    "UEFA Champions League Villarreal Fenerbahce",
+    "Fenerbahce Villarreal match",
+    "\"Champions League\" \"2026/27\" \"league phase\" table",
+    "\"Fenerbahçe\" \"Villarreal\" \"2026/27\" \"UEFA Champions League\" stats",
+    "\"Villarreal\" match results \"2026\" \"December\" OR \"November\"",
+    "\"Süper Lig\" \"2026–27\" table standings OR \"Fenerbahçe\"",
+    "\"Fenerbahçe\" match results \"2026\" \"December\" OR \"November\""
+   ],
+   "_not": "**1. Her İki Takımın Güncel Turnuva ve Lig Durumu**\n\n* **Turnuva (UEFA Şampiyonlar Ligi 2026-27 Lig Aşaması – 6. Hafta Sonu):**\n  * **Fenerbahçe (\"tr\"):** 17. sıra | 9 puan | 6 maç | 2 Galibiyet, 3 Beraberlik, 1 Mağlubiyet | 9 gol attı, 13 gol yedi (Averaj: -4) *(Kaynak: UEFA.com / Wikipedia – \"2026–27 UEFA Champions League league phase\", 9 Aralık 2026)*.\n  * **Villarreal (\"rakip\"):** 16. sıra | 9 puan | 6 maç | 3 Galibiyet, 0 Beraberlik, 3 Mağlubiyet | 13 gol attı, 16 gol yedi (Averaj: -3) *(Kaynak: UEFA.com / Wikipedia – \"2026–27 UEFA Champions League league phase\", 9 Aralık 2026)*.\n* **Yerel Lig Durumu (Aralık 2026 ortası itibarıyla):**\n  * **Fenerbahçe:** Trendyol Süper Lig'de 5. sırada, 27 puana sahip (15 maç: 8G, 3B, 4M) *(Kaynak: FootyStats / GoalPost, 14 Aralık 2026)*.\n  * **Villarreal:** La Liga EA Sports'ta 8. sırada, 24 puana sahip (16 maç: 7G, 3B, 6M) *(Kaynak: TuFutbolero / FotMob / Squawka, 12 Aralık 2026)*.\n\n---\n\n**2. Her İki Takımın Tüm Kulvarlarda Son 5 Maçı (En yeniden eskiye)**\n\n* **Fenerbahçe:**\n  1. 13 Aralık 2026: Fenerbahçe 3 – 1 Trabzonspor (Trendyol Süper Lig) *(Kaynak: VAVEL / 365Scores, 13 Aralık 2026)*\n  2. 9 Aralık 2026: LASK Linz 2 – 2 Fenerbahçe (UEFA Şampiyonlar Ligi) *(Kaynak: UEFA.com / Fenerbahce.org, 10 Aralık 2026)*\n  3. 5 Aralık 2026: İstanbul Başakşehir 2 – 2 Fenerbahçe (Trendyol Süper Lig) *(Kaynak: VAVEL / Fenerbahce.org, 5 Aralık 2026)*\n  4. 29 Kasım 2026: Fenerbahçe 3 – 0 Erzurumspor FK (Trendyol Süper Lig) *(Kaynak: VAVEL, 29 Kasım 2026)*\n  5. 25 Kasım 2026: Shakhtar Donetsk 0 – 1 Fenerbahçe (UEFA Şampiyonlar Ligi) *(Kaynak: UEFA.com / Shakhtar.com, 25 Kasım 2026)*\n\n* **Villarreal:**\n  1. 15 Aralık 2026: Antequera CF 1 – 1 Villarreal (Copa del Rey) *(Kaynak: Villarreal CF Resmi Web Sitesi – villarrealcf.es, 15 Aralık 2026)*\n  2. 12 Aralık 2026: Villarreal 2 – 0 Rayo Vallecano (La Liga) *(Kaynak: Flashscore / villarrealcf.es, 12 Aralık 2026)*\n  3. 8 Aralık 2026: Villarreal 4 – 2 Sabah FC (UEFA Şampiyonlar Ligi) *(Kaynak: UEFA.com / villarrealcf.es, 8 Aralık 2026)*\n  4. 5 Aralık 2026: Villarreal 3 – 1 Real Sociedad (La Liga) *(Kaynak: villarrealcf.es / Flashscore, 5 Aralık 2026)*\n  5. 2 Aralık 2026: Sestao River 1 – 2 Villarreal (Copa del Rey) *(Kaynak: villarrealcf.es, 2 Aralık 2026)*\n\n---\n\n**3. Sakat / Cezalı / Belirsiz Oyuncular (Son haberlere göre)**\n\n* **Fenerbahçe:**\n  * **Marco Asensio:** Sakat (Sol diz kıkırdak lezyonu ameliyatı sonrası rehabilitasyon sürecinde, sahalara dönüşünün Ocak ayı sonuna sarkması bekleniyor) *(Kaynak: TuFutbolero / Fanatik / fmag.tr, 1–15 Aralık 2026)*.\n  * *(Not: Sakatlıkları sona eren Nathan Aké ve Jayden Oosterwolde takımla antrenmanlara dönmüştür)* *(Kaynak: Sözcü / Fanatik, 1–3 Aralık 2026)*.\n  * Cezalı oyuncu: `null` *(Kaynak: UEFA.com, 17 Aralık 2026)*.\n\n* **Villarreal:**\n  * **Renato Veiga:** Sakat (Diz sakatlığı) *(Kaynak: FotMob / TuFutbolero, 11–12 Aralık 2026)*.\n  * **Nathan Saliba:** Sakat (Ayak bileği sakatlığı) *(Kaynak: FotMob / TuFutbolero, 11–12 Aralık 2026)*.\n  * **Alassane Diatta:** Sakat (Kas sakatlığı) *(Kaynak: FotMob / TuFutbolero, 11–12 Aralık 2026)*.\n  * **Tajon Buchanan:** Belirsiz / Şüpheli (Arka adale sakatlığı) *(Kaynak: TuFutbolero / All Football, 10–11 Aralık 2026)*.\n  * Cezalı oyuncu: `null` *(Kaynak: UEFA.com, 17 Aralık 2026)*.\n\n---\n\n**4. Karşılaştırmalı İstatistikler (Sadece adet / sayım olarak, UCL 2026-27 Lig Aşaması)**\n\n1. **Atılan Toplam Gol Sayısı:**\n   * Fenerbahçe: 9 adet\n   * Villarreal: 13 adet\n   *(Kaynak: UEFA.com, 9 Aralık 2026)*\n2. **Yenilen Toplam Gol Sayısı:**\n   * Fenerbahçe: 13 adet\n   * Villarreal: 16 adet\n   *(Kaynak: UEFA.com, 9 Aralık 2026)*\n3. **Kalesini Gole Kapatma Sayısı (Clean Sheet):**\n   * Fenerbahçe: 1 maç (Shakhtar deplasmanında 0-1)\n   * Villarreal: 1 maç (Slavia Prag deplasmanında 0-1)\n   *(Kaynak: UEFA.com / Statometrics, 9 Aralık 2026)*\n4. **İç Saha Galibiyet Sayısı:**\n   * Fenerbahçe: 1 galibiyet (3 iç saha maçı: 1 Galibiyet, 2 Beraberlik, 0 Mağlubiyet)\n   * Villarreal: 2 galibiyet (3 iç saha maçı: 2 Galibiyet, 0 Beraberlik, 1 Mağlubiyet)\n   *(Kaynak: UEFA.com, 9 Aralık 2026)*\n5. **Deplasman Galibiyet Sayısı:**\n   * Fenerbahçe: 1 galibiyet (3 deplasman maçı: 1 Galibiyet, 1 Beraberlik, 1 Mağlubiyet)\n   * Villarreal: 1 galibiyet (3 deplasman maçı: 1 Galibiyet, 0 Beraberlik, 2 Mağlubiyet)\n   *(Kaynak: UEFA.com, 9 Aralık 2026)*\n6. **Turnuvadaki En Golcü Oyuncunun Gol Sayısı:**\n   * Fenerbahçe: Mason Greenwood – 5 gol\n   * Villarreal: Georges Mikautadze – 2 gol (Santiago Mouriño ve Tani Oluwaseyi ile eşit)\n   *(Kaynak: OddAlerts / StatMuse, 9 Aralık 2026)*\n\n---\n\n**5. İlginç Bilgiler**\n\n1. **Resmi Maçlarda İlk Randevu:** Fenerbahçe ile Villarreal kulüp tarihlerinde daha önce hiçbir resmi UEFA müsabakasında karşı karşıya gelmemiştir; 20 Ocak 2027 tarihindeki bu maç iki kulübün tarihindeki ilk resmi karşılaşması olacaktır *(Kaynak: UEFA.com, 9 Aralık 2026)*.\n2. **Puan Eşitliği, Zıt Grafikler:** Turnuvanın 6 haftası geride kaldığında iki takım da 9 puandadır; ancak Villarreal 3 galibiyet ve 3 mağlubiyetle lig aşamasında hiç beraberlik almazken, Fenerbahçe yalnızca 1 kez kaybetmiş (2 Galibiyet, 3 Beraberlik) ve turnuvanın en çok berabere kalan ekiplerinden biri olmuştur *(Kaynak: UEFA.com / NBC Sports, 9 Aralık 2026)*.\n3. **Fenerbahçe'nin Kadıköy Yenilgisizliği:** Fenerbahçe bu sezon UEFA Şampiyonlar Ligi lig aşamasında sahasında henüz mağlubiyet yüzü görmemiş (Liverpool galibiyeti, Roma ve Slavia Prag beraberlikleri), tek yenilgisini deplasmanda Aston Villa karşısında almıştır *(Kaynak: UEFA.com, 9 Aralık 2026)*.\n\n---\n\n**6. İki Takımın Birbirine Karşı Son Resmi Maçları**\n\n* **Resmi maç geçmişi:** `null` *(İki takım daha önce resmi bir organizasyonda hiç karşılaşmamıştır)* *(Kaynak: UEFA.com / FBref, 9 Aralık 2026)*.\n* *(Bilgi notu: Takımlar arasındaki tek karşılaşma 3 Aralık 2022 tarihinde oynanan dostluk/hazırlık maçıdır ve Fenerbahçe sahadan 2-1 galip ayrılmıştır)* *(Kaynak: Xtra-Stats / BeSoccer, 3 Aralık 2022 / 9 Aralık 2026)*."
+  }
+ ],
+ "onay": "2026-12-17 21:17"
+}
