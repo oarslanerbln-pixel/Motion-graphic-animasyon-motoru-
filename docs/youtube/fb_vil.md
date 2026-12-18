@@ -22,13 +22,14 @@ Alternatif: `Liverpool'u yendi, Villa'da 6 yedi: Fenerbahçe Villarreal'i nasıl
 Şampiyonlar Ligi 7. hafta: Fenerbahçe çarşamba 20:45'te Kadıköy'de Villarreal'i ağırlıyor. İki takım da 9 puanda. Liverpool'u yenen mi, Aston Villa'da dağılan mı: bu gece hangi Fenerbahçe sahada? Neden önemli, rakip kim, plan ne, kilit isimler kimler? Hepsi 2,5 dakikada.
 
 00:00 Giriş ve neden önemli?
-00:26 Rakibi tanı: Villarreal
-00:44 Asıl ilginç kısım
-00:55 Kadıköy'de yenilgi yok: plan
-01:15 3 kilit isim
-01:31 Tribün
-01:44 Denge ve kim nasıl oynarsa
-02:09 Tahmin ligi
+00:27 Rakibi tanı: Villarreal
+00:39 Rakamlar ve eksikler
+00:50 Asıl ilginç kısım
+01:01 Kadıköy'de yenilgi yok: plan
+01:24 3 kilit isim
+01:40 Tribün
+01:53 Denge ve kim nasıl oynarsa
+02:15 Tahmin ligi
 
 📌 Skor tahminini yorumlara yaz; maçtan sonra birlikte bakalım.
 

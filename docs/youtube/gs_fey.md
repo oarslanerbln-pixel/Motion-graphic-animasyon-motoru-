@@ -22,13 +22,14 @@ Alternatif: `Barış cezalı, Osimhen sakat: Galatasaray Feyenoord'u nasıl yene
 Şampiyonlar Ligi 7. hafta: Galatasaray salı 20:45'te RAMS Park'ta Feyenoord'u ağırlıyor. Barış Alper cezalı, Osimhen sakat; peki goller nereden gelecek? Neden önemli, rakip kim, plan ne, kilit isimler kimler? Hepsi 2,5 dakikada.
 
 00:00 Giriş ve neden önemli?
-00:23 Rakibi tanı: Feyenoord
-00:41 Asıl ilginç kısım
-00:53 Barış cezalı, Osimhen sakat: plan
-01:15 3 kilit isim
-01:31 Tribün
-01:44 Favori ve kim nasıl oynarsa
-02:07 Tahmin ligi
+00:24 Rakibi tanı: Feyenoord
+00:36 Rakamlar ve eksikler
+00:44 Asıl ilginç kısım
+00:55 Barış cezalı, Osimhen sakat: plan
+01:19 3 kilit isim
+01:35 Tribün
+01:48 Favori ve kim nasıl oynarsa
+02:11 Tahmin ligi
 
 📌 Skor tahminini yorumlara yaz; maçtan sonra birlikte bakalım.
 
