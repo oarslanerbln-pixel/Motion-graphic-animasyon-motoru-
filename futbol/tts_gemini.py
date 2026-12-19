@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gemini TTS → voice.wav + gerçek segment zamanları (data/<ep>_tl.js). KIRK SEKİZ ana ses motoru.
+"""Gemini TTS (ya da ElevenLabs: --model eleven_v3 --voice <voice_id>) → voice.wav + gerçek segment zamanları (data/<ep>_tl.js). KIRK SEKİZ ana ses motoru.
 
 Her replik ayrı sentezlenir (kesin zamanlama, önbellek, tek replik yeniden üretilebilir).
 Personalar: ANALİST = Charon (sakin, net), TRİBÜN = Puck (enerjik). Üslup, metnin önüne doğal dil talimatı
@@ -146,7 +146,27 @@ def syl_w(t):
 def load_segs(ep):
     return eplib.load_segs(ep)   # ortak yükleyici: futbol/ep.mjs (şablonlar + güncel değerler)
 
+ELEVEN = {'stability': .45, 'similarity_boost': .8, 'style': .35, 'use_speaker_boost': True}   # --engine eleven ses ayarları
+def synth_eleven(text, model, voice, retries=4):
+    """ElevenLabs → 24 kHz PCM. Anahtar: ortamın network secret'ı (xi-api-key, host api.elevenlabs.io) ya da ELEVENLABS_API_KEY."""
+    body = {'text': text, 'model_id': model, 'voice_settings': ELEVEN}
+    if not model.startswith('eleven_multilingual'): body['language_code'] = 'tr'
+    hdr = {'Content-Type': 'application/json', 'xi-api-key': os.environ.get('ELEVENLABS_API_KEY', 'proxy')}
+    url = f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=pcm_24000'
+    for i in range(retries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), hdr), timeout=180) as r:
+                return np.frombuffer(r.read(), '<i2').astype(np.float32) / 32768
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode('utf-8', 'replace')[:300]; print(f'  deneme {i + 1}: HTTP {e.code} {msg}', file=sys.stderr)
+            if e.code in (400, 401, 403, 404, 422): break
+            time.sleep(5 * 2 ** i)
+        except Exception as e:
+            print(f'  deneme {i + 1}: {e}', file=sys.stderr); time.sleep(3 * 2 ** i)
+    raise SystemExit('ElevenLabs TTS başarısız')
+
 def synth(text, spk, model, style=True, voice=None, retries=4):
+    if model.startswith('eleven_'): return synth_eleven(text, model, voice or PERSONA[spk][0])   # talimat yok: ton metinden
     v, st = PERSONA[spk]
     if voice: v, st = voice, NATURAL   # tek anlatıcı: aynı ses, doğal yorumcu tonu
     prompt = f'{st}\n\n{text}' if style else text   # model talimatı okursa: o replik için --only N --no-style
@@ -185,7 +205,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ep', default='gs_aek_uzun'); ap.add_argument('--model', default='gemini-2.5-pro-preview-tts')
     ap.add_argument('--no-style', action='store_true'); ap.add_argument('--only', default='')
-    ap.add_argument('--voice', default='', help='tek anlatıcı sesi (ör. Charon); boşsa ANALİST/TRİBÜN iki ses')
+    ap.add_argument('--voice', default='', help='tek anlatıcı sesi (ör. Charon; ElevenLabs için voice_id); boşsa ANALİST/TRİBÜN iki ses')
+    ap.add_argument('--el-stability', type=float, default=None, help='ElevenLabs: düşük = daha canlı (v3: 0, .5, 1)')
     ap.add_argument('--no-qa', action='store_true', help='Whisper kontrolünü kapat'); ap.add_argument('--qa-only', action='store_true', help='yalnızca önbelleği dinle')
     ap.add_argument('--style', default='dogal', choices=list(STYLES), help='tek anlatıcı üslubu: dogal (v1) | heyecan (v2)')
     ap.add_argument('--para', default='scene', choices=['scene', 'all', 'off'], help='paragraf halinde okut (doğal tonlama): sahne sahne, 6\'şar ya da kapalı')
@@ -194,7 +215,9 @@ def main():
     a = ap.parse_args()
     out = Path(a.out_dir) if a.out_dir else ROOT / 'out' / a.ep
     global NATURAL; NATURAL = STYLES[a.style]
-    mtag = '' if a.model == 'gemini-2.5-pro-preview-tts' else '_' + a.model.replace('gemini-', '').replace('-preview', '').replace('-tts', '').replace('.', '')
+    if a.el_stability is not None: ELEVEN['stability'] = a.el_stability
+    if a.model.startswith('eleven_'): a.no_style = True
+    mtag = '' if a.model == 'gemini-2.5-pro-preview-tts' else '_' + a.model.replace('eleven_', 'el_').replace('gemini-', '').replace('-preview', '').replace('-tts', '').replace('.', '')
     cache = out / ('gemini_cache_' + (a.voice or 'ikili') + ('' if a.para == 'off' else '_p') + ('' if a.style == 'dogal' else '_' + a.style) + mtag); cache.mkdir(parents=True, exist_ok=True)
     segs = load_segs(a.ep); only = {int(i) for i in a.only.split(',')} if a.only else None
     chunks = load_chunks(a.ep, len(segs), a.para) if a.para != 'off' else [[i] for i in range(len(segs))]
