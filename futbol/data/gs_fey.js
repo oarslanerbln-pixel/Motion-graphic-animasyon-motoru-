@@ -16,8 +16,8 @@ window.EP = {
   kicker: 'UEFA ŞAMPİYONLAR LİGİ · 7. HAFTA',
   infoLine: '19 OCAK · 20:45 TSİ · İSTANBUL',
   wish: 'MAÇTAN SONRA BİRLİKTE BAKALIM', wishWord: 'birlikte',
-  home: { name: 'GALATASARAY', short: 'GS', c1: '#A90432', c2: '#FDB912', ring: '#FDB912' },
-  away: { name: 'FEYENOORD', lines: ['FEYENOORD'], short: 'FEY', c1: '#E2001A', c2: '#FFFFFF', ring: '#FF5A66' },
+  home: { name: 'GALATASARAY', short: 'GS', c1: '#A90432', c2: '#FDB912', ring: '#FDB912', kit: { c1: '#B3123A', c2: '#FDB912' } },
+  away: { name: 'FEYENOORD', lines: ['FEYENOORD'], short: 'FEY', c1: '#E2001A', c2: '#FFFFFF', ring: '#FF5A66', kit: { c1: '#F2F2F2', c2: '#E2001A' } },
   spk: { A: { name: 'ANALİST', col: '#7FE3FF' }, T: { name: 'TRİBÜN', col: '#F4C653' } },
   mac: { tarih: '2027-01-19', saat: '20:45', utc: 3, sehir: 'İstanbul', lat: 41.1034, lon: 28.9906,
     turnuva: 'UEFA Şampiyonlar Ligi 2026-27 lig aşaması, 7. hafta', tr: 'Galatasaray', rakip: 'Feyenoord' },
@@ -104,6 +104,26 @@ window.EP = {
       { d: 1.2, ball: 'h:YUNUS', hl: ['h:YUNUS'] },
       { d: 1.0, ball: 'h:DENİZ GÜL', lob: true, runs: [['h:DENİZ GÜL', [.88, .50]], ['a:3', [.89, .44]]], hl: ['h:DENİZ GÜL'] },
     ] } },
+
+  // Taktik3D (Three.js) klipleri: futbol/remotion/t3clips.mjs bölüm zamanına hizalar ve out/clips/<ep>/ altına yazar
+  plan3d: { ball0: 'h:UĞURCAN', steps: [
+    { s: 11, ball: 'h:SÁNCHEZ' },
+    { s: 11, off: 1.8, ball: 'h:LEMINA', runs: [['a:10', [.36, .56]]] },
+    { s: 11, off: 3.6, ball: 'h:ABDÜLKERİM' },
+    { s: 12, ball: 'h:TORREIRA', runs: [['h:BATRAKOV', [.56, .46]]] },
+    { s: 12, off: 2.0, ball: 'h:LEMINA', runs: [['a:7', [.50, .54]]] },
+    { s: 13, ball: 'h:TORREIRA', runs: [['h:TORREIRA', [.48, .44]], ['h:LEMINA', [.47, .58]], ['a:7', [.52, .50]]], hl: ['h:TORREIRA', 'h:LEMINA'], zone: { r: [.40, .32, .58, .68], t: 'ORTA SAHA' } },
+    { s: 14, ball: 'h:BATRAKOV', runs: [['h:BATRAKOV', [.60, .44]], ['h:YUNUS', [.70, .12]], ['h:SALLAI', [.70, .88]], ['a:4', [.74, .22]]], hl: ['h:BATRAKOV'] },
+    { s: 14, off: 2.2, ball: 'h:YUNUS', runs: [['h:YUNUS', [.82, .10]]], hl: ['h:YUNUS'], zone: { r: [.68, .01, .94, .26], t: 'KANAT' } },
+    { s: 15, runs: [['h:DENİZ GÜL', [.88, .48]], ['h:SALLAI', [.86, .66]], ['h:BATRAKOV', [.78, .52]], ['a:2', [.90, .58]], ['a:3', [.90, .42]]], hl: ['h:DENİZ GÜL'], zone: { r: [.83, .26, 1.0, .74], t: 'CEZA SAHASI' } },
+    { s: 15, off: 1.8, ball: 'h:DENİZ GÜL', lob: true, slow: true, hl: ['h:DENİZ GÜL'], d: 1.0 },
+    { d: 0.6, shot: 'away', hl: ['h:DENİZ GÜL'] },
+  ] },
+  t3: {
+    cold: [{ play: 'cold', lead: .6 }],
+    plan: [{ play: 'plan3d' }],
+    scen: [ { play: 0, s: 25, bar: { score: '0–0', min: 12 } }, { play: 1, s: 26, bar: { score: '0–0', min: 38 } }, { play: 2, s: 27, bar: { score: '0–0', min: 81 } } ],
+  },
 
   v2: [
     { k: 'hook',   seg: [0, 1], big: ['GOLCÜLER', 'YOK'], bigKeys: ['golcüler', 'yok'], sub: 'RAMS PARK · SALI 20:45', clip: 'cold', img: 'istanbul.jpg' },

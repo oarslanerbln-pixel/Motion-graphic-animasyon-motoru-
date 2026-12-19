@@ -106,6 +106,26 @@ window.EP = {
       { d: 1.0, ball: 'h:MURIQI', lob: true, runs: [['h:MURIQI', [.88, .50]], ['a:3', [.89, .44]]], hl: ['h:MURIQI'] },
     ] } },
 
+  // Taktik3D (Three.js) klipleri: futbol/remotion/t3clips.mjs bölüm zamanına hizalar ve out/clips/<ep>/ altına yazar
+  plan3d: { ball0: 'h:EDERSON', steps: [
+    { s: 11, ball: 'h:SKRINIAR' },
+    { s: 11, off: 1.8, ball: 'h:İSMAİL', runs: [['a:10', [.36, .58]]] },
+    { s: 11, off: 3.6, ball: 'h:AKÉ' },
+    { s: 12, ball: 'h:KANTÉ', runs: [['h:GUENDOUZI', [.54, .48]]] },
+    { s: 12, off: 2.0, ball: 'h:İSMAİL', runs: [['a:7', [.48, .56]]] },
+    { s: 13, ball: 'h:KANTÉ', runs: [['h:KANTÉ', [.48, .42]], ['h:İSMAİL', [.47, .60]], ['a:7', [.52, .50]]], hl: ['h:KANTÉ', 'h:İSMAİL'], zone: { r: [.40, .32, .58, .68], t: 'ORTA SAHA' } },
+    { s: 14, ball: 'h:GREENWOOD', runs: [['h:GREENWOOD', [.70, .72]], ['h:GUENDOUZI', [.66, .52]], ['a:6', [.70, .40]]], hl: ['h:GREENWOOD'] },
+    { s: 14, off: 2.2, ball: 'h:GUENDOUZI', runs: [['h:GUENDOUZI', [.80, .54]]], hl: ['h:GUENDOUZI'], zone: { r: [.70, .38, .86, .66], t: 'ARA ALAN' } },
+    { s: 15, runs: [['h:MURIQI', [.89, .46]], ['h:NENE', [.86, .30]], ['h:GREENWOOD', [.84, .70]], ['a:2', [.91, .56]], ['a:3', [.91, .40]]], hl: ['h:MURIQI'], zone: { r: [.83, .26, 1.0, .74], t: 'CEZA SAHASI' } },
+    { s: 15, off: 1.8, ball: 'h:MURIQI', lob: true, slow: true, hl: ['h:MURIQI'], d: 1.0 },
+    { d: 0.6, shot: 'away', hl: ['h:MURIQI'] },
+  ] },
+  t3: {
+    cold: [{ play: 'cold', lead: .6 }],
+    plan: [{ play: 'plan3d' }],
+    scen: [ { play: 0, s: 25, bar: { score: '0–0', min: 14 } }, { play: 1, s: 26, bar: { score: '0–0', min: 41 } }, { play: 2, s: 27, bar: { score: '0–0', min: 79 } } ],
+  },
+
   v2: [
     { k: 'hook',   seg: [0, 1], big: ['HANGİ', 'FENERBAHÇE?'], bigKeys: ['hangi', 'fenerbahçe'], sub: 'KADIKÖY · ÇARŞAMBA 20:45', clip: 'cold', img: 'istanbul.jpg' },
     { k: 'stakes', seg: [2, 4], pts: tr.turnuva_puan, rank: tr.turnuva_sira, win: tr.turnuva_puan + 3, draw: tr.turnuva_puan + 1, games: tr.turnuva_mac },
