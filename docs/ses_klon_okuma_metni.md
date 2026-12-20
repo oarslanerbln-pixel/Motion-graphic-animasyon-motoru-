@@ -1,7 +1,7 @@
 # Ses Klonu Okuma Metni — "Ömer · Güven Veren · Bariton"
 
 **Amaç:** ElevenLabs profesyonel klonu için 30–40 dakikalık temiz kayıt.
-**Kayıt:** Osmo Pocket 4P + DJI Mic Mini 2 (göğüste, kıyafete sürtünmesin). Kamerada rüzgâr ve gürültü azaltma kapalı. Metnin tamamı bir okumada yaklaşık 20 dakika sürer. **İki kez oku** (ikinci okumada biraz farklı vurgu ve enerjiyle): toplam ~40 dakika. Her bölümü ayrı video olarak çek.
+**Kayıt:** Osmo Pocket 4P + DJI Mic Mini 2 (göğüste, kıyafete sürtünmesin). Kamerada rüzgâr ve gürültü azaltma kapalı. Metnin tamamı bir okumada yaklaşık 15 dakika sürer. **İki ya da üç kez oku** (her okumada biraz farklı vurgu ve enerjiyle): toplam 30–45 dakika. Her bölümü ayrı video olarak çek.
 
 **Okurken:**
 - Videoda nasıl duyulmak istiyorsan öyle oku: samimi, net, maç gecesi anlatıcısı. Bağırma, ama enerjin düşmesin.
@@ -246,4 +246,4 @@ Takipte kal. Maçtan sonra birlikte bakalım.
 
 ## Bitti mi?
 
-İlk okuma ~20 dakika. Toplam 30 dakikayı geçmek için metni **ikinci kez** oku; ikinci okumada tempoyu ve vurguyu biraz değiştir. Kayıtlar ne kadar uzunsa (1–2 saate kadar) klon o kadar iyi olur. Videoları bana gönder; sesi temiz WAV olarak ayırıp gürültü, yankı ve ses seviyesini kontrol ederim.
+İlk okuma ~15 dakika. Toplam 30 dakikayı geçmek için metni **en az iki kez daha** oku; her okumada tempoyu ve vurguyu biraz değiştir. Kayıtlar ne kadar uzunsa (1–2 saate kadar) klon o kadar iyi olur. Videoları bana gönder; sesi temiz WAV olarak ayırıp gürültü, yankı ve ses seviyesini kontrol ederim.
