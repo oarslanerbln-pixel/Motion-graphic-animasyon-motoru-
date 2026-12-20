@@ -1,7 +1,7 @@
 # Ses Klonu Okuma Metni — "Ömer · Güven Veren · Bariton"
 
 **Amaç:** ElevenLabs profesyonel klonu için 30–40 dakikalık temiz kayıt.
-**Kayıt:** Osmo Pocket 4P + DJI Mic Mini 2 (göğüste, kıyafete sürtünmesin). Kamerada rüzgâr ve gürültü azaltma kapalı. Her bölümü ayrı video olarak çek (10–15 dk).
+**Kayıt:** Osmo Pocket 4P + DJI Mic Mini 2 (göğüste, kıyafete sürtünmesin). Kamerada rüzgâr ve gürültü azaltma kapalı. Metnin tamamı bir okumada yaklaşık 20 dakika sürer. **İki kez oku** (ikinci okumada biraz farklı vurgu ve enerjiyle): toplam ~40 dakika. Her bölümü ayrı video olarak çek.
 
 **Okurken:**
 - Videoda nasıl duyulmak istiyorsan öyle oku: samimi, net, maç gecesi anlatıcısı. Bağırma, ama enerjin düşmesin.
@@ -12,7 +12,7 @@
 
 ---
 
-## BÖLÜM 1 — Maç önü anlatımı (ton: samimi, kendinden emin, orta tempo) · ~12 dk
+## BÖLÜM 1 — Maç önü anlatımı (ton: samimi, kendinden emin, orta tempo) · ~4 dk
 
 Merhaba, KIRK SEKİZ'e hoş geldiniz. Burada maçtan önce oturuyoruz, rakibi tanıyoruz, kim nasıl oynarsa avantajı alır, ona bakıyoruz. Taraf tutmuyoruz; sahayı okuyoruz.
 
@@ -52,7 +52,7 @@ Skor tahminini yorumlara yaz; maçtan sonra birlikte bakalım.
 
 ---
 
-## BÖLÜM 2 — Heyecan ve tribün (ton: enerjik, gülümseyerek, ünlemlerde coşku; bağırmadan) · ~10 dk
+## BÖLÜM 2 — Heyecan ve tribün (ton: enerjik, gülümseyerek, ünlemlerde coşku; bağırmadan) · ~2,5 dk
 
 Ve işte o gece geldi! Işıklar yandı, tribünler doldu, takımlar sahada!
 
@@ -102,7 +102,7 @@ Skor tahminini yorumlara yaz! Maçtan sonra birlikte bakalım!
 
 ---
 
-## BÖLÜM 3 — Belgesel ve sakin anlatım (ton: yavaş, derin, düşünceli) · ~8 dk
+## BÖLÜM 3 — Belgesel ve sakin anlatım (ton: yavaş, derin, düşünceli) · ~2 dk
 
 Bazı stadyumlar sadece beton ve çelikten ibaret değildir. Onlar şehrin hafızasıdır. Her tribünde bir hikâye, her koltukta bir hatıra saklıdır.
 
@@ -128,7 +128,7 @@ Ve maç bittiğinde, skor ne olursa olsun, bir şey değişmez: bu oyuna duyulan
 
 ---
 
-## BÖLÜM 4 — Sayılar, isimler, tarihler (ton: net, anlaşılır, haber spikeri) · ~6 dk
+## BÖLÜM 4 — Sayılar, isimler, tarihler (ton: net, anlaşılır, haber spikeri) · ~2 dk
 
 Maç on dokuz ocak salı, saat yirmi kırk beşte. Yer RAMS Park, İstanbul.
 
@@ -164,7 +164,7 @@ UEFA Şampiyonlar Ligi. UEFA Avrupa Ligi. Lig aşaması, yedinci hafta. İlk sek
 
 ---
 
-## BÖLÜM 5 — Sohbet ve sorular (ton: izleyiciyle konuşur gibi, rahat) · ~6 dk
+## BÖLÜM 5 — Sohbet ve sorular (ton: izleyiciyle konuşur gibi, rahat) · ~2 dk
 
 Sen olsan bu maçta kimi ilk on birde oynatırdın? Ben merak ediyorum, gerçekten.
 
@@ -192,6 +192,58 @@ Görüşmek üzere. Maçtan sonra birlikte bakalım.
 
 ---
 
+## BÖLÜM 6 — Taktik anlatımı (ton: öğretici, sakin ama canlı; tahtada anlatır gibi) · ~3 dk
+
+Şimdi sahaya yukarıdan bakalım. Ev sahibi dörtlü savunmayla başlıyor. Önde iki ön libero, onların önünde bir on numara, kanatlarda iki hızlı oyuncu ve en önde tek forvet.
+
+Top kalecide. İlk pas stoperlere gidiyor. Rakip forvet baskıya geliyor, ama ön libero hemen boşa düşüyor ve topu istiyor. İşte burada oyun başlıyor.
+
+Dikkat edin: sağ bek yukarı çıktığında arkasında bir boşluk oluşuyor. Rakip bu boşluğu görürse, hızlı bir uzun topla tehlike yaratabilir. O yüzden ön liberonun biri her zaman bu bölgeyi kapatmak zorunda.
+
+Hücumda plan basit. Orta sahada top kazanılacak, kanada açılacak, kanat oyuncusu içeri kesecek ve ceza sahasına kalabalık girilecek. Bir oyuncu ön direğe, bir oyuncu arka direğe, bir oyuncu da ceza sahası çizgisinin hemen önüne.
+
+Rakip geride kapanırsa ne olur? O zaman sabır gerekir. Topu bir kanattan öbürüne çevirmek, blokları yormak ve bir an gelen boşluğu beklemek. Acele eden takım top kaybeder; top kaybeden takım kontra yer.
+
+Bir de duran toplar var. Kornerlerde boylu oyuncular öne çıkacak. Serbest vuruşlarda ise doğrudan kaleyi yoklamak mümkün. Bu tür maçlarda goller çoğu zaman böyle gelir.
+
+Savunmada en kritik bölge, iki stoperle bekler arasındaki kanal. Rakibin hızlı kanatları bu kanala koşu yaparsa, stoper dışarı çekilir ve ortada bir delik açılır. Bunu kapatmak için orta saha geriye yardım etmeli.
+
+Özetle: orta sahayı kazanan oyunu kontrol eder, kanatları iyi kullanan pozisyon üretir, ceza sahasında soğukkanlı olan maçı kazanır.
+
+---
+
+## BÖLÜM 7 — Kısa video (Shorts) temposu (ton: hızlı, vurucu, kısa cümleler) · ~2 dk
+
+Üç puan. Tek maç. Bütün sezon bu geceye bağlı.
+
+Bunu biliyor muydun? Bu takım iki maçtır doksandan sonra gol atıyor.
+
+Golcüler yok. Peki gol kimden gelecek?
+
+Kadıköy'de yenilgi yok. Seri devam edecek mi?
+
+Altı maç, on puan. Bir galibiyet daha ve ilk sekiz kapısı aralanır.
+
+Rakip formda. Üst üste altı galibiyet. Ama deplasmanda aynı takım değil.
+
+Tek kelimeyle özetleyeyim: sabır.
+
+Bu maçın anahtarı orta saha. Topu kim kazanırsa, oyunu o yönetir.
+
+İlk gol her şeyi değiştirir. Erken gelirse maç açılır.
+
+Ve unutma: son düdük çalmadan hiçbir şey bitmez.
+
+Tam analizi kanalda izle. Skor tahminini yorumlara yaz.
+
+Kazanırsa tarih. Kaybederse... hayır, bunu şimdi konuşmuyoruz.
+
+Bu gece İstanbul'da futbol var!
+
+Takipte kal. Maçtan sonra birlikte bakalım.
+
+---
+
 ## Bitti mi?
 
-Toplam süre 30 dakikanın altında kaldıysa **Bölüm 1 ve 2'yi bir kez daha** oku: aynı metin, biraz farklı vurgu. Videoları bana gönder; sesi temiz WAV olarak ayırıp gürültü, yankı ve ses seviyesini kontrol ederim.
+İlk okuma ~20 dakika. Toplam 30 dakikayı geçmek için metni **ikinci kez** oku; ikinci okumada tempoyu ve vurguyu biraz değiştir. Kayıtlar ne kadar uzunsa (1–2 saate kadar) klon o kadar iyi olur. Videoları bana gönder; sesi temiz WAV olarak ayırıp gürültü, yankı ve ses seviyesini kontrol ederim.
